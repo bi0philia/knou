@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026-2 방송대 농학과 기말시험 A4 인쇄용 통합 치트 시트 (6과목)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 10mm 11mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: #f1f5f9;
+      color: #111827;
+      font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", -apple-system, sans-serif;
+      font-size: 9.2pt;
+      line-height: 1.44;
+      word-break: keep-all;
+    }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+    .toolbar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .filter-btn {
+      background: #1e293b;
+      color: #cbd5e1;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: #10b981;
+      color: #022c22;
+      border-color: #10b981;
+    }
+    .print-btn {
+      background: #f59e0b;
+      color: #111827;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .print-btn:hover { background: #fbbf24; }
+    .container {
+      max-width: 210mm;
+      margin: 14px auto 40px;
+      padding: 0 8px;
+    }
+    .subject-sheet {
+      background: #ffffff;
+      padding: 12mm 13mm;
+      margin-bottom: 16px;
+      border-radius: 8px;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.08);
+    }
+    .subject-sheet.hidden { display: none !important; }
+    h1 {
+      font-size: 14.5pt;
+      font-weight: 900;
+      color: var(--accent, #047857);
+      border-bottom: 2.5px solid var(--accent, #047857);
+      padding-bottom: 5px;
+      margin: 0 0 8px;
+    }
+    h2 {
+      font-size: 10.8pt;
+      font-weight: 800;
+      color: #0f172a;
+      background: #f1f5f9;
+      border-left: 4px solid var(--accent, #047857);
+      padding: 4px 8px;
+      margin: 11px 0 6px;
+      page-break-after: avoid;
+    }
+    h3 {
+      font-size: 9.6pt;
+      font-weight: 800;
+      color: var(--accent, #047857);
+      margin: 7px 0 3px;
+      page-break-after: avoid;
+    }
+    p { margin: 3px 0; }
+    ul, ol {
+      margin: 3px 0 6px;
+      padding-left: 16px;
+    }
+    li { margin: 2px 0; }
+    code {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 3px;
+      padding: 0 3px;
+      font-size: 8.5pt;
+      font-family: Consolas, monospace;
+      color: #0f172a;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0 8px;
+      font-size: 8.4pt;
+      page-break-inside: avoid;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 4px 6px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #e2e8f0;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .example-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 3.5px solid var(--accent, #047857);
+      border-radius: 4px;
+      padding: 6px 9px;
+      margin: 6px 0;
+      font-size: 8.7pt;
+      page-break-inside: avoid;
+    }
+    .math-block {
+      text-align: center;
+      margin: 4px 0;
+      padding: 2px 0;
+    }
+    .katex { font-size: 1.0em; }
+    .katex svg { max-width: none !important; height: inherit !important; }
+    @media print {
+      body { background: #ffffff; font-size: 8.6pt; line-height: 1.38; }
+      .no-print { display: none !important; }
+      .container { max-width: none; margin: 0; padding: 0; }
+      .subject-sheet {
+        box-shadow: none;
+        border-radius: 0;
+        padding: 0;
+        margin: 0;
+        page-break-after: always;
+      }
+      .subject-sheet:last-of-type { page-break-after: auto; }
+      h2 { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .example-box { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar no-print">
+    <div class="toolbar-left">
+      <span style="font-weight:900; font-size:13px; margin-right:6px;">🖨️ A4 기말 치트시트</span>
+      <button class="filter-btn active" onclick="filterSub('all', this)">📚 전체 6과목</button><button class="filter-btn" onclick="filterSub('chem', this)">환경화학</button><button class="filter-btn" onclick="filterSub('bio', this)">생물과학</button><button class="filter-btn" onclick="filterSub('agri', this)">환경친화형농업</button><button class="filter-btn" onclick="filterSub('plant', this)">식물분류학</button><button class="filter-btn" onclick="filterSub('micro', this)">환경미생물학</button><button class="filter-btn" onclick="filterSub('stat', this)">생물통계학</button>
+    </div>
+    <button class="print-btn" onclick="window.print()">🖨️ A4 인쇄 / PDF 저장</button>
+  </div>
+
+  <div class="container">
+    
+    <section class="subject-sheet" data-sub="chem" style="--accent: #047857;">
+      <h1>[A] 환경화학 기말시험 개인 맞춤형 치트 시트 (최우선 집중본)</h1>
+<div class="example-box"><strong>내 학습 현황 (2026-12-11 통합)</strong>: 진도 125/128 (97.7%) · 정답률 <strong>66.7%</strong> · 오답 57문항<br><strong>기말 출제 범위</strong>: 7~15강 (열화학·평형·속도·산염기·산화환원·유기·분석·환경) + 1~6강 기초 계산 연계 (몰·농도·기체 밀도·총괄성)<br><strong>최우선 목표</strong>: &quot;공식을 아는데 어떤 공식을 꺼내야 할지 모르는 상태&quot;를 끝내고, <strong>문제 단서 → 공식 선택 → 6단계 계산 → Casio fx-991ES PLUS 2 입력</strong>까지 자동으로 이어지게 만든다.</div>
+<h2>1. 시험 직전 반드시 외워야 하는 핵심 개념 (①~⑤ 완비)</h2>
+<h3>① 화학 계산 기초 (모든 계산의 뿌리)</h3>
+<ul><li>**질량($w$) · 몰수($n$) · 분자량($M$)**의 삼각 관계:</li><li>$n = \dfrac{w\text{ (g)}}{M\text{ (g/mol)}}$, 즉 <strong>질량(g)을 몰수로 바꿀 땐 분자량으로 나누고</strong>, <strong>몰수를 질량(g)으로 바꿀 땐 분자량을 곱한다.</strong></li><li><strong>단위 변환 필수 6줄 (실수 1순위!)</strong>:</li><li>질량: $1\text{ kg} = 10^3\text{ g} = 10^6\text{ mg}$</li><li>부피: $1\text{ L} = 10^3\text{ mL} = 10^3\text{ cm}^3$, $1\text{ m}^3 = 10^3\text{ L} = 10^6\text{ mL}$ *(즉 $1\text{ mL} = 1\text{ cm}^3$!)*</li><li>**밀도($d$)로 질량 ↔ 부피 연결**: $d = \dfrac{\text{질량(g)}}{\text{부피(mL)}}$ → <strong>부피(mL)에 밀도를 곱하면 질량(g)</strong>, <strong>질량(g)을 밀도로 나누면 부피(mL)</strong>.</li><li><strong>농도 단위 4종</strong>:</li><li><strong>질량백분율(%)</strong>: $\dfrac{\text{용질 질량(g)}}{\text{용액 전체 질량(g)}} \times 100$ <em>(용매 아님, 용질+용매=용액!)</em></li><li><strong>ppm</strong>: $\text{mg/L}$ (수용액 밀도 $\approx 1\text{ g/mL}$일 때) = $\text{mg/kg}$ = $10^{-6}$ 분율. *(참고: $1\% = 10{,}000\text{ ppm}$)*</li><li>**몰농도($M$, mol/L)**: $\dfrac{\text{용질 몰수(mol)}}{\text{용액 부피(L)}}$ <em>(온도에 따라 변함 — 부피가 변하므로!)</em></li><li>**몰랄농도($m$, mol/kg)**: $\dfrac{\text{용질 몰수(mol)}}{\text{용매 질량(kg)}}$ <em>(온도에 무관! 어는점 내림·끓는점 오름 전용)</em></li><li><strong>10의 거듭제곱 &amp; 지수 법칙</strong>:</li><li>$10^a \times 10^b = 10^{a+b}$, $\dfrac{10^a}{10^b} = 10^{a-b}$, $\dfrac{1}{10^{-a}} = 10^a$, $\sqrt{10^{-2a}} = 10^{-a}$ (예: $\sqrt{10^{-8}} = 10^{-4}$).</li><li><strong>유효숫자 핵심</strong>: 곱셈·나눗셈은 <strong>가장 적은 유효숫자 개수</strong>에 맞추고, 앞쪽 0(<code>0.0052</code> → 유효숫자 2개)은 세지 않는다.</li></ul>
+<h3>② 반응속도론 (9강 — 내 정답률 54.6%, 기말 최빈출)</h3>
+<ul><li><strong>반응속도식</strong>: $aA + bB \to cC$에서 $v = k[A]^m[B]^n$ *(주의: 차수 $m, n$은 화학반응식 계수 $a, b$가 아니라 <strong>실험으로 결정</strong>! 전체 반응차수 = $m+n$)*</li><li><strong>0차 · 1차 · 2차 반응 완전 비교</strong>:</li><li><strong>0차</strong>: 속도 $v = k$ (농도와 무관 일정), 적분식 $[A]_t = [A]_0 - kt$, 반감기 $t_{1/2} = \dfrac{[A]_0}{2k}$, $k$ 단위 = $\text{M}\cdot\text{s}^{-1}$</li><li><strong>1차 (★기출 1순위)</strong>: 속도 $v = k[A]$, 적분식 $\ln\dfrac{[A]_0}{[A]_t} = kt$ (또는 $[A]_t = [A]_0 e^{-kt}$), 반감기 **$t_{1/2} = \dfrac{\ln 2}{k} \approx \dfrac{0.693}{k}$<strong> (</strong>초기농도 무관 일정!**), $k$ 단위 = **$\text{s}^{-1}$**</li><li><strong>2차</strong>: 속도 $v = k[A]^2$, 적분식 $\dfrac{1}{[A]_t} - \dfrac{1}{[A]_0} = kt$, 반감기 $t_{1/2} = \dfrac{1}{k[A]_0}$, $k$ 단위 = $\text{M}^{-1}\cdot\text{s}^{-1}$</li><li><strong>아레니우스 식 &amp; 정촉매</strong>: $k = A e^{-E_a / RT}$. <strong>정촉매</strong>는 **활성화에너지($E_a$)를 낮춰<strong> 정·역반응 속도를 모두 빠르게 하지만, </strong>반응열($\Delta H$)·평형상수($K$)·수득률은 절대 바꾸지 못한다.**</li></ul>
+<h3>③ 산·염기 및 평형 (8강·10강 — 내 반복 오답 최다 구간)</h3>
+<ul><li><strong>산·염기 정의 3단계</strong>:</li><li><strong>아레니우스</strong>: 물에서 $\text{H}^+$ 내면 산, $\text{OH}^-$ 내면 염기 (예: NaOH, HCl).</li><li><strong>브뢴스테드-로우리</strong>: 양성자($\text{H}^+$) <strong>주면 산</strong>, <strong>받으면 염기</strong> → **$\text{NH}_3$(암모니아)**는 $\text{OH}^-$가 없어 아레니우스 염기는 아니지만 $\text{H}^+$를 받으므로 <strong>브뢴스테드 염기</strong>! <em>(내 오답 6/8회!)</em></li><li><strong>루이스</strong>: 전자쌍 <strong>받으면 산</strong>, <strong>주면 염기</strong>.</li><li><strong>강산 vs 약산</strong>:</li><li><strong>강산</strong>($\text{HCl, HNO}_3, \text{H}_2\text{SO}_4$): 물에서 <strong>100% 해리</strong> ($\alpha = 1$, $[\text{H}^+] = C$).</li><li><strong>약산</strong>($\text{CH}_3\text{COOH, HF, H}_2\text{CO}_3$): 일부만 해리 ($\alpha \ll 1$, $[\text{H}^+] = C\alpha \approx \sqrt{K_a C}$, $K_a = \dfrac{C\alpha^2}{1-\alpha} \approx C\alpha^2$).</li><li>**pH · pOH · $K_w$ 관계 (25℃)**:</li><li>$K_w = [\text{H}^+][\text{OH}^-] = 1.0 \times 10^{-14}$</li><li>$\text{pH} = -\log[\text{H}^+]$, $\text{pOH} = -\log[\text{OH}^-]$, **$\text{pH} + \text{pOH} = 14$**</li><li>로그 성질: $\log(a\times b) = \log a + \log b$, $\log(10^{-n}) = -n$, $\log 2 = 0.3$, $\log 5 = 1 - \log 2 = 0.7$.</li><li>**평형상수 $K$ vs 반응지수 $Q$**:</li><li>$aA + bB \rightleftharpoons cC + dD \Rightarrow K = \dfrac{[C]^c[D]^d}{[A]^a[B]^b}$ (<strong>순수 고체(s)·순수 액체(l)는 제외!</strong>)</li><li>**$Q < K$<strong>: 생성물 부족 → </strong>정반응** 진행 ($A$↓, $B$↑)</li><li>**$Q = K$**: 동적 평형 (정반응 속도 = 역반응 속도)</li><li>**$Q > K$<strong>: 생성물 과다 → </strong>역반응** 진행 ($B$↓, $A$↑)</li><li>**용해도곱($K_{sp}$) &amp; 공통이온 효과**:</li><li>$\text{AgCl}(s) \rightleftharpoons \text{Ag}^+ + \text{Cl}^-$에서 $K_{sp} = [\text{Ag}^+][\text{Cl}^-] = s^2$.</li><li>여기에 **$\text{NaCl}$(공통이온 $\text{Cl}^-$)<strong>을 넣으면 르샤틀리에 원리로 </strong>역반응 진행 → AgCl 침전 증가(용해도 감소)**!</li><li><strong>완충용액</strong>: 약산 + 짝염기(예: $\text{CH}_3\text{COOH} + \text{CH}_3\text{COONa}$) 혼합액으로 소량의 산·염기를 넣어도 pH가 거의 변하지 않음.</li><li>헨더슨-하셀발흐 식: $\text{pH} = \text{p}K_a + \log\dfrac{[\text{A}^-]}{[\text{HA}]}$</li></ul>
+<h3>④ 화학 반응과 기체 (4강·6강·11강)</h3>
+<ul><li><strong>산화수 규칙</strong>: 홑원소 = 0, $\text{F} = -1$, $\text{H} = +1$, $\text{O} = -2$(과산화물 $-1$), 중성 화합물 총합 = 0, 다원자이온 총합 = 전하량.</li><li><strong>산화·환원 &amp; 산화제·환원제</strong>:</li><li><strong>산화</strong> = 전자 잃음 = 산화수 증가 → 남을 환원시키므로 <strong>환원제</strong>!</li><li><strong>환원</strong> = 전자 얻음 = 산화수 감소 → 남을 산화시키므로 <strong>산화제</strong>!</li><li><strong>금속 이온화 경향(왼쪽일수록 산화되기 쉽고 환원력 강함)</strong>: $\text{K > Ca > Na > Mg > Al > Zn > Fe > Ni > Sn > Pb > (H) > Cu > Hg > Ag > Pt > Au}$</li><li><strong>기체 법칙 4대 공식</strong>:</li><li><strong>이상기체 상태방정식</strong>: $PV = nRT$ ($R = 0.082\text{ L}\cdot\text{atm/(mol}\cdot\text{K)}$, $T = \text{℃} + 273$)</li><li><strong>기체 밀도(기말 후기 출제!)</strong>: $PV = \dfrac{w}{M}RT \Rightarrow \mathbf{d = \dfrac{w}{V} = \dfrac{PM}{RT}}$ *(STP 0℃ 1atm이면 $d = \dfrac{M}{22.4}\text{ g/L}$)*</li><li><strong>돌턴 부분압력 법칙</strong>: $P_{\text{전체}} = P_A + P_B$, $P_A = X_A \cdot P_{\text{전체}}$ ($X_A$: 몰분율 = $\dfrac{n_A}{n_{\text{전체}}}$)</li><li><strong>헨리의 법칙</strong>: 기체 용해도 $C = k_H \cdot P$ (부분압력에 비례 — 탄산음료 원리)</li><li><strong>그레이엄의 확산 법칙</strong>: $\dfrac{v_1}{v_2} = \sqrt{\dfrac{M_2}{M_1}}$ (분자량 제곱근에 <strong>반비례</strong>, 가벼울수록 빠름!)</li></ul>
+<h3>⑤ 열역학 및 용액 (6강·7강·13강 — NaOH 해리 입자 수 집중!)</h3>
+<ul><li>**엔탈피($H$) vs 내부에너지($U$)**:</li><li>내부에너지 $U$: 계 내부의 총에너지 ($\Delta U = q + w$).</li><li>**엔탈피 $H$<strong>: </strong>일정 압력**에서 계가 출입하는 열에너지 ($H = U + PV$, $\Delta H = q_p$).</li><li><strong>발열반응</strong>: 열 방출, **$\Delta H < 0$<strong> (주위 온도↑) / </strong>흡열반응<strong>: 열 흡수, </strong>$\Delta H > 0$** (주위 온도↓).</li><li>**총괄성 (어는점 내림 · 끓는점 오름) &amp; 반트호프 인자 $i$**:</li><li>$\Delta T_f = i \cdot K_f \cdot m$, $\Delta T_b = i \cdot K_b \cdot m$ *(주의: 몰농도 $M$이 아니라 **몰랄농도 $m$*<em> 사용!)</em></li><li><strong>왜 NaOH가 물에서 해리될 때 입자 수가 달라지는가?</strong></li><li>총괄성(어는점 내림·끓는점 오름·삼투압)은 용질의 종류가 아니라 <strong>용액 속에 실제로 떠다니는 총 입자(이온+분자) 수</strong>에만 비례합니다.</li><li><strong>비전해질</strong>(포도당 $\text{C}_6\text{H}_{12}\text{O}_6$, 설탕, 요소)은 물에 녹아도 쪼개지지 않아 1몰 → 입자 <strong>1몰</strong> (**$i = 1$**).</li><li>**강전해질 $\text{NaOH}$**는 물에서 $\text{NaOH}(s) \to \text{Na}^+(aq) + \text{OH}^-(aq)$로 <strong>완전 해리</strong>되므로, $\text{NaOH}$ 1몰을 녹이면 실제로는 $\text{Na}^+$ 1몰 + $\text{OH}^-$ 1몰 = <strong>총 입자 2몰</strong>이 됩니다 (**$i = 2$**)!</li><li>따라서 같은 $0.1\text{ m}$ 용액이라도 $\text{NaOH}$는 포도당보다 어는점 내림이 <strong>2배</strong>, $\text{CaCl}_2$ ($\text{Ca}^{2+} + 2\text{Cl}^-$, **$i = 3$<strong>)는 </strong>3배** 큽니다!</li><li>**노르말농도($N$) · 당량 · 당량점**:</li><li>$N = n(\text{가수}) \times M$ (예: $\text{HCl}, \text{NaOH}$는 $n=1 \Rightarrow N=M$ / $\text{H}_2\text{SO}_4, \text{Ca(OH)}_2$는 $n=2 \Rightarrow N=2M$).</li><li><strong>중화 당량점</strong>: 산의 $\text{H}^+$ 몰수 = 염기의 $\text{OH}^-$ 몰수 → **$n_1 M_1 V_1 = n_2 M_2 V_2$** (또는 $N_1 V_1 = N_2 V_2$).</li></ul>
+<h2>2. 내가 자주 혼동하는 개념 비교표</h2>
+<table><thead><tr><th>혼동 쌍</th><th>개념 A</th><th>개념 B</th><th>시험장 1초 구분 기준</th></tr></thead><tbody><tr><td>**몰농도($M$) vs 몰랄농도($m$)**</td><td>$\text{mol} / \text{용액 L}$ (온도 의존)</td><td>$\text{mol} / \text{용매 kg}$ (온도 무관)</td><td>pH·적정 = $M$ / **어는점·끓는점 = $m$**</td></tr><tr><td>**평형상수 $K$ vs 반응지수 $Q$**</td><td>평형 도달 후 고정값(온도만 영향)</td><td>현재 임의 시점의 농도비</td><td>$Q < K$ 정반응 / **$Q > K$ 역반응**</td></tr><tr><td><strong>아레니우스 vs 브뢴스테드 염기</strong></td><td>물에서 $\text{OH}^-$ 직접 방출 ($\text{NaOH}$)</td><td>$\text{H}^+$ 수용 (**$\text{NH}_3$**)</td><td>$\text{OH}$ 없는 염기 나오면 **$\text{NH}_3$**!</td></tr><tr><td><strong>산화제 vs 환원제</strong></td><td>자신은 <strong>환원</strong>(산화수↓), 남을 산화</td><td>자신은 <strong>산화</strong>(산화수↑), 남을 환원</td><td>금속 <strong>이온화 경향 클수록 환원력↑</strong></td></tr><tr><td><strong>정촉매 vs 온도 상승</strong></td><td>$E_a$↓, 정·역 모두 빨라짐, **$K$ 불변**</td><td>입자 운동↑, **$K$ 값 자체가 변함**</td><td>촉매는 평형 이동 X, <strong>도달 시간만 단축</strong></td></tr><tr><td><strong>LA 스모그 vs 런던 스모그</strong></td><td>$\text{NO}_x$ + VOC + 자외선 → $\text{O}_3$, PAN</td><td>석탄 연소 $\text{SO}_2$ + 매연 + 안개</td><td>햇빛·광화학·오존 = <strong>LA 스모그</strong></td></tr><tr><td><strong>오존파괴 vs 온실기체</strong></td><td><strong>CFCs, 할론 (Cl, Br 원소)</strong></td><td>$\text{CO}_2, \text{CH}_4, \text{N}_2\text{O}$</td><td>$\text{CO}_2$는 온실기체이지 오존파괴 X!</td></tr></tbody></table>
+<h2>3. 공식과 계산법 &amp; Casio fx-991ES PLUS 2 사용법 (⑥ 완비)</h2>
+<h3>기본 풀이 3단계 알고리즘 (모든 화학 계산 공통)</h3>
+<ol><li><strong>주어진 단위 확인</strong>: <code>mL → L (÷1000)</code>, <code>℃ → K (+273)</code>, <code>mmHg → atm (÷760)</code>, <code>g → kg (÷1000)</code>부터 먼저 통일!</li><li>**몰수($n$)로 변환**: 질량($g$)이 나오면 $\div M$, 몰농도($M$)×부피($L$) = 몰수, 기체는 $PV/RT$.</li><li><strong>구하는 단위로 변환</strong>: 최종 질문이 <code>g</code>, <code>M</code>, <code>pH</code>, <code>s⁻¹</code>, <code>g/L</code> 중 무엇인지 확인 후 단위 소거 검증.</li></ol>
+<h3>Casio fx-991ES PLUS 2 실전 버튼 가이드</h3>
+<table><thead><tr><th>작업</th><th>누를 버튼 순서</th><th>실전 예시</th></tr></thead><tbody><tr><td>**자연로그 $\ln x$**</td><td><code>[ln]</code> → 숫자 → <code>[)]</code> → <code>[=]</code></td><td>$\ln 2$: <code>[ln]</code> <code>2</code> <code>[)]</code> <code>[=]</code> → <code>0.6931...</code></td></tr><tr><td>**상용로그 $\log_{10} x$**</td><td><code>[log]</code> → 숫자 → <code>[)]</code> → <code>[=]</code></td><td>$-\log(0.005)$: <code>[(-)]</code> <code>[log]</code> <code>0.005</code> <code>[)]</code> <code>[=]</code> → <code>2.301</code></td></tr><tr><td>**$e^x$ (1차 농도 잔존량)**</td><td><code>[SHIFT]</code> → <code>[ln]</code> ($e^{\square}$) → 지수 → <code>[=]</code></td><td>$e^{-0.1 \times 5}$: <code>[SHIFT]</code> <code>[ln]</code> <code>[(-)]</code> <code>0.5</code> <code>[=]</code> → <code>0.6065</code></td></tr><tr><td>**$10^x$ (pH → $[\text{H}^+]$)**</td><td><code>[SHIFT]</code> → <code>[log]</code> ($10^{\square}$) → <code>[(-)]</code> pH → <code>[=]</code></td><td>pH 2.3의 $[\text{H}^+]$: <code>[SHIFT]</code> <code>[log]</code> <code>[(-)]</code> <code>2.3</code> <code>[=]</code> → <code>5.01×10⁻³</code></td></tr><tr><td>**지수 표기 ($\times 10^x$)**</td><td>숫자 → <code>[×10^x]</code>(하단 중앙) → 지수</td><td>$3\times 10^8$: <code>3</code> <code>[×10^x]</code> <code>8</code> <em>(곱하기 기호 따로 누르지 마세요!)</em></td></tr><tr><td><strong>음수 부호 주의!</strong></td><td>뺄셈 <code>[-]</code> 대신 <strong>음수 전용 <code>[(-)]</code></strong> 사용</td><td><code>10⁻²</code> 입력 시 <code>[×10^x]</code> <code>[(-)]</code> <code>2</code> (Syntax Error 방지!)</td></tr><tr><td><strong>분수 ↔ 소수 변환</strong></td><td>결과 화면에서 <strong><code>[S⇔D]</code></strong> 버튼</td><td><code>9/20</code> → <code>[S⇔D]</code> → <code>0.45</code></td></tr><tr><td><strong>방정식 자동풀이 (SOLVE)</strong></td><td>식 입력(미지수 <code>[ALPHA]</code> <code>[)]</code> = $X$, 등호 <code>[ALPHA]</code> <code>[CALC]</code> = <code>=</code>) → <strong><code>[SHIFT]</code> <code>[CALC]</code></strong> → 초기값 <code>[=]</code> → <strong><code>[=]</code></strong></td><td><code>10 × X = 0.3 × 15</code> → <code>[SHIFT]</code> <code>[CALC]</code> <code>[=]</code> → <code>X = 0.45</code></td></tr></tbody></table>
+<h3>계산기 필수 문제 vs 암산 5초 컷 문제 구분</h3>
+<ul><li><strong>⚡ 암산으로 바로 끝낼 문제 (계산기 잡으면 시간 낭비!)</strong>:</li><li>$0.001\text{ M HCl}$ ($\text{pH}=3$), $10^{-2}\text{ M NaOH}$ ($\text{pH}=12$)</li><li>1차 반응 반감기가 정수 배인 경우 ($0.4\text{M} \to 0.1\text{M}$ = 1/4 = 반감기 2회 → $\frac{2\ln 2}{k}$)</li><li>간단한 중화적정·희석 ($2.0\text{M}\times 100 = M_2\times 500 \Rightarrow 0.4\text{M}$)</li><li>그레이엄 법칙 제곱수 ($\sqrt{64/16} = \sqrt{4} = 2$)</li><li>산화수 계산 ($\text{H}_2\text{CO}_3$: $+2 + x - 6 = 0 \Rightarrow x = +4$)</li><li><strong>🧮 계산기 적극 사용할 문제</strong>:</li><li>이상기체 부피·밀도 ($R = 0.082$ 곱셈/나눗셈, $d = PM/RT$)</li><li>$\log 2 = 0.3$ 이외의 소수 pH, $K_a = \frac{C\alpha^2}{1-\alpha}$, $[\text{H}^+] = \sqrt{K_a C}$</li><li>1차 반응 비정수 시간/농도 ($\ln([A]_0/[A]_t) = kt$, $e^{-kt}$)</li><li>전자기파 파장 ($\lambda = c/\nu = 3\times 10^8 / (150\times 10^6) = 2\text{ m}$)</li></ul>
+<h2>4. 문제 유형별 풀이 알고리즘 (6단계 정석 계산 예시)</h2>
+<h3>[유형 1] 1차 반응 속도상수($k$) ↔ 반감기($t_{1/2}$) 상호 역산 (★최우선)</h3>
+<ul><li><strong>판별 기준</strong>: 문제에 <code>&quot;1차 반응&quot;</code> + <code>&quot;절반(50%)&quot;</code> 또는 <code>&quot;0.4M → 0.1M&quot;</code>이 나오면 무조건 **$t_{1/2} = \dfrac{\ln 2}{k}$**!</li><li>$k$를 주고 시간(반감기)을 물으면 → $t_{1/2} = \dfrac{0.693}{k}$ (나누기!)</li><li>반감기($t_{1/2}$)를 주고 $k$를 물으면 → $k = \dfrac{0.693}{t_{1/2}}$ (역시 0.693을 반감기로 나누기!)</li></ul>
+<div class="example-box"><strong>실전 예시 A (반감기→소요시간, 기출 <code>2019_44</code>)</strong>: 1차 반응 $A \to B$에서 A의 농도가 $0.4\text{ M}$에서 $0.1\text{ M}$로 감소하는 데 걸리는 시간은? (속도상수 $k$)<br>1. <strong>주어진 값</strong>: 1차 반응, $[A]_0 = 0.4\text{ M}$, $[A]_t = 0.1\text{ M}$, 속도상수 $k$.<br>2. <strong>구할 값</strong>: 소요 시간 $t$.<br>3. <strong>공식 선택</strong>: 1차 반응에서 농도가 정확히 $1/4 = (1/2)^2$이 되었으므로 반감기 2회 공식 $t = 2 \times t_{1/2}$ 선택.<br>4. <strong>숫자 대입</strong>: $t_{1/2} = \dfrac{\ln 2}{k}$ 이므로 $t = 2 \times \dfrac{\ln 2}{k}$.<br>5. <strong>계산 과정</strong>: 왜 2를 곱하는가? $0.4 \to 0.2$ (1회 반감기) $\to 0.1$ (2회 반감기)이기 때문! (적분식으로도 $\ln(0.4/0.1) = \ln 4 = 2\ln 2 = kt \Rightarrow t = \dfrac{2\ln 2}{k}$).<br>6. <strong>정답 확인</strong>: **$\dfrac{2\ln 2}{k}$** (단위: 시간, $k$가 $\text{s}^{-1}$이면 $\text{s}$).</div>
+<div class="example-box">**실전 예시 B (역산: 반감기→속도상수 $k$)**: 어떤 1차 반응의 반감기가 $100\text{ s}$일 때 속도상수 $k$는?<br>1. <strong>주어진 값</strong>: 1차 반응, $t_{1/2} = 100\text{ s}$.<br>2. <strong>구할 값</strong>: 속도상수 $k$ (단위 $\text{s}^{-1}$).<br>3. <strong>공식 선택</strong>: $t_{1/2} = \dfrac{\ln 2}{k}$를 $k$에 대해 정리 → $k = \dfrac{\ln 2}{t_{1/2}}$.<br>4. <strong>숫자 대입</strong>: $k = \dfrac{0.693}{100\text{ s}}$.<br>5. <strong>계산 과정</strong>: 왜 100으로 나누는가? $k$와 $t_{1/2}$는 반비례(반응이 빠를수록 $k$가 크고 반감기는 짧음).<br>6. <strong>정답 확인</strong>: **$6.93 \times 10^{-3}\text{ s}^{-1}$** (<code>s⁻¹</code> 단위 확인!).</div>
+<h3>[유형 2] 중화적정 &amp; pH 계산 (기출 <code>2017_53</code>, <code>2018_44</code>)</h3>
+<div class="example-box"><strong>실전 예시 (기출 <code>2017_53</code> — 내 오답 4/6회)</strong>: $\text{HCl}$ 수용액 $10\text{ mL}$에 $0.30\text{ M NaOH}$ 수용액 $15\text{ mL}$를 첨가해 pH 7이 되었다. $\text{HCl}$의 몰농도는?<br>1. <strong>주어진 값</strong>: $V_1 = 10\text{ mL}$ ($\text{HCl}, n_1=1$), $M_2 = 0.30\text{ M}$, $V_2 = 15\text{ mL}$ ($\text{NaOH}, n_2=1$), 중화점(pH 7).<br>2. <strong>구할 값</strong>: $\text{HCl}$ 몰농도 $M_1$.<br>3. <strong>공식 선택</strong>: 중화점($\text{H}^+$ 몰수 = $\text{OH}^-$ 몰수)이므로 $n_1 M_1 V_1 = n_2 M_2 V_2$. <em>(양변 모두 mL이면 L로 안 바꿔도 약분됨!)</em><br>4. <strong>숫자 대입</strong>: $1 \times M_1 \times 10 = 1 \times 0.30 \times 15$.<br>5. <strong>계산 과정</strong>: $M_1 = \dfrac{0.30 \times 15}{10} = \dfrac{4.5}{10} = 0.45$ *(왜 10으로 나누는가? 총 $\text{OH}^-$ 밀리몰 $4.5\text{ mmol}$을 $\text{HCl}$ 부피 $10\text{ mL}$로 나눠야 농도 $\text{mmol/mL} = \text{M}$이 나옴)*.<br>6. <strong>정답 확인</strong>: **$0.45\text{ M}$**.</div>
+<h3>[유형 3] 기압을 주고 기체 밀도 계산 (최신 기말 후기 출제!)</h3>
+<div class="example-box"><strong>실전 예시</strong>: $27^\circ\text{C}$, $2\text{ atm}$에서 산소 기체($\text{O}_2$, 분자량 $32$)의 밀도($\text{g/L}$)는?<br>1. <strong>주어진 값</strong>: $T = 27 + 273 = 300\text{ K}$, $P = 2\text{ atm}$, $M = 32\text{ g/mol}$, $R = 0.082$.<br>2. <strong>구할 값</strong>: 밀도 $d$ ($\text{g/L}$).<br>3. <strong>공식 선택</strong>: 기체 압력·온도·분자량으로 밀도를 묻므로 $d = \dfrac{PM}{RT}$.<br>4. <strong>숫자 대입</strong>: $d = \dfrac{2 \times 32}{0.082 \times 300}$.<br>5. <strong>계산 과정</strong>: 분자 $64$, 분모 $24.6$ → $64 \div 24.6 \approx 2.60$. *(압력이 높고 분자량이 클수록 기체가 빽빽하므로 $P, M$을 곱하고, 온도가 높으면 팽창하므로 $T$로 나눈다!)*<br>6. <strong>정답 확인</strong>: **$2.60\text{ g/L}$**.</div>
+<h3>[유형 4] NaOH 어는점 내림 (반트호프 인자 $i$ 적용)</h3>
+<div class="example-box"><strong>실전 예시</strong>: 물 $1\text{ kg}$에 $\text{NaOH}$ $40\text{ g}$(분자량 40)을 녹인 수용액의 어는점은? ($K_f = 1.86^\circ\text{C/m}$)<br>1. <strong>주어진 값</strong>: 용질 $\text{NaOH}$ $40\text{ g}$ ($M=40$), 용매 물 $1\text{ kg}$, $K_f = 1.86$, $\text{NaOH} \to \text{Na}^+ + \text{OH}^-$ ($i = 2$).<br>2. <strong>구할 값</strong>: 용액의 어는점 $T_f$.<br>3. <strong>공식 선택</strong>: 전해질 어는점 내림 $\Delta T_f = i \cdot K_f \cdot m$.<br>4. <strong>숫자 대입</strong>: 몰수 $n = 40/40 = 1\text{ mol}$, 몰랄농도 $m = 1\text{ mol} / 1\text{ kg} = 1\text{ m}$ → $\Delta T_f = 2 \times 1.86 \times 1 = 3.72^\circ\text{C}$.<br>5. <strong>계산 과정</strong>: 물 원래 어는점 $0^\circ\text{C}$에서 $3.72^\circ\text{C}$ 내려가므로 $-3.72^\circ\text{C}$. *(비전해질이었다면 $i=1$로 $-1.86^\circ\text{C}$!)*<br>6. <strong>정답 확인</strong>: **$-3.72^\circ\text{C}$**.</div>
+<h2>5. 자주 틀리는 함정과 오답 이유 (내 실제 오답 기반)</h2>
+<ol><li><strong>브뢴스테드 염기 함정 (<code>2019_46</code>, 6/8 오답)</strong>: &quot;$\text{OH}$가 있어야 염기&quot;라고 착각 → **$\text{NH}_3$**가 정답!</li><li><strong>1차 반응 속도상수 단위 (<code>2019_43</code>, 5/7 오답)</strong>: 농도($\text{M}$)가 약분되므로 **$s^{-1}$**만 남는다! ($\text{M}\cdot\text{s}^{-1}$은 0차, $\text{M}^{-1}\cdot\text{s}^{-1}$은 2차)</li><li><strong>해수 pH 7.5 탄산종 (<code>2019_60</code>, 4/4 오답)</strong>: $\text{H}_2\text{CO}_3$(산성)나 $\text{CO}_3^{2-}$(강염기 pH&gt;10)가 아니라 중성~해수는 무조건 **$\text{HCO}_3^-$**!</li><li><strong>강염기 pH 계산 시 pOH를 그대로 답으로 고르는 실수 (<code>2019_49</code>, 3/3 오답)</strong>: $10^{-2}\text{ M NaOH}$는 <strong>pOH = 2</strong>이므로 반드시 $14 - 2 = \mathbf{12}$로 변환!</li><li><strong>뷰테인 연소 계수 (<code>기초_24</code>, 7/13 오답)</strong>: $2\text{C}_4\text{H}_{10} + 13\text{O}_2 \to 8\text{CO}_2 + 10\text{H}_2\text{O}$ → 앞의 <code>2</code>는 이미 주어졌고 <code>a+b+c = 13+8+10 = 31</code>!</li></ol>
+<h2>6. 기출 변형 응용 유형 5종 대비</h2>
+<table><thead><tr><th>변형 유형</th><th>기출 원형</th><th>이렇게 변형되어도 푼다!</th></tr></thead><tbody><tr><td><strong>1. 기출 동일형</strong></td><td>$0.005\text{ M HCl}$ pH (<code>2018_44</code>)</td><td>$0.05\text{ M NaOH}$ → $\text{pOH}=1.3 \Rightarrow \text{pH}=12.7$</td></tr><tr><td><strong>2. 표현 변형형</strong></td><td>&quot;환원력이 가장 큰 금속&quot; (<code>2015_55</code>)</td><td>&quot;가장 산화되기 쉬운 금속&quot; / &quot;이온화 경향이 가장 큰 금속&quot; = <strong>전부 같은 질문!</strong></td></tr><tr><td><strong>3. 개념 결합형</strong></td><td>촉매 + 화학평형 (<code>2017_37</code>, <code>2016_39</code>)</td><td>&quot;정촉매 첨가 시 $E_a$↓, $k$↑, **단 평형상수 $K$와 $\Delta H$는 불변**&quot;</td></tr><tr><td><strong>4. 계산 조건 변형형</strong></td><td>$0.4\text{M}\to 0.1\text{M}$ 시간 (<code>2019_44</code>)</td><td>$0.8\text{M}\to 0.1\text{M}$ (1/8 = 반감기 <strong>3회</strong> → $\frac{3\ln 2}{k}$) / 반감기 주고 $k$ 역산</td></tr><tr><td><strong>5. 오답 유도형</strong></td><td>오존파괴물질 아닌 것 (최신 후기)</td><td>$\text{CO}_2$, $\text{CH}_4$를 섞어 오답 유도 → <strong>온실기체 vs 오존파괴(Cl·Br/CFCs)</strong> 분리!</td></tr></tbody></table>
+<h2>7. 마지막 5분 암기용 초압축 요약</h2>
+<ul><li><strong>1차 반응</strong>: $k$ 단위 = **$\text{s}^{-1}$**, $t_{1/2} = \dfrac{\ln 2}{k}$ (초기농도 무관), $1/2^n$ 시간 = $\dfrac{n\ln 2}{k}$</li><li><strong>pH 암산</strong>: $\text{pH}+\text{pOH}=14$, $\log 2=0.3$, $\log 5=0.7$ | 약산 $[\text{H}^+]=\sqrt{K_a C}$, $K_a \approx C\alpha^2$</li><li><strong>평형 방향</strong>: $Q < K$ 정반응 / $Q > K$ 역반응 / 공통이온 넣으면 침전↑(용해도↓)</li><li><strong>기체·용액</strong>: $d = \dfrac{PM}{RT}$, $\dfrac{v_1}{v_2}=\sqrt{\dfrac{M_2}{M_1}}$, $\Delta T_f = i K_f m$ ($\text{NaOH}: i=2$), $n_1M_1V_1 = n_2M_2V_2$</li><li><strong>분석·환경</strong>: $A = \varepsilon bc$, $c = \lambda\nu$ ($3\times 10^8$), **해수 pH 7.5 = $\text{HCO}_3^-$<strong>, </strong>LA스모그 = $\text{NO}_x$+VOC+자외선→$\text{O}_3$<strong>, </strong>오존파괴 = Cl·Br(CFCs)**, 에테인 $\text{C}_2\text{H}_6$ · 뷰테인 $\text{C}_4\text{H}_{10}$ · 에탄올 $\text{C}_2\text{H}_5\text{OH}$</li></ul>
+    </section>
+    
+    <section class="subject-sheet" data-sub="bio" style="--accent: #0f766e;">
+      <h1>[B] 생물과학 기말시험 개인 맞춤형 치트 시트</h1>
+<div class="example-box"><strong>내 학습 현황 (2026-12-11 통합)</strong>: 진도 394/399 (<strong>98.7%</strong> 완주!) · 정답률 <strong>63.8%</strong> · 오답 157문항 · 북마크 141문항<br><strong>최우선 보완 단원</strong>: 세포호흡·광합성(40~53%), 세포분열·멘델(53.2%), DNA 복제·전사·번역(52.9%), 동물 생리·항상성·행동생태학</div>
+<h2>1. 시험 직전 반드시 외워야 하는 핵심 개념</h2>
+<h3>① 세포 · 생체고분자 · 효소 · 물 · 물질이동 (1~3강)</h3>
+<ul><li><strong>물의 4대 생명 기능</strong> (수소결합 덕분): ① 높은 비열(체온 유지·항상성) ② 응집력·부착력(식물 물관 수분 상승) ③ 얼음의 낮은 밀도(수생생물 월동) ④ 극성 용매(물질 운반·화학반응 매질).</li><li><strong>효소(Enzyme)</strong>: 단백질 촉매 — **활성화 에너지($E_a$)를 낮춰** 반응속도 증가 (반응 자체의 $\Delta G$는 불변, 최적 온도·pH 존재, 고온에서 변성). 단백질 나선($\alpha$-helix) = <strong>2차 구조</strong> (<code>2018_45</code>).</li><li><strong>세포 소기관 핵심 매칭</strong>:</li><li><strong>핵/염색질</strong>: DNA + 히스톤 단백질 복합체 (<code>2019_43</code>, 4/4 오답).</li><li><strong>리보솜</strong>: mRNA 유전암호를 <strong>단백질로 번역</strong>하는 장소 (<code>2019_60</code>).</li><li><strong>조면(거친면)소포체</strong>: 리보솜 부착, <strong>합성된 단백질 가공·수송</strong> (<code>2019_45</code>) / <strong>활면소포체</strong>: 지질 합성·해독·$\text{Ca}^{2+}$ 저장.</li><li><strong>골지체</strong>: 단백질·지질 변형·포장·분비(소낭 형성) / <strong>리소좀</strong>: 가수분해효소로 세포 내 소화.</li><li><strong>미토콘드리아</strong>: <strong>식물·동물 모두</strong>에서 유기물의 화학에너지를 <strong>ATP로 전환</strong> (<code>2019_50</code> — 엽록체 아님!).</li><li><strong>엽록체</strong>: 식물 광합성(명반응=틸라코이드, 캘빈회로=스트로마).</li><li><strong>세포막과 물질 이동</strong>: 인지질 이중층(<strong>유동모자이크 모델</strong>).</li><li><strong>수동수송(ATP 불필요, 고→저)</strong>: 단순확산($\text{O}_2, \text{CO}_2$, 폐 가스교환), 촉진확산(단백질 통로), <strong>삼투</strong>(반투과성 막 통한 물 이동).</li><li><strong>능동수송(ATP 소비, 저→고)</strong>: $\text{Na}^+/\text{K}^+$ 펌프 (세포 밖으로 $3\text{Na}^+$, 안으로 $2\text{K}^+$).</li></ul>
+<h3>② 광합성 · 세포호흡 (4~5강 — 내 최다 오답 구간!)</h3>
+<ul><li><strong>광합성</strong>: $6\text{CO}_2 + 6\text{H}_2\text{O} + \text{빛} \to \text{C}_6\text{H}_{12}\text{O}_6 + 6\text{O}_2$</li><li><strong>명반응(틸라코이드 막)</strong>: 물($\text{H}_2\text{O}$) 광분해 → **$\text{O}_2$ 방출<strong>, 전자전달계 → </strong>ATP + NADPH** 생성.</li><li><strong>암반응 / 캘빈회로(스트로마)</strong>: 루비스코(RuBisCO)로 **$\text{CO}_2$ 고정** (<code>2019_48</code>, 4/4 오답) → G3P → 포도당 합성.</li><li><strong>C3 / C4 / CAM</strong>: <strong>C4</strong> = 옥수수·사탕수수 등 <strong>열대성 초본</strong> (<code>2019_49</code>, 광호흡 억제) / <strong>CAM</strong> = 선인장·다육식물 (**밤에 기공 열어 $\text{CO}_2$ 고정**).</li><li><strong>세포호흡 3단계</strong>:</li><li><strong>해당과정(세포질, 산소 불필요)</strong>: 포도당 → 피루브산 2개 + $2\text{ATP} + 2\text{NADH}$.</li><li><strong>크렙스(TCA) 회로(미토콘드리아 기질)</strong>: $\text{CO}_2$ 방출 + 다량의 <strong>NADH</strong> (<code>2019_53</code>, 3/3 오답) + $\text{FADH}_2$ + $2\text{ATP}$.</li><li><strong>산화적 인산화 / 전자전달계(미토콘드리아 내막)</strong>: $\text{H}^+$ 농도기울기로 대량 ATP 합성, 최종 전자수용체 = **$\text{O}_2$** → $\text{H}_2\text{O}$ 생성.</li></ul>
+<h3>③ 세포주기 · 유사분열 · 유전 · DNA 발현 (3·6~9강 — 정답률 52~53%)</h3>
+<ul><li><strong>세포주기</strong>: **$G_1$(생장) → $S$(DNA 복제·합성!) → $G_2$(분열 준비) → $M$(유사분열 + 세포질분열)**.</li><li><strong>유사분열(체세포분열) 4단계</strong>:</li><li><strong>전기</strong>: 염색질 응축 → 염색체 형성, 핵막 소실, 방추사 형성.</li><li><strong>중기</strong>: 염색체가 <strong>세포 적도판(중앙)</strong>에 일렬 배열 (핵형 분석 최적기!).</li><li><strong>후기</strong>: <strong>자매염색분체 분리</strong>되어 양극으로 이동.</li><li><strong>말기</strong>: 핵막 재형성, 염색체 풀림 → 세포질분열 (동물=수축환 만입, 식물=세포판 형성).</li><li><strong>DNA 구조 &amp; 중심원리</strong>:</li><li><strong>이중나선 · 역평행 · 상보적 염기쌍</strong>: **$\text{A}=\text{T}$ (수소결합 2개)<strong>, </strong>$\text{C}\equiv\text{G}$ (수소결합 3개)*<em> (<code>2019_58</code>). </em>(함정: &quot;염기서열의 중복성&quot;은 DNA 구조 특징 아님! <code>2019_57</code>)*</li><li><strong>전사 후 가공</strong>: <strong>인트론(Intron) 제거</strong>, 단백질로 번역되는 <strong>엑손(Exon)</strong>만 연결(스플라이싱, <code>2019_59</code>).</li><li><strong>플라스미드</strong>: 박테리아의 주 염색체 외 별도의 <strong>원형 DNA</strong> (<code>2019_61</code>, 유전자 클로닝 벡터).</li><li><strong>전이인자(Transposon)</strong>: 염색체 내에서 위치를 이동할 수 있는 유전자.</li></ul>
+<h3>④ 식물 생장 · 식물 호르몬 (10~11강)</h3>
+<ul><li><strong>5대 식물 호르몬</strong>: <strong>옥신</strong>(굴광성·정아우세·세포신장), <strong>지베렐린</strong>(줄기 신장·종자 발아 촉진), <strong>시토키닌</strong>(세포분열·노화 억제), <strong>에틸렌</strong>(과실 성숙·<strong>낙엽 촉진</strong>), <strong>앱시스산(ABA)</strong>(종자 휴면 유지·가뭄 시 <strong>기공 폐쇄</strong>).</li><li><strong>피토크롬 &amp; 광주성</strong>: 적색광/근적외광 감지. 개화 결정은 낮이 아니라 <strong>연속된 밤(암기)의 길이</strong>! (장일식물=밤이 짧을 때 개화, 단일식물=밤이 길 때 개화).</li></ul>
+<h3>⑤ 동물 조직 · 순환 · 호흡 · 면역 · 신경 · 항상성 (12~14강)</h3>
+<ul><li><strong>동물 4대 기본 조직</strong>: <strong>상피조직</strong>(보호·분비·흡수), <strong>결합조직</strong>(뼈·연골·<strong>혈액</strong>·지방), <strong>근육조직</strong>(골격근·심장근·평활근 — 수축 필수 이온 **$\text{Ca}^{2+}$<strong> <code>2019_68</code>), </strong>신경조직**(뉴런·신경교세포).</li><li><strong>순환계 &amp; 호흡계</strong>: 심장→동맥→모세혈관(물질교환)→정맥→심장. 폐포 가스교환 = <strong>분압차 단순 확산</strong>.</li><li><strong>면역</strong>: 선천면역(피부·식세포·염증) vs 후천(적응)면역(**B세포→형질세포→항체($\gamma$-글로불린)<strong> 체액성 면역 / </strong>T세포** 세포성 면역).</li><li><strong>신경세포(뉴런) &amp; 활동전위</strong>:</li><li>휴지전위($-70\text{ mV}$, $\text{Na}^+/\text{K}^+$ 펌프 유지) → 자극 역치 도달 → **탈분극($\text{Na}^+$ 통로 열림·유입)<strong> → </strong>재분극($\text{K}^+$ 통로 열림·유출)** → 과분극 → 휴지전위 회복.</li><li><strong>시냅스 전달</strong>: 축삭 말단 시냅스 소낭에서 <strong>아세틸콜린</strong> 등 신경전달물질 방출 → 다음 뉴런 흥분.</li><li><strong>항상성 조절 회로의 순서 (★14강 단골!)</strong>:</li><li><strong>자극(변화 발생) → 수용기(감지) → 구심성 경로 → 통합중추(뇌/시상하부) → 원심성 경로 → 효과기(근육·샘) → 반응(음성 피드백으로 원상 복구)</strong></li><li>예(혈당): 혈당↑ → 이자 β세포 → <strong>인슐린</strong> 분비 → 글리코겐 합성 → 혈당↓ / 혈당↓ → α세포 → <strong>글루카곤</strong> → 혈당↑.</li></ul>
+<h3>⑥ 생태계 · 행동생태학 · 생물학적 종 개념 (14~15강)</h3>
+<ul><li><strong>생태계 계층</strong>: 개체 → <strong>개체군</strong>(같은 종) → <strong>군집</strong>(서로 다른 여러 종, 특징 결정 = <strong>종다양성·우점종</strong> <code>2017_44</code>) → <strong>생태계</strong>(군집+무생물 환경) → <strong>생물권</strong>(지구 전체 생명 서식지, 구성단위 = 생태계).</li><li><strong>에너지 흐름 vs 물질 순환</strong>: 에너지는 <strong>일방통행(영양단계당 평균 10% 전달)</strong>, 물질(탄소·질소)은 <strong>순환</strong> (육상식물-대기 탄소순환 주기 $\approx$ <strong>18년</strong> <code>2018_43</code>).</li><li><strong>행동생태학 핵심 5용어</strong>:</li><li><strong>각인(Imprinting)</strong>: 부화 직후 결정적 시기에 처음 본 대상을 어미로 기억 (비가역적).</li><li><strong>시행착오(조작적 조건화)</strong>: 여러 행동을 시도하다 보상/처벌을 통해 학습.</li><li><strong>습관화(Habituation)</strong>: 해롭지 않은 반복 자극을 점차 무시하는 가장 단순한 학습.</li><li><strong>생체시계(일주기 리듬)</strong>: 약 24시간 주기로 내재적으로 조절되는 생리·행동 리듬.</li><li><strong>세력권(영역행동)</strong>: 먹이·번식지를 독점하기 위해 특정 공간을 방어 / <strong>우성순위(서열제)</strong>: 무리 내 다툼을 줄이고 자원 배분 효율화.</li><li><strong>생물학적 종 개념(마이어, Ernst Mayr)</strong>: 자연 상태에서 서로 <strong>교배하여 생식 능력이 있는 자손</strong>을 낳을 수 있고, 다른 집단과는 <strong>생식적으로 격리</strong>된 자연 개체군 <em>(한계: 무성생식 생물·화석 종에는 적용 불가!)</em>.</li></ul>
+<h2>2. 내가 자주 혼동하는 개념 비교표</h2>
+<table><thead><tr><th>혼동 쌍</th><th>개념 A</th><th>개념 B</th><th>시험장 1초 구분 기준</th></tr></thead><tbody><tr><td><strong>원핵세포 vs 진핵세포</strong></td><td>핵막·막성 소기관 <strong>없음</strong>, 원형 DNA, <strong>플라스미드</strong> 보유</td><td>핵막·미토콘드리아·소포체 <strong>있음</strong>, 선형 염색체</td><td>세균·고균 = 원핵 / 동·식물·균류 = 진핵</td></tr><tr><td><strong>유사분열 vs 감수분열</strong></td><td>1회 분열, $2n \to 2n$ (딸세포 2개), 유전적 동일</td><td>2회 분열, $2n \to n$ (생식세포 4개), 교차·독립분배</td><td>체세포 생장·재생 = 유사 / <strong>생식세포 = 감수</strong></td></tr><tr><td><strong>광합성 명반응 vs 캘빈회로</strong></td><td><strong>틸라코이드</strong>, 빛·물 분해, $\text{O}_2$·ATP·NADPH 생성</td><td><strong>스트로마</strong>, 빛 직접 불필요, **$\text{CO}_2$ 고정**→당</td><td>장소(틸라코이드 vs 스트로마) + $\text{CO}_2$ 고정 = 캘빈!</td></tr><tr><td><strong>엽록체 vs 미토콘드리아</strong></td><td>빛에너지 → 포도당(유기물) <strong>합성</strong> (식물만)</td><td>유기물 → <strong>ATP 전환</strong> (동물 + <strong>식물 모두!</strong>)</td><td>&quot;식물에서 ATP 전환&quot; 물으면 <strong>미토콘드리아!</strong></td></tr><tr><td><strong>엑손 vs 인트론</strong></td><td>mRNA에 남아 <strong>단백질로 번역되는 부위</strong></td><td>스플라이싱 과정에서 <strong>잘려나가는 부위</strong></td><td><strong>Ex</strong>on = <strong>Ex</strong>pressed(발현·번역)!</td></tr><tr><td><strong>외배엽 vs 중배엽 vs 내배엽</strong></td><td>표피·<strong>신경계(뇌·척수)</strong>·감각기관</td><td><strong>근육·골격·순환(혈액)·배설·생식</strong></td><td><strong>소화관·폐·간·이자 = 내배엽</strong></td></tr><tr><td><strong>개체군 vs 군집</strong></td><td><strong>같은 종(1종)</strong>의 개체 집단</td><td><strong>여러 종</strong>의 개체군들이 모여 상호작용</td><td>종다양성·우점종은 <strong>군집</strong>의 특성!</td></tr></tbody></table>
+<h2>3. 핵심 수치·공식과 계산법</h2>
+<ul><li><strong>에너지 전달 효율(10% 법칙)</strong>: 생산자 $10{,}000\text{ kcal} \to$ 1차 소비자 $1{,}000 \to$ 2차 소비자 $100 \to$ 3차 소비자 $10\text{ kcal}$.</li><li><strong>멘델 유전 비율</strong>: 단성잡종 $F_2$ 표현형 = <strong>3:1</strong> (유전자형 1:2:1), 양성잡종 $F_2$ = <strong>9:3:3:1</strong>, 검정교배($Aa \times aa$) = <strong>1:1</strong>.</li><li><strong>샤가프 법칙(DNA 염기비)</strong>: $[A]=[T]$, $[C]=[G]$, $\dfrac{A+G}{T+C}=1$ (예: A가 20%이면 T=20%, C=30%, G=30%).</li><li><strong>세포호흡 ATP 수지</strong>: 해당과정 $2\text{ATP}$ + TCA $2\text{ATP}$ + 전자전달계 약 $26\sim 28\text{ATP}$ = 총 약 $30\sim 32\text{ATP}$.</li></ul>
+<h2>4. 문제 유형별 풀이 알고리즘</h2>
+<ol><li><strong>&quot;장소(어디서 일어나는가?)&quot; 문제</strong>:</li><li>해당과정 = <strong>세포질</strong> / 크렙스회로 = <strong>미토콘드리아 기질</strong> / 전자전달계 = <strong>미토콘드리아 내막</strong> / 명반응 = <strong>틸라코이드</strong> / 캘빈회로 = <strong>스트로마</strong> / 번역 = <strong>리보솜</strong>.</li><li><strong>&quot;항상성·호르몬 피드백&quot; 문제</strong>:</li><li>증가한 값을 <strong>다시 낮추는 방향</strong>이 음성 피드백! (혈당↑→인슐린, 체온↑→땀·혈관확장, 삼투압↑→ADH→AQP2 수분 재흡수).</li><li><strong>&quot;활동전위 그래프&quot; 문제</strong>:</li><li>올라갈 때(탈분극) = **$\text{Na}^+$ 유입<strong>, 내려올 때(재분극) = </strong>$\text{K}^+$ 유출**.</li></ol>
+<h2>5. 자주 틀리는 함정과 오답 이유 (내 실제 오답 기반)</h2>
+<ol><li><strong>식물 ATP 생성 소기관 (<code>2019_50</code>, 2/3 오답)</strong>: &quot;식물&quot;이라는 단어만 보고 엽록체 고르는 함정 → 유기물→ATP는 식물도 <strong>미토콘드리아</strong>!</li><li><strong>DNA 구조 특징 (<code>2019_57</code>, 3/4 오답)</strong>: &quot;염기서열의 중복성&quot;은 구조적 특징이 아님 (이중나선·상보적 결합·역평행이 정답).</li><li><strong>크렙스회로 생성물 (<code>2019_53</code>, 3/3 오답)</strong>: 포도당이나 $\text{O}_2$가 아니라 <strong>NADH</strong> (및 $\text{FADH}_2, \text{CO}_2$).</li><li><strong>결합조직에 혈액 포함 여부</strong>: 혈액은 액체 상태지만 <strong>결합조직</strong>에 속한다!</li><li><strong>장일식물 vs 단일식물</strong>: 낮 길이가 아니라 <strong>연속된 암기(밤) 길이</strong>가 결정한다! (밤중에 빛을 잠깐 비추면 단일식물은 개화 억제, 장일식물은 개화 촉진).</li></ol>
+<h2>6. 기출 변형 응용 유형 5종 대비</h2>
+<ul><li><strong>동일형</strong>: DNA 상보적 염기쌍 $\text{C}\equiv\text{G}$, 근육 수축 이온 $\text{Ca}^{2+}$, 번역 부위 엑손.</li><li><strong>표현 변형형</strong>: &quot;반복되는 무해 자극 무시&quot; = 습관화 / &quot;결정적 시기 각인&quot; = 로렌츠 거위.</li><li><strong>개념 결합형</strong>: 세포주기 $S$기(DNA 복제) + 유사분열 후기(자매염색분체 분리) 결합.</li><li><strong>계산 응용형</strong>: 샤가프 법칙 염기 % 계산, 에너지 10% 법칙 3차 소비자 에너지량 계산.</li><li><strong>오답 유도형</strong>: 생물학적 종 개념을 <strong>세균(무성생식)</strong>이나 <strong>화석</strong>에 적용 가능하다고 속이는 선지.</li></ul>
+<h2>7. 마지막 5분 암기용 초압축 요약</h2>
+<ul><li><strong>세포/대사</strong>: 염색질(DNA+히스톤), 리보솜(번역), 조면소포체(단백질 가공), <strong>식물 ATP=미토콘드리아</strong>, 캘빈회로(**$\text{CO}_2$ 고정<strong>), 크렙스(</strong>NADH**), C4(열대성 초본), CAM(밤 기공)</li><li><strong>유전/분열</strong>: 세포주기 **$G_1\to S(\text{DNA합성})\to G_2\to M$**, 중기(적도판), 후기(분체분리), $\text{C}\equiv\text{G}$, <strong>엑손(번역)</strong>, 플라스미드(세균 원형 DNA)</li><li><strong>동물/항상성</strong>: 활동전위(탈분극 $\text{Na}^+$ 유입 / 재분극 $\text{K}^+$ 유출), 근수축 **$\text{Ca}^{2+}$<strong>, 항상성 회로(</strong>자극→수용기→통합중추→효과기→반응**), 인슐린(β·혈당↓) vs 글루카곤(α·혈당↑)</li><li><strong>생태/행동</strong>: 에너지 <strong>10% 법칙</strong>, 탄소순환 <strong>18년</strong>, 군집(종다양성·우점종), 각인·습관화·시행착오·세력권·우성순위, 생물학적 종 개념(<strong>생식적 격리</strong>, 무성생식/화석 한계)</li></ul>
+    </section>
+    
+    <section class="subject-sheet" data-sub="agri" style="--accent: #15803d;">
+      <h1>[C] 토양 및 환경친화형농업 기말시험 개인 맞춤형 치트 시트</h1>
+<div class="example-box"><strong>내 학습 현황 (2026-12-11 통합)</strong>: 진도 387/391 (<strong>99.0%</strong> 완주!) · 정답률 <strong>61.4%</strong> · 오답 151문항 · 북마크 91문항<br><strong>최우선 보완 단원</strong>: 인증기준·유기축산(56.2%), 토양유기물·C/N비(50.9%), 녹비작물·윤작(51.6%), 토양물리(공극률·용적밀도)·화학성(동형치환·염류)</div>
+<h2>1. 시험 직전 반드시 외워야 하는 핵심 개념</h2>
+<h3>① 토양 입자 크기 · 토성 · 모래·미사·점토 특성 (2강)</h3>
+<ul><li><strong>입경 구분 (미국 농무성법 USDA &amp; 국제토양학회법 공통 핵심!)</strong>:</li><li><strong>점토(Clay)</strong>: <strong>0.002 mm 이하</strong> <em>(2 μm 이하 — 내 오답!)</em></li><li><strong>미사(Silt)</strong>: USDA <code>0.002 ~ 0.05 mm</code> / 국제토양학회 <code>0.002 ~ 0.02 mm</code></li><li><strong>모래(Sand)</strong>: USDA <code>0.05 ~ 2.0 mm</code> / 국제토양학회 <code>0.02 ~ 2.0 mm</code> <em>(2.0 mm 초과 = 자갈)</em></li><li><strong>토성(Soil Texture)</strong>: 모래·미사·점토의 <strong>상대적 비율</strong> (경운이나 유기물 시용으로 쉽게 바뀌지 않는 토양의 고유 성질). 가장 농업에 이상적인 토성 = <strong>양토(Loam)</strong>.</li><li><strong>토양 삼상(이상적 비율)</strong>: 고상(50% = 광물질 45% + 유기물 5%) : 액상(25%) : 기상(25%) → 즉 <strong>공극률 약 50%</strong>.</li></ul>
+<h3>② 토양 물리성 (용적밀도 · 입자밀도 · 공극률 · 유효수분)</h3>
+<ul><li>**입자밀도(진비중, $\rho_p$ / 진용적밀도)<strong>: 공극을 제외한 </strong>토양 고체 입자만의 밀도<strong> — 일반 광질토양 평균 </strong>약 $2.65\text{ g/cm}^3$** (유기물 많으면 낮아짐).</li><li>**용적밀도(가비중, $\rho_b$ / 전용적밀도)<strong>: </strong>공극을 포함한<strong> 자연 상태 토양의 단위 부피당 건조질량 — 일반 경작지 약 </strong>$1.1 \sim 1.4\text{ g/cm}^3$** (답압·다짐 심할수록 커지고, 유기물·떼알구조 발달 시 작아짐!).</li><li>**토양 공극률($P$, %)**: 토양 전체 부피 중 공극(물+공기)이 차지하는 비율:</li></ul>
+<div class="math-block">$$\text{공극률(\%)} = \left(1 - \frac{\text{용적밀도}(\rho_b)}{\text{입자밀도}(\rho_p)}\right) \times 100$$</div>
+<ul><li><strong>토양수분 &amp; 유효수분</strong>:</li><li><strong>포장용수량(Field Capacity, pF 1.8~2.5)</strong>: 비 온 뒤 중력수가 빠져나가고 토양이 보유한 최대 수분.</li><li><strong>영구위조점(Permanent Wilting Point, pF 4.2)</strong>: 식물이 물을 흡수하지 못해 시들어 회복 불가능한 한계 수분.</li><li><strong>유효수분(Available Water)</strong> = **포장용수량 $-$ 영구위조점** (모세관수 영역! 양토·미사질양토에서 가장 큼).</li></ul>
+<h3>③ 점토광물의 동형치환과 음전하 (CEC의 핵심 원리!)</h3>
+<ul><li><strong>동형치환(Isomorphous Substitution)</strong>: 점토광물(2:1형 몬모릴로나이트 등) 결정 격자 내에서 크기가 비슷한 <strong>고원자가 양이온이 저원자가 양이온으로 치환</strong>되는 현상.</li><li>예: 사면체의 $\text{Si}^{4+}$가 $\text{Al}^{3+}$로 치환, 또는 팔면체의 $\text{Al}^{3+}$가 $\text{Mg}^{2+}$·$\text{Fe}^{2+}$로 치환!</li><li><strong>결과</strong>: 양전하가 부족해지면서 <strong>영구 음전하(Permanent Negative Charge)</strong>가 발생 → pH 변화와 무관하게 토양이 **$\text{Ca}^{2+}, \text{Mg}^{2+}, \text{K}^+, \text{NH}_4^+$ 등 양이온을 흡착·보유(CEC 증가, 보비력 향상)*<em>! </em>(반면 $\text{NO}_3^-$ 음이온은 흡착되지 못해 용탈 손실 최다!)*</li></ul>
+<h3>④ 토양 침식 (풍식 · 수식) &amp; 경사지 토양관리 (3강)</h3>
+<ul><li>**수식(물 침식) 영향 요인 (범용토양유실공식 USLE: $A = R \cdot K \cdot L \cdot S \cdot C \cdot P$)**:</li><li>강우침식인자($R$: 강우강도·강우량), 토양침식성($K$: 미사·세사 많으면 취약, 유기물·입단 높으면 저항↑), **경사길이($L$)·경사도($S$)**, 작물피복($C$: 피복 높을수록 유실↓), 보전관리($P$).</li><li><strong>풍식(바람 침식) 영향 요인</strong>: 풍속, 건조한 사질토, 식생 피복 부족, 넓은 평탄지(방풍림·멀칭·피복작물로 억제).</li><li><strong>경사지 토양보전 3대 농법</strong>:</li><li><strong>등고선 재배</strong>: 경사면과 <strong>직각 방향(등고선 방향)</strong>으로 이랑을 만들어 빗물 유거 속도 저감.</li><li><strong>초생대(대상재배)</strong>: 경사지 중간중간에 띠 모양으로 <strong>풀·목초(초생)</strong>를 심어 유실토를 걸러냄.</li><li><strong>계단식 재배(테라스)</strong>: 급경사지를 계단 모양 평지로 조성해 유거수·토양유실 원천 차단.</li></ul>
+<h3>⑤ 녹비작물 · 입모 중 파종 · C/N비 · 유기재배 병해충 방제 (4~10강)</h3>
+<ul><li><strong>대표 월동 녹비작물 2대장 (논·밭)</strong>:</li><li><strong>헤어리베치(콩과)</strong>: 내한성 강해 <strong>중부 이북</strong>에서도 월동 가능, 질소고정량 매우 큼, <strong>파종량 약 6~9 kg/10a</strong> (단파 기준; 입모 중 파종 시 8~9 kg/10a).</li><li><strong>자운영(콩과)</strong>: 내한성 약해 <strong>남부지방 논</strong>에 적합, 벼 수확 전 <strong>입모 중 파종</strong>, <strong>파종량 약 3~5 kg/10a</strong> (종자가 매우 작음).</li><li><em>(주의: <strong>수단그래스</strong>는 하계 밭 녹비/제염용이므로 <strong>유기벼(논) 녹비로 부적합</strong>! <code>워크북_8_1</code>)</em></li><li><strong>입모 중 파종(立毛中 播種)</strong>: 앞그루 작물(<strong>벼</strong>)이 논에 <strong>서 있는 상태(수확 10~20일 전)</strong>에서 벼 사이로 녹비작물(자운영·헤어리베치) 종자를 미리 흩뿌려 파종하는 기술 → <strong>수확 후 파종 시기 지연 방지 &amp; 월동 전 충분한 생육 확보!</strong></li><li><strong>유기재배 병해충 방제 4축</strong>:</li><li><strong>경종적 방제</strong>: 윤작, 거름주기 합리화, <strong>건전종묘</strong> 사용, <strong>저항성(내병성) 품종</strong> 선택, 파종기 조절, <strong>심수관개</strong>(논에 물을 깊게 대어 피 등 밭잡초 발아·생육 억제).</li><li><strong>물리적 방제</strong>: <strong>볍씨 냉수온탕침지법(온수 55℃ 정도, <code>2019_29</code>)</strong>, 태양열 소독, 비가림 재배, 유아등.</li><li><strong>생물적 방제</strong>: 천적(칠레이리응애·무당벌레), BT제, 왕우렁이·오리 농법.</li><li><strong>식물성 천연농약 주성분 (★내 3회 연속 오답!)</strong>: <strong>데리스 = 로테논(rotenone)</strong> <em>(쿠아신 X)</em> / <strong>님(Neem) = 아자디라크틴(azadirachtin, 살충+살균)</strong> / 제충국 = 피레트린 / 담배 = 니코틴.</li></ul>
+<h2>2. 내가 자주 혼동하는 개념 비교표</h2>
+<table><thead><tr><th>혼동 쌍</th><th>개념 A</th><th>개념 B</th><th>시험장 1초 구분 기준</th></tr></thead><tbody><tr><td><strong>모래 vs 미사 vs 점토</strong></td><td>모래(<code>0.05~2.0mm</code>): 배수·통기↑, 보비력↓</td><td>점토(<code>≤0.002mm</code>): 표면적·<strong>CEC·보수력 최대</strong>, 배수↓</td><td>미사(<code>0.002~0.05mm</code>)는 <strong>유효수분·침식성</strong> 큼</td></tr><tr><td><strong>입자밀도 vs 용적밀도</strong></td><td>고체 입자만의 밀도 (**약 $2.65\text{ g/cm}^3$**)</td><td><strong>공극 포함</strong> 전체 토양 밀도 (**$1.1\sim 1.4\text{ g/cm}^3$**)</td><td>용적밀도↓ = 떼알구조 발달·<strong>공극률↑</strong></td></tr><tr><td><strong>헤어리베치 vs 자운영</strong></td><td><strong>중부·전국 월동 가능</strong>, 파종량 <strong>6~9 kg/10a</strong></td><td><strong>남부지방 논</strong>, 파종량 <strong>3~5 kg/10a</strong> (입모 중 파종)</td><td>추운 중부 = 헤어리베치 / 따뜻한 남부 논 = 자운영</td></tr><tr><td><strong>친환경농업 vs 관행농업</strong></td><td>윤작·유기물·천적·내병성 품종·생태계 균형</td><td>화학비료·합성농약·단작·고투입 다수확</td><td>관행은 염류집적·지하수 질산태질소 오염 유발</td></tr><tr><td><strong>질소(N) 결핍 vs 과잉</strong></td><td>이동성 양분 → <strong>아랫잎 황화·담녹색</strong> (<code>2019_10</code>)</td><td>웃자람·도복·병해 취약·<strong>토마토 배꼽썩음병</strong> (<code>2018_7</code>)</td><td>질소 과다 → 칼슘($\text{Ca}^{2+}$) 흡수 저해!</td></tr><tr><td><strong>C/N비 낮음 vs 높음</strong></td><td>콩과 녹비·가축분뇨(C/N &lt; 20): 빠른 무기화</td><td><strong>밀짚·톱밥(C/N &gt; 40)</strong>: 미생물이 질소 독점 → <strong>질소기아!</strong></td><td>논에 밀짚 살포 = 질소기아 최대 (<code>2018_4</code>)</td></tr></tbody></table>
+<h2>3. 공식과 계산법 (단위·계산 과정 필수 3종)</h2>
+<h3>[계산 1] 토양 공극률(%) 구하기</h3>
+<div class="example-box"><strong>예시</strong>: 어떤 밭토양의 **용적밀도($\rho_b$)가 $1.325\text{ g/cm}^3$<strong>, </strong>입자밀도($\rho_p$)가 $2.65\text{ g/cm}^3$**일 때 공극률(%)은?<br>1. <strong>주어진 값</strong>: $\rho_b = 1.325\text{ g/cm}^3$, $\rho_p = 2.65\text{ g/cm}^3$.<br>2. <strong>구할 값</strong>: 공극률 $P$ (%).<br>3. <strong>공식 선택</strong>: $P(\%) = \left(1 - \dfrac{\rho_b}{\rho_p}\right) \times 100$ *(고상 비율 $\rho_b/\rho_p$를 전체 1에서 빼면 공극 비율!)*.<br>4. <strong>숫자 대입</strong>: $P = \left(1 - \dfrac{1.325}{2.65}\right) \times 100$.<br>5. <strong>계산 과정</strong>: $\dfrac{1.325}{2.65} = 0.50$ (고상 50%) → $1 - 0.50 = 0.50$ → $\times 100 = 50\%$.<br>6. <strong>정답 확인</strong>: <strong>50%</strong> (단위: <code>%</code>, $\text{g/cm}^3$끼리 약분됨).</div>
+<h3>[계산 2] 이론적 시비량 계산 공식 (<code>2019_9</code> — 내 3회 연속 오답!)</h3>
+<div class="math-block">$$\text{시비량 (kg/10a)} = \frac{\text{목표수량 양분요구량} + \text{자연손실량} - \text{토양천연공급량}}{\text{비료이용률 (소수)}}$$</div>
+<ul><li><strong>왜 빼고 나누는가?</strong>: 토양이 알아서 주는 양(천연공급량)은 <strong>빼고</strong>, 유실되는 양(자연손실량)은 <strong>더한 뒤</strong>, 작물이 실제로 흡수하는 비율(이용률, 예: 0.5)로 <strong>나누어야</strong> 실제 뿌려야 할 비료량이 나온다!</li></ul>
+<h3>[계산 3] 토양 pH와 수소이온 농도 (<code>2016_7</code>)</h3>
+<ul><li>$[\text{H}^+] = 1 \times 10^{-6}\text{ M} \Rightarrow \text{pH } \mathbf{6}$ / $[\text{H}^+] = 1 \times 10^{-8}\text{ M} \Rightarrow \text{pH } \mathbf{8}$ (인산 유효도 최대 = <strong>pH 6.0~7.0</strong>, $\text{H}_2\text{PO}_4^-$).</li></ul>
+<h2>4. 문제 유형별 풀이 알고리즘</h2>
+<ol><li><strong>&quot;토양 비옥도 / 염류집적 / 용탈&quot; 문제</strong>:</li><li>가장 잘 씻겨 내려가는(용탈) 양분 = 음이온인 **질산태 질소($\text{NO}_3^-$)**!</li><li>시설원예 염류집적 대책 = <strong>담수제염(물대기) · 객토 · 심경 · 청예(녹비)작물 재배</strong>.</li><li><strong>&quot;친환경 인증 기준&quot; 문제</strong>:</li><li>유기농산물 전환기간: <strong>다년생(과수) 3년 / 단년생(일반작물) 2년</strong>.</li><li>무농약 농산물: 합성농약 <strong>불사용</strong>, 화학비료는 <strong>권장시비량의 1/3 이하</strong>.</li><li>유기축산: 100% 유기사료, 항생제·합성항균제 예방적 투여 금지, 휴약기간 2배 이상.</li></ol>
+<h2>5. 자주 틀리는 함정과 오답 이유 (내 실제 오답 기반)</h2>
+<ol><li><strong>『침묵의 봄』(1962, 레이첼 카슨) (<code>2019_12</code>, 3/3 오답)</strong>: 유기인증제가 아니라 <strong>IPM(병해충종합관리) 이론</strong> 태동!</li><li><strong>식물성 농약 짝짓기 (<code>2019_21</code>, <code>2018_19</code>)</strong>: 데리스는 쿠아신이 아니라 <strong>로테논</strong>! 님(Neem)은 <strong>아자디라크틴</strong>!</li><li><strong>경종적 방제 vs 비가림 재배 (<code>워크북_9_14</code>)</strong>: 윤작·시비·품종은 경종적 방제, <strong>비가림 재배</strong>는 물리적/시설 환경제어!</li><li><strong>농토배양 수단 아닌 것 (<code>워크북_10_1</code>)</strong>: 유기물·객토·심경은 농토배양, <strong>다량원소 증비(화학비료 과다)</strong>는 오히려 염류집적 유발!</li></ol>
+<h2>6. 기출 변형 응용 유형 5종 대비</h2>
+<ul><li><strong>동일형</strong>: 점토 입경 <code>0.002 mm 이하</code>, 냉수온탕침지 <code>55℃</code>, 데리스-로테논.</li><li><strong>표현 변형형</strong>: &quot;전용적밀도(용적밀도)가 1.325 → 1.59로 증가했다&quot; = 토양이 <strong>다져져서 공극률이 50% → 40%로 감소</strong>했다는 뜻!</li><li><strong>개념 결합형</strong>: 동형치환($\text{Si}^{4+}\to\text{Al}^{3+}$) + 영구 음전하 + CEC 증가 + $\text{NO}_3^-$ 용탈 결합.</li><li><strong>계산 응용형</strong>: 용적밀도와 공극률을 주고 입자밀도 역산, 또는 공극률 45%일 때 고상 비율(55%) 계산.</li><li><strong>오답 유도형</strong>: 논 녹비작물로 <strong>수단그래스</strong>를 끼워 넣거나, 친환경 육종 목표로 &quot;단일 내재해성&quot;을 끼워 넣는 함정.</li></ul>
+<h2>7. 마지막 5분 암기용 초압축 요약</h2>
+<ul><li><strong>토양 물리</strong>: 점토 **$\le 0.002\text{ mm}$<strong>, 입자밀도 </strong>$2.65$<strong>, 용적밀도 </strong>$1.1\sim 1.4$**, 공극률 $= (1-\rho_b/\rho_p)\times 100$, 유효수분 = 포장용수량 $-$ 영구위조점</li><li><strong>토양 화학</strong>: <strong>동형치환 → 영구 음전하 → CEC↑</strong> (양이온 흡착, $\text{NO}_3^-$는 용탈 최다), 인산 최적 <strong>pH 6~7</strong>, 염류 대책 = 담수제염·객토·심경·청예작물</li><li><strong>경사지·녹비</strong>: 등고선·초생대·계단식 / <strong>헤어리베치</strong>(중부·6~9kg), <strong>자운영</strong>(남부 논·3~5kg·<strong>입모 중 파종</strong>=수확 10~20일 전)</li><li><strong>방제·인증</strong>: 『침묵의 봄』→<strong>IPM</strong>, <strong>데리스-로테논 / 님-아자디라크틴</strong>, <strong>냉수온탕 55℃</strong>, 심수관개(잡초 억제), 전환기간 <strong>다년생 3년/단년생 2년</strong>, 내병성 품종, 질소과잉→배꼽썩음병, 밀짚→질소기아</li></ul>
+    </section>
+    
+    <section class="subject-sheet" data-sub="plant" style="--accent: #b45309;">
+      <h1>[D] 식물분류학 기말시험 개인 맞춤형 치트 시트</h1>
+<div class="example-box"><strong>내 학습 현황 (2026-12-11 통합)</strong>: 진도 168/331 (50.8%) · 정답률 <strong>69.8%</strong> (실전평가 <strong>83.4%</strong>) · 오답 79문항 · 북마크 58문항<br><strong>표기 원칙</strong>: 한국어 명칭 중심 작성 · 한자 병기 시 반드시 <code>한자(한글 독음)</code> 형식 준수<br><strong>최우선 보완 단원</strong>: 꽃의 구조·수술 특수유형·자방위(57.4%), 화서·과실 분류(60.5%), 명명규약·기준표본(67.6%), 반복 오답 종별 식별</div>
+<h2>1. 시험 직전 반드시 외워야 하는 핵심 개념</h2>
+<h3>① 크론퀴스트 분류체계: 쌍자엽식물강(목련강) 6아강 vs 단자엽식물강(백합강)</h3>
+<ul><li><strong>피자식물문(속씨식물)</strong>은 크게 <strong>목련강(쌍자엽식물강)</strong>과 <strong>백합강(단자엽식물강)</strong>으로 나눈다 (<code>2018_7</code>).</li><li><strong>목련강(쌍자엽식물강) 6개 아강 (원시 → 진화 순)</strong>:</li><li><strong>목련아강</strong>: 가장 원시적인 피자식물군. 다수의 꽃잎·수술·떨어진 심피(이생심피)가 나선상으로 배열. <em>(목련과·수련과·미나리아재비과·현호색과)</em></li><li><strong>조록나무아강</strong>: 풍매화·단성화·미상화서(버들강아지 모양 꽃차례) 발달. <em>(느릅나무과·뽕나무과·참나무과·자작나무과)</em></li><li><strong>석죽아강</strong>: 베탈린 색소 보유(단, 석죽과는 제외!), 줄기 마디가 굵음, 염생·건생 식물 다수. <em>(석죽과·마디풀과·명아주과·비름과)</em></li><li><strong>오아과아강(딜레니아아강)</strong>: 원심성 수술(바깥쪽으로 성숙), 단체수술, 4강수술 등 특수 수술 발달. <em>(모란과·차나무과·아욱과·십자화과·제비꽃과·진달래과·때죽나무과)</em></li><li><strong>장미아강</strong>: 이판화관(갈래꽃) 중 가장 큰 분류군, 5수성 꽃, 탁엽(턱잎) 발달. <em>(장미과·콩과·산형과·두릅나무과·바늘꽃과·노박덩굴과·쥐손이풀과)</em></li><li><strong>국화아강</strong>: 가장 진화한 쌍자엽식물군. 합판화관(통꽃), 수술 수가 꽃잎 수 이하. <em>(용담과·가지과·꿀풀과·물푸레나무과·꼭두서니과·인동과·국화과)</em></li><li><strong>백합강(단자엽식물강) 4개 주요 아강</strong>:</li><li><strong>택사아강</strong>: 가장 원시적인 단자엽, 수생식물. <em>(택사과·자라풀과·가래과·거머리말과)</em></li><li><strong>종려아강</strong>: 육수화서(방망이 모양 꽃차례) + 불염포(佛焰苞(불염포), 꽃차례를 감싸는 큰 포엽). <em>(천남성과·창포과·개구리밥과)</em></li><li><strong>닭의장풀아강</strong>: 풍매화 중심의 초본군. <em>(닭의장풀과·골풀과·사초과·벼과)</em></li><li><strong>백합아강</strong>: 화려한 3수성 꽃(꽃잎·꽃받침 합쳐 6장). <em>(백합과·수선화과·붓꽃과·청미래덩굴과·난초과)</em></li></ul>
+<h3>② 식물의 주요 분류 형질 (잎 · 꽃 · 웅예 · 자방위 · 화서 · 과실)</h3>
+<ul><li><strong>잎의 배열(엽서) 4유형</strong>: 호생(어긋나기) · 대생(마주나기) · 윤생(돌려나기) · 근생(뿌리잎).</li><li><strong>잎 가장자리(엽연) 5유형 (<code>2018_35</code>, 내 4/4 오답!)</strong>: <strong>반곡</strong>(뒤로 말림) · <strong>전연</strong>(톱니 없이 매끈함) · <strong>파상</strong>(물결 모양) · <strong>둔거치</strong>(둥근 톱니) · <strong>예거치</strong>(뾰족한 톱니).</li><li><strong>웅예(雄蕊(웅예), 수술) 5대 특수 유형 (★오답 최다!)</strong>:</li><li><strong>단체수술</strong>: 수술대들이 모두 합쳐져 <strong>하나의 통</strong>을 이룸 <em>(아욱과 — 무궁화)</em>.</li><li><strong>양체수술</strong>: 수술대가 <strong>두 묶음</strong>으로 나뉨 <em>(콩과 — 보통 9개 합착 + 1개 떨어짐)</em>.</li><li><strong>이강수술(2강웅예)</strong>: 수술 4개 중 <strong>긴 것 2개 + 짧은 것 2개</strong> <em>(꿀풀과·현삼과)</em>.</li><li><strong>사강수술(4강웅예)</strong>: 수술 6개 중 <strong>긴 것 4개 + 짧은 것 2개</strong> <em>(십자화과 — 배추·냉이)</em>.</li><li><strong>취약수술</strong>: 수술대는 떨어져 있으나 <strong>꽃밥(약)끼리 통 모양으로 합착</strong> <em>(국화과)</em>.</li><li><strong>자방위(子房位(자방위), 씨방의 위치) 3유형</strong>:</li><li><strong>자방상위(子房上位(자방상위))</strong>: 꽃받침·꽃잎·수술이 씨방 <strong>아래쪽</strong>에 붙음 (씨방이 가장 위 — 백합과·십자화과·가지과·콩과).</li><li><strong>자방중위(子房中位(자방중위))</strong>: 꽃받침통이 씨방을 반쯤 감쌈 (벚나무·장미과 일부).</li><li><strong>자방하위(子房下位(자방하위))</strong>: 꽃받침·꽃잎이 씨방 <strong>위쪽</strong>에 붙음 (씨방이 아래에 묻힘 — <strong>국화과·산형과·바늘꽃과·수선화과·붓꽃과·난초과</strong>).</li><li><strong>화서(花序(화서), 꽃차례) 8대 유형</strong>:</li><li><strong>총상화서</strong>: 긴 꽃대 좌우로 꽃자루가 있는 꽃이 아래서 위로 핌 <em>(아까시나무·냉이)</em>.</li><li><strong>수상화서</strong>: 긴 꽃대에 <strong>꽃자루 없는</strong> 꽃이 다닥다닥 붙음 <em>(질경이·이삭여뀌)</em>.</li><li><strong>산방화서</strong>: 꽃자루 길이가 서로 달라 <strong>꼭대기가 편평</strong>해짐 <em>(조팝나무·복분자딸기)</em>.</li><li><strong>산형화서 / 복산형화서</strong>: 한 지점에서 우산살처럼 퍼짐 <em>(두릅나무·당근·산형과)</em>.</li><li><strong>두상화서(頭狀花序(두상화서))</strong>: 꽃턱이 넓어져 수많은 작은 꽃(소화)이 머리 모양으로 모임 <em>(국화과)</em>.</li><li><strong>원추화서</strong>: 총상화서가 여러 번 가지를 쳐 원뿔 모양을 이룸 <em>(갈대·벼)</em>.</li><li><strong>미상화서</strong>: 꽃자루 없는 단성화가 길게 아래로 늘어짐 <em>(참나무과·자작나무과·버드나무과)</em>.</li><li><strong>육수화서</strong>: 굵고 살진 꽃축에 작은 꽃이 밀생하며 불염포에 싸임 <em>(천남성과·부들)</em>.</li><li><strong>과실(열매) 분류 핵심</strong>:</li><li><strong>건과(마른 열매)</strong>: <strong>골돌</strong>(한쪽 봉합선 열림, 목련·작약), <strong>협과</strong>(양쪽 2봉합선 열림, 콩과), <strong>각과/단각과</strong>(격막 사이로 열림, 십자화과), <strong>삭과</strong>(여러 심피 터짐, 제비꽃·백합·가솔송), <strong>수과</strong>(열리지 않고 껍질 얇음, 국화과·미나리아재비과), <strong>견과</strong>(단단한 껍질, 참나무 도토리), <strong>시과</strong>(날개 달림, 단풍나무·느릅나무), <strong>영과</strong>(씨껍질과 과피 완전 유착, 벼과).</li><li><strong>육질과(살진 열매)</strong>: <strong>장과</strong>(속까지 말랑, 포도·토마토), <strong>핵과</strong>(단단한 내과피 1개, 복숭아·매실·<strong>홍월귤</strong>), <strong>인과</strong>(꽃턱이 비대, 사과·배).</li></ul>
+<h2>2. 내가 자주 혼동하는 분류군·개념 비교표</h2>
+<h3>① 쌍자엽식물강(목련강) vs 단자엽식물강(백합강)</h3>
+<table><thead><tr><th>구분</th><th>쌍자엽식물강 (목련강)</th><th>단자엽식물강 (백합강)</th><th>시험 단골 예외!</th></tr></thead><tbody><tr><td><strong>떡잎 수</strong></td><td>2장</td><td>1장</td><td>—</td></tr><tr><td><strong>잎맥</strong></td><td>그물맥(망상맥)</td><td>나란히맥(평행맥)</td><td><strong>청미래덩굴과·천남성과</strong>는 단자엽인데 <strong>그물맥!</strong></td></tr><tr><td><strong>꽃의 수성</strong></td><td>4수성 또는 5수성</td><td><strong>3수성</strong></td><td>—</td></tr><tr><td><strong>관다발 &amp; 뿌리</strong></td><td>고리 배열(형성층 O, 부피생장) · 원뿌리</td><td><strong>산재 배열(형성층 X)</strong> · 수염뿌리</td><td>종려아강도 형성층 부피생장 <strong>없음!</strong></td></tr></tbody></table>
+<h3>② 유사 과(科(과)) · 속(屬(속)) 1초 구별표</h3>
+<table><thead><tr><th>혼동 쌍</th><th>과/종 A</th><th>과/종 B</th><th>핵심 식별 기준</th></tr></thead><tbody><tr><td><strong>벼과 vs 사초과</strong></td><td>줄기 <strong>원형·속 빔</strong>, 엽초 <strong>개방형</strong>, 엽설 <strong>발달</strong></td><td>줄기 <strong>삼각형(삼릉형)·속 참</strong>, 엽초 <strong>폐쇄형</strong>, 엽설 미약</td><td>&quot;삼각형·속참·폐쇄형&quot; = <strong>사초과!</strong> (<code>2022_복원_2</code>)</td></tr><tr><td><strong>백합과 vs 수선화과</strong></td><td><strong>자방상위</strong> <em>(참나리·둥굴레·원추리)</em></td><td><strong>자방하위</strong>, 산형화서 <em>(상사화·꽃무릇·백양꽃·수선화)</em></td><td>씨방 위치(상위 vs 하위)로 1초 구분!</td></tr><tr><td><strong>꿀풀과 vs 물푸레나무과</strong></td><td>사각형 줄기, <strong>이강수술(4개)</strong>, 순형화관 <em>(라벤더·박하·로즈마리)</em></td><td>목본, <strong>수술 2개</strong> <em>(개나리·수수꽃다리·자스민·물푸레나무)</em></td><td><strong>자스민</strong>은 꿀풀과 아닌 <strong>물푸레나무과!</strong></td></tr><tr><td><strong>줄딸기 vs 복분자딸기</strong></td><td>꽃이 <strong>1개씩 달림(단정화서)</strong></td><td>꽃이 <strong>산방화서</strong>로 여러 개 달림</td><td>내 오답 4/6회! 반대로 바꿔 출제됨 (<code>2019_18</code>)</td></tr><tr><td><strong>태백제비꽃 vs 금강제비꽃</strong></td><td><strong>거가 긴 타원형</strong>, 탁엽에 털, 굵은 근경</td><td><strong>짧은 주머니 모양 거</strong>, <strong>폐쇄화</strong>, 흰색 꽃</td><td>내 오답 3/8회! (<code>2019_14</code>, <code>2019_15</code>)</td></tr><tr><td><strong>홍월귤 vs 가솔송</strong></td><td>진달래과, 열매 = <strong>핵과</strong></td><td>진달래과, 열매 = <strong>삭과</strong></td><td>내 오답 2/4회! (<code>2018_15</code>)</td></tr><tr><td><strong>국내 참나무속 6형제</strong></td><td>잎자루 길고 밤잎형: <strong>상수리</strong>(각두 젖혀짐)·<strong>굴참</strong>(뒷면 흰 털·코르크)</td><td>잎자루 짧고 물결형: <strong>신갈</strong>(잎자루 거의 없음)·<strong>떡갈</strong>(큰 잎·갈색 털)·<strong>갈참</strong>(긴 잎자루·뒷면 흰 털)·<strong>졸참</strong>(가장 작음)</td><td>국내 자생 참나무속 = <strong>낙엽 6종 + 상록 가시나무 5종 = 총 11종</strong> (<code>강의_8_4</code>)</td></tr></tbody></table>
+<h2>3. 국제식물명명규약(ICN) &amp; 기준표본 핵심 규칙</h2>
+<ul><li><strong>분류계급 순서(하위→상위)</strong>: <strong>종 → 속 → 과 → 목 → 강 → 문 → 계</strong>.</li><li><strong>표준 어미</strong>: 문 <strong><code>-ophyta</code></strong>, 강 <strong><code>-opsida</code></strong>, 목 <strong><code>-ales</code></strong>, 과 <strong><code>-aceae</code></strong> <em>(속·종은 고정 어미 없음!)</em>.</li><li><strong>이명법</strong>: <strong>속명 + 종소명</strong> <em>(속명+종명 X! 내 오답 3/3회)</em>.</li><li><strong>명명자 표기</strong>:</li><li><code>A ex B</code>: A가 이름만 제안하고 <strong>B가 정식 기재·유효출판</strong>.</li><li><code>A in B</code>: <strong>B가 편집한 책/논문 안에 A가 신종 기재문을 작성</strong>해 발표.</li><li><code>(L.) Lee</code>: 원래 린네(L.)가 명명한 종을 Lee가 다른 속으로 옮기거나 계급 변경 시 <strong>최초 명명자를 괄호 <code>( )</code> 안에 유지</strong>!</li><li><strong>기준표본 5종</strong>:</li><li><strong>정기준표본</strong>: 신종 기재 시 저자가 지정한 <strong>단 하나의 대표 표본</strong>.</li><li><strong>동기준표본</strong>: 정기준표본과 <strong>같은 날·같은 장소</strong>에서 함께 채집한 복제 표본 (<code>워크북_1_16</code>).</li><li><strong>선정기준표본</strong>: 정기준표본이 없거나 분실 시 <strong>원래 재료(동기준표본 등) 중에서</strong> 다시 고른 표본.</li><li><strong>신기준표본</strong>: 화재 등으로 기존 재료가 <strong>모두 소실</strong>되었을 때 <strong>새롭게 채집하여 지정</strong>한 표본 (<code>워크북_1_17</code>, 내 오답 3/3회!).</li><li><strong>유효출판 조건</strong>: 2012년부터 기재문은 라틴어 외 <strong>영문 기재 및 온라인(전자) 학술지 출판도 인정</strong>되지만, <strong>학술대회 구두 발표는 신종으로 인정 불가</strong> (<code>워크북_1_20</code>).</li></ul>
+<h2>4. 문제 유형별 풀이 알고리즘</h2>
+<ol><li><strong>&quot;~과에 속하지 않는 식물/속은?&quot; 문제</strong>:</li><li>먼저 과의 <strong>대표 특징 1개</strong>를 떠올린다 (예: 마디풀과=<strong>초상탁엽(鞘狀托葉(초상탁엽))</strong>, 느릅나무과=<strong>왜저(歪底(왜저), 비대칭 잎밑)</strong>, 국화과=두상화서, 천남성과=불염포·육수화서, 산형과=복산형화서, 십자화과=4강수술·각과).</li><li>단골 오답 함정 짝을 즉시 제외: <code>꽃창포(붓꽃과) ≠ 천남성과</code>, <code>참나리(백합과) ≠ 수선화과</code>, <code>갈대(벼과) ≠ 사초과</code>, <code>자스민(물푸레나무과) ≠ 꿀풀과</code>, <code>파초(파초과) ≠ 생강과</code>, <code>뿔말(뿔말과) ≠ 가래과</code>.</li><li><strong>&quot;종별 특징 옳은/틀린 것&quot; 문제</strong>:</li><li><strong>고유종(한반도 특산)</strong>, <strong>개화 시기(예: 참느릅나무 유일 가을 개화, 바람꽃 7~8월 여름 개화)</strong>, <strong>열매 유형(핵과 vs 삭과 vs 수과)</strong>, <strong>화서 유형</strong> 4가지를 먼저 스캔하면 오답 선지가 바로 보인다.</li></ol>
+<h2>5. 자주 틀리는 함정과 오답 이유 (내 실제 오답 기반)</h2>
+<ol><li><strong>청미래덩굴과 (<code>2019_34</code>, 5/5 오답)</strong>: 단자엽이지만 <strong>그물맥·덩굴손</strong>이 있고, <strong>근경(땅속줄기)이 굵어지며 줄기에 가시가 있거나 없다</strong>가 정답!</li><li><strong>이삭여뀌 (<code>2019_10</code>, 2/5 오답)</strong>: <strong>암술대가 열매가 익을 때도 끝까지 남아 있으며</strong> 수상화서를 이룬다!</li><li><strong>인가목조팝나무 (<code>2018_16</code>, 2/4 오답)</strong>: <strong>꽃잎보다 2배 긴 수술</strong>이 핵심 식별 형질!</li><li><strong>포자식물 장정기·장란기 위치 (<code>워크북_2_1</code>, 2/3 오답)</strong>: 포자체가 아니라 <strong>배우자체(전엽체) 뒷면</strong>에 위치!</li><li><strong>한국식물분류학회(1969) vs 조선식물향명집(1937) (<code>워크북_2_23</code>, 2/3 오답)</strong>: 식물향명집은 1937년 <strong>조선박물연구회</strong> 발간!</li></ol>
+<h2>6. 기출 변형 응용 유형 5종 대비</h2>
+<ul><li><strong>동일형</strong>: 벼과 vs 사초과(엽초 개방/폐쇄·줄기 원형/삼각형), 4강수술(십자화과), 테르페노이드(정유성 향기).</li><li><strong>표현 변형형</strong>: &quot;표본관 화재로 모든 표본 소실&quot; → &quot;신기준표본(새롭게 채집)&quot;으로 표현만 바꿔 출제.</li><li><strong>개념 결합형</strong>: 국화과 2아과(<strong>민들레아과 = 모두 설상화 + 유관 O = 상치족만 소속</strong> vs 국화아과 = 중앙 관상화 + 유관 X) + 서양민들레(<strong>외총포편 아래로 젖혀짐</strong>).</li><li><strong>분류군 비교 응용형</strong>: 자작나무속(흰 수피 종이처럼 벗겨짐) vs 박달나무(수피 벗겨지지 않음) / 참느릅나무(가을 개화) vs 느릅나무(봄 개화).</li><li><strong>오답 유도형</strong>: 튜울립나무속 열매를 골돌로 속임(<strong>시과가 모인 구과상 취과</strong>가 정답!), 무의 식용 부위를 근경으로 속임(<strong>다육성 뿌리</strong>가 정답!).</li></ul>
+<h2>7. 마지막 5분 암기용 초압축 요약</h2>
+<ul><li><strong>명명·표본</strong>: 종→속→과(<code>-aceae</code>)→목(<code>-ales</code>)→강(<code>-opsida</code>)→문(<code>-ophyta</code>)→계 | 이명법=<strong>속명+종소명</strong> | 전부 소실=<strong>신기준표본</strong> | 같은 날·장소=<strong>동기준표본</strong> | 학술대회 발표 인정 <strong>불가</strong></li><li><strong>수술 5유형</strong>: 단체(아욱·무궁화) · 양체(콩과) · 이강(꿀풀·현삼) · 사강(십자화) · 취약(국화)</li><li><strong>자방하위 대표 6과</strong>: <strong>국화과 · 산형과 · 바늘꽃과 · 수선화과 · 붓꽃과 · 난초과</strong></li><li><strong>핵심 과별 1단어</strong>: 마디풀과(<strong>초상탁엽</strong>), 느릅나무과(<strong>왜저</strong>), 명아주과(<strong>퉁퉁마디·풍매화</strong>), 참나무과(<strong>낙엽 6 + 상록 5 = 11종</strong>), 천남성과(<strong>불염포·육수화서</strong>), 사초과(<strong>삼릉형·속참·폐쇄형 엽초</strong>), 청미래덩굴과(<strong>단자엽 예외 그물맥·굵은 근경</strong>)</li><li><strong>내 최다 오답 종</strong>: 줄딸기(<strong>단정</strong>)/복분자(<strong>산방</strong>), 태백제비꽃(<strong>긴 타원형 거</strong>)/금강제비꽃(<strong>짧은 주머니 거·폐쇄화</strong>), 이삭여뀌(<strong>암술대 잔존</strong>), 인가목조팝나무(<strong>꽃잎 2배 긴 수술</strong>), 홍월귤(<strong>핵과</strong>)/가솔송(<strong>삭과</strong>)</li></ul>
+    </section>
+    
+    <section class="subject-sheet" data-sub="micro" style="--accent: #6d28d9;">
+      <h1>[E] 환경미생물학 기말시험 개인 맞춤형 치트 시트</h1>
+<div class="example-box"><strong>내 학습 현황 (2026-12-11 통합)</strong>: 진도 70/85 (82.4%) · 정답률 <strong>54.6%</strong> · 오답 40문항<br><strong>특징</strong>: 전체 85문항으로 분량이 가장 적어 <strong>투자 대비 점수 상승폭 1위 과목</strong>!<br><strong>최우선 보완 단원</strong>: 수소발효 균주 &amp; 분자생물학 분석기법(44.8%), 미생물학사·병원성(62.7%), 영양분류·그람염색·MFC/MEC</div>
+<h2>1. 시험 직전 반드시 외워야 하는 핵심 개념</h2>
+<h3>① 미생물의 기초 · 발견사 · 분류체계 · 학명 (1~2강)</h3>
+<ul><li><strong>미생물 크기 순서</strong>: 바이러스($20\sim 300\text{ nm}$) &lt; 세균($0.5\sim 5\ \mu\text{m}$) &lt; 진균·효모($5\sim 20\ \mu\text{m}$) &lt; 원생동물($10\sim 100\ \mu\text{m}$). *(인간 육안 분해능 한계 $\approx 0.1\text{ mm} = 100\ \mu\text{m}$)*</li><li><strong>미생물학사 5인방 (★내 2회 연속 오답 집중 구간!)</strong>:</li><li><strong>레벤후크(Leeuwenhoek)</strong>: 네덜란드인, 단렌즈 현미경으로 살아있는 미생물 <strong>최초 관찰</strong>.</li><li><strong>레디(Redi)</strong>: 구더기 실험으로 자연발생설을 <strong>최초로 부정</strong> (<code>2019_5</code>).</li><li><strong>스팔란차니(Spallanzani)</strong>: 밀봉 가열 실험으로 <strong>미생물이 자연적으로 발생되지 않음을 증명</strong> (<code>2019_6</code>, <code>2018_2</code>, 내 2/2 오답!).</li><li><strong>파스퇴르(Pasteur)</strong>: S자형 백조목 플라스크로 <strong>생물속생설 확립</strong>, 저온살균법.</li><li><strong>코흐(Koch)</strong>: <strong>세균병원설 확립</strong> (<code>2019_20</code>), 코흐의 가설, 한천 고체배지. <em>(제멜바이스 = 손씻기·산욕열)</em></li><li><strong>생물 분류법 변천</strong>: <strong>2계</strong>(린네: 동·식물) → <strong>3계</strong>(헤켈: +원생생물) → <strong>5계</strong>(휘태커: 원핵·원생·진균·식물·동물) → <strong>3역</strong>(우즈, <strong>16S rRNA</strong> 기준: 세균·고균·진핵생물). <em>(메탄생성균·호염성균·호열산성균 = <strong>고균(Archaea)</strong>!)</em></li><li><strong>학명 표기(이명법)</strong>: 라틴어 <code>속명(첫 글자 대문자) + 종명(소문자)</code>, 이탤릭체(또는 밑줄). 특정되지 않은 1종 = <code>sp.</code>, 여러 종 = <code>spp.</code> (이탤릭체 아님).</li></ul>
+<h3>② 세포 구조 · 그람염색 · 영양분류 · 성장동역학 (2~4강)</h3>
+<ul><li><strong>그람염색</strong>: <strong>그람양성</strong>(두꺼운 펩티도글리칸, 외막 없음 → <strong>보라색</strong>) vs <strong>그람음성</strong>(얇은 펩티도글리칸, <strong>외막(LPS) 있음</strong> → <strong>분홍색</strong>).</li><li><strong>미생물 영양원 4분류 (★내 반복 오답!)</strong>:</li><li><strong>화학합성 종속영양</strong>: 탄소원 = <strong>유기탄소</strong>, 에너지원 = <strong>유기 산화-환원</strong> (<code>2019_11</code>, 일반 분해 세균).</li><li><strong>화학합성 독립영양</strong>: 탄소원 = **$\text{CO}_2$<strong>, 에너지원 = </strong>무기물 산화<strong> (</strong>질산균** <code>2018_10</code>, 황산화균).</li><li><strong>광합성 독립영양</strong>: 빛 + $\text{CO}_2$ (조류·남세균).</li><li><strong>광합성 종속영양</strong>: 빛 + 유기물 (자색비황세균).</li><li><strong>미생물 성장곡선 4단계</strong>: <strong>유도기(지체기)</strong> → <strong>대수기(지수성장기, 분열속도 최대)</strong> → <strong>정체기(영양 고갈·독성 축적, 성장=사멸)</strong> → <strong>사멸기</strong>.</li><li><strong>모노드(Monod) 식</strong>: $\mu = \mu_{\max}\dfrac{S}{K_s + S}$ ($S$: 기질 농도, $K_s$: 최대 비성장속도의 절반이 될 때의 기질 농도).</li></ul>
+<h3>③ 미생물에 의한 질병 (5강)</h3>
+<ul><li><strong>콜레라(<em>Vibrio cholerae</em>)</strong>: <strong>쉼표(comma) 모양</strong>으로 굽은 편모 보유 간균.</li><li><strong>장염비브리오(<em>Vibrio parahaemolyticus</em>)</strong>: <strong>호염균</strong>, 여름철 <strong>어패류</strong> 섭취로 발생.</li><li><strong>포도상구균(<em>Staphylococcus aureus</em>)</strong>: <strong>내열성 장독소</strong>, 잠복기 매우 짧음(1~6시간).</li><li><strong>캄필로박터(<em>Campylobacter jejuni</em>)</strong>: <strong>특징적인 선회운동 + 미호기성</strong> (<code>2019_22</code>, 내 2/2 오답!).</li><li><strong>렙토스피라증</strong>: 농림·축산·어업·광업 등 야외 활동자에게서 쥐 소변 오염수로 감염.</li></ul>
+<h3>④ 생물학적 하수처리 · 혐기성 소화 · 수소발효 · MFC/MEC (6~9강)</h3>
+<ul><li><strong>활성슬러지 공정</strong>: 폭기조에서 호기성 미생물 플록으로 유기물 분해 (슬러지 팽화/벌킹: 사상균 과다 증식, $\text{SVI} > 150\text{ mL/g}$).</li><li><strong>고도처리(BNR / A2O 공정)</strong>: <strong>혐기조</strong>(인 방출) → <strong>무산소조</strong>(탈질, $\text{NO}_3^- \to \text{N}_2$) → <strong>호기조</strong>(질산화 + <strong>인 과잉섭취 EBPR</strong>).</li><li><strong>혐기성 소화 4단계</strong>: <strong>가수분해 → 산형성 → 아세트산형성 → 메탄형성</strong>(메탄생성 고균, pH 6.8~7.2 민감, 바이오가스 $\text{CH}_4$ 60~70%).</li><li><strong>생물학적 수소발효 균주 (★내 오답 40% 구간!)</strong>:</li><li><strong>직접 물분해(광합성)</strong>: <strong>녹조류</strong> (<code>2019_25</code>), <strong>시아노박테리아(남세균)</strong></li><li><strong>광발효(간접)</strong>: <strong>자색비황세균</strong> (빛 + 유기산)</li><li><strong>혐기성 수소발효(암발효, 광합성 미이용)</strong>: <strong>클로스트리듐(<em>Clostridium</em> sp.)</strong> (<code>2019_26</code>) — 포자 형성균이므로 <strong>열처리(90~100℃)</strong>로 메탄생성균을 사멸시켜 선택 확보! 최적 <strong>pH 5.0~6.0</strong>.</li><li><strong>이론적 수소 수율</strong>: 암발효 단독 = 포도당 1몰당 <strong>2몰(부티르산 경로) ~ 4몰(아세트산 경로, 33.3%)</strong> / 암발효+광발효 <strong>2단 공정</strong> = 최대 <strong>12몰(100%)</strong> (<code>2019_29</code>, <code>2019_30</code>, <code>2017_29</code>)!</li><li><strong>미생물연료전지(MFC) vs 미생물전해전지(MEC)</strong>:</li><li><strong>MFC</strong>: 미생물이 산화전극(양극)에서 유기물을 산화해 <strong>전기를 직접 생산</strong>.</li><li><strong>MEC</strong>: 소량의 외부 전압을 가해 환원전극(음극)에서 **수소($\text{H}_2$) 가스를 생산** (<code>2019_31</code>, 내 2/2 오답!).</li></ul>
+<h3>⑤ 분자생물학적 분석기술 (10~12강 — 100% 출제!)</h3>
+<ul><li><strong>표적 유전자</strong>: 세균 동정에 가장 많이 쓰이는 유전자 = <strong>16S rRNA 유전자</strong>.</li><li><strong>DGGE</strong>: 변성제 농도 구배 젤 <strong>전기영동</strong> → 환경변화에 따라 밴드가 나타나거나 사라짐.</li><li><strong>T-RFLP</strong>: 형광 프라이머 증폭 + 제한효소 절단 → <strong>말단절편</strong> 분석 (<strong>여러 샘플 동시 분석·비용효율적이나 정밀도 낮음</strong>, <code>2019_34</code>).</li><li><strong>FISH</strong>: <strong>형광 탐침자</strong>를 세포 내 rRNA에 결합시켜 <strong>현미경으로 직접 시각화·계수</strong> (배양 불필요).</li><li><strong>DNA 마이크로어레이</strong>: <strong>고체 기판</strong>에 다중 뉴클레오타이드 탐침자를 고밀도 고정 → 다수 유전자 동시 분석 (탐침자 설계 사전 정보 필요).</li></ul>
+<h2>2. 내가 자주 혼동하는 개념 비교표</h2>
+<table><thead><tr><th>혼동 쌍</th><th>개념 A</th><th>개념 B</th><th>시험장 1초 구분 기준</th></tr></thead><tbody><tr><td><strong>레디 vs 스팔란차니 vs 파스퇴르</strong></td><td>레디: 구더기(<strong>최초 부정</strong>)</td><td>스팔란차니: <strong>미생물 자연발생 부정 증명</strong></td><td>파스퇴르: <strong>백조목 플라스크 · 생물속생설 확립</strong></td></tr><tr><td><strong>녹조류 vs 자색비황세균 vs 클로스트리듐</strong></td><td>녹조류: <strong>직접 물분해</strong>(빛+물)</td><td>자색비황세균: <strong>광발효</strong>(빛+유기산)</td><td>클로스트리듐: <strong>암발효(혐기성 수소발효, 열처리)</strong></td></tr><tr><td><strong>MFC vs MEC</strong></td><td><strong>미생물연료전지</strong> (전기 생산)</td><td><strong>미생물전해전지</strong> (수소 생산)</td><td>&quot;전해전지&quot; 나오면 <strong>MEC!</strong></td></tr><tr><td><strong>DGGE vs T-RFLP vs FISH</strong></td><td>DGGE: <strong>전기영동 밴드</strong></td><td>T-RFLP: <strong>제한효소 말단절편 · 비용효율적</strong></td><td>FISH: <strong>형광현미경 직접 시각화</strong></td></tr><tr><td><strong>그람양성 vs 그람음성</strong></td><td>두꺼운 펩티도글리칸, 외막 <strong>없음</strong> (보라)</td><td>얇은 펩티도글리칸, 외막 <strong>있음</strong> (분홍)</td><td>외막(LPS) 있음 = <strong>그람음성</strong></td></tr></tbody></table>
+<h2>3. 핵심 수치·공식과 계산법</h2>
+<ul><li>**수소 생산 양론비 (포도당 $\text{C}_6\text{H}_{12}\text{O}_6$ 1몰 기준)**:</li><li>아세트산 경로: $\text{C}_6\text{H}_{12}\text{O}_6 + 2\text{H}_2\text{O} \to 2\text{CH}_3\text{COOH} + 2\text{CO}_2 + \mathbf{4\text{H}_2}$ (<strong>33.3%</strong>)</li><li>부티르산 경로: $\text{C}_6\text{H}_{12}\text{O}_6 \to \text{CH}_3\text{CH}_2\text{CH}_2\text{COOH} + 2\text{CO}_2 + \mathbf{2\text{H}_2}$ (<strong>16.7%</strong>)</li><li>2단 공정(암발효 + 광발효): 이론 최대 **$\mathbf{12\text{H}_2}$ (100%)**!</li><li><strong>모노드 식</strong>: $S = K_s$일 때 $\mu = \dfrac{1}{2}\mu_{\max}$ / $S \gg K_s$일 때 $\mu \approx \mu_{\max}$ (0차 반응처럼 일정).</li></ul>
+<h2>4. 문제 유형별 풀이 알고리즘</h2>
+<ol><li><strong>&quot;~과 관련이 있는 것은?&quot;(수소발효 균주)</strong>: <code>녹조류/남세균 → 직접 물분해</code>, <code>자색비황세균 → 광발효</code>, <code>클로스트리듐 → 혐기성 수소발효(암발효)·열처리</code>.</li><li><strong>&quot;분자생물학 분석법&quot;</strong>: <code>밴드 → DGGE</code>, <code>말단절편·비용효율 → T-RFLP</code>, <code>현미경 직접 시각화 → FISH</code>, <code>고체 기판 다중 탐침 → 마이크로어레이</code>.</li></ol>
+<h2>5. 자주 틀리는 함정과 오답 이유 (내 실제 오답 기반)</h2>
+<ol><li><strong>&quot;미생물이 자연적으로 발생되지 않음을 증명한 사람&quot; (<code>2019_6</code>, <code>2018_2</code>)</strong>: 파스퇴르가 아니라 <strong>스팔란차니</strong>! (파스퇴르는 &quot;S자형 백조목 플라스크 / 생물속생설 확립&quot;)</li><li><strong>빈칸 숫자 문제 (<code>2019_29</code>, <code>2019_30</code>)</strong>: 부티르산 <strong>2몰</strong>, 아세트산 <strong>4몰</strong>, 2단 공정 최대 <strong>12몰</strong>!</li><li><strong>질산균 영양분류 (<code>2018_10</code>)</strong>: 유기물 분해가 아니라 무기질소($\text{NH}_4^+$) 산화하므로 <strong>화학합성 독립영양미생물</strong>!</li></ol>
+<h2>6. 기출 변형 응용 유형 5종 대비</h2>
+<ul><li><strong>동일형</strong>: 코흐(세균병원설), 캄필로박터(선회운동·미호기성), 16S rRNA, MEC.</li><li><strong>표현 변형형</strong>: &quot;광합성을 이용하지 않는 수소 생산법&quot; = <strong>암발효(혐기성 수소발효, <em>Clostridium</em>)</strong>.</li><li><strong>개념 결합형</strong>: A2O 고도처리(혐기→무산소→호기) + 질산화(호기)·탈질(무산소)·인 과잉섭취(호기) 순서 결합.</li><li><strong>수치 응용형</strong>: 포도당 1몰당 암발효 최대 수율 4/12 = 33.3%, 2단 공정 12/12 = 100%.</li><li><strong>오답 유도형</strong>: 고균(메탄생성균·호염균·호열산성균)을 세균(Bacteria)에 넣는 함정.</li></ul>
+<h2>7. 마지막 5분 암기용 초압축 요약</h2>
+<ul><li><strong>학사</strong>: 레벤후크(최초 관찰) · 레디(최초 부정) · <strong>스팔란차니(미생물 자연발생 부정 증명)</strong> · 파스퇴르(백조목·속생설) · <strong>코흐(세균병원설)</strong></li><li><strong>질병</strong>: 콜레라(쉼표) · 장염비브리오(호염·어패류) · 포도상구균(내열 독소) · <strong>캄필로박터(선회운동·미호기성)</strong> · 렙토스피라(야외·쥐)</li><li><strong>수소·전지</strong>: 녹조류(<strong>직접 물분해</strong>) · 자색비황세균(<strong>광발효</strong>) · 클로스트리듐(<strong>암발효·열처리·pH 5~6</strong>) · 수율 <strong>2·4·12몰</strong> · <strong>MEC(전해전지)</strong></li><li><strong>분자기술</strong>: <strong>16S rRNA</strong> · DGGE(밴드) · <strong>T-RFLP(말단절편·비용효율)</strong> · FISH(형광현미경 시각화) · 마이크로어레이(고체기판)</li></ul>
+    </section>
+    
+    <section class="subject-sheet" data-sub="stat" style="--accent: #1d4ed8;">
+      <h1>[F] 생물통계학 기말시험 개인 맞춤형 치트 시트</h1>
+<div class="example-box"><strong>내 학습 현황 (2026-12-11 통합)</strong>: 진도 209/217 (<strong>96.3%</strong> 완주!) · 정답률 <strong>75.7%</strong> (6과목 중 1위!) · 오답 53문항 · 북마크 41문항<br><strong>최우선 보완 단원</strong>: 확률분포 선택($t \cdot F \cdot \chi^2 \cdot Z \cdot$ 포아송, 64.7%), 대푯값(중앙값·기하평균·변이계수), 가설검정·표본추출·실험계획법</div>
+<h2>1. 시험 직전 반드시 외워야 하는 핵심 개념</h2>
+<h3>① 측정 척도 · 자료 정리 · 대푯값 · 산포도 (1~4강)</h3>
+<ul><li><strong>측정 척도 4단계</strong>: <strong>명목척도</strong>(단순 분류: 성별·품종) → <strong>서열척도</strong>(순서만 있음: 등급·순위) → <strong>구간척도</strong>(간격 동일, 절대0 없음: 섭씨온도℃) → <strong>비율척도</strong>(절대0 존재, 배수 비교 가능: 키·체중·수확량).</li><li><strong>그래프 선택</strong>: 두 연속형 변수의 <strong>분포경향·상관 정도</strong> = <strong>산점도(Scatter plot)</strong> / 연속형 도수분포 = <strong>히스토그램</strong>(막대 붙음) / 범주형 = <strong>막대그래프</strong>(막대 떨어짐).</li><li><strong>대푯값 선택 기준 (★내 반복 오답!)</strong>:</li><li>**산술평균($\bar{x}$)<strong>: 대칭 분포의 기본 대푯값 (단, </strong>이상치/극단값에 민감**!).</li><li><strong>중앙값(Median)</strong>: <strong>한쪽으로 치우친 분포</strong>나 <strong>특이점(이상치)</strong>이 있을 때 최적 (<code>2018_11</code>, 내 3/3 오답!).</li><li><strong>기하평균(Geometric mean)</strong>: <strong>비율(이환율·지지율·가격변동률·성장률)</strong>의 평균 (<code>2019_10</code>, 내 2/3 오답!).</li><li><strong>조화평균</strong>: 속도·단위당 시간의 평균.</li><li><strong>산포도 핵심</strong>:</li><li>**표본분산($s^2$)**: $\dfrac{\sum (x_i - \bar{x})^2}{n - 1}$ (자유도 **$n-1$**로 나눔 — 비편향 추정량!).</li><li>**표준오차($SE$)**: $\dfrac{s}{\sqrt{n}}$ (표본평균들의 표준편차; 표본 크기 $n$이 4배 되면 $SE$는 1/2로 감소).</li><li>**변이계수($CV$, %)**: $\dfrac{s}{\bar{x}} \times 100$ — <strong>단위가 다르거나 평균이 크게 다른 두 집단의 산포도 비교</strong>에 사용 (<code>2018_15</code>).</li></ul>
+<h3>② 확률분포 · 표본분포 · 중심극한정리 (5~6강 — 내 최저 정답률 64.7%!)</h3>
+<ul><li><strong>이산확률분포 vs 연속확률분포 (<code>2019_23</code>, 내 2/4 오답!)</strong>:</li><li><strong>이산확률분포</strong>: <strong>이항분포</strong>, <strong>포아송분포</strong>(단위 시간/면적당 희귀 사건 발생 횟수)</li><li><strong>연속확률분포</strong>: <strong>정규분포</strong>, <strong>표준정규분포</strong>($\mu = 0, \sigma = 1$), **$t$-분포<strong>, </strong>$\chi^2$-분포<strong>, </strong>$F$-분포**</li><li><strong>정규분포 68-95-99.7 법칙</strong>: $\mu \pm 1\sigma$ (약 68%), $\mu \pm 1.96\sigma$ (<strong>95%</strong>), $\mu \pm 2.58\sigma$ (<strong>99%</strong>).</li><li><strong>중심극한정리</strong>: 모집단이 정규분포가 아니더라도 표본 크기 $n$이 크면($n \ge 30$) **표본평균($\bar{x}$)의 분포는 정규분포에 근사**한다.</li></ul>
+<h3>③ 가설검정 · 1종/2종 오류 · p-값 (7~9강)</h3>
+<ul><li>**귀무가설($H_0$)**: 차이가 없다($\mu_1 = \mu_2$) / **대립가설($H_1$)**: 차이가 있다($\mu_1 \neq \mu_2$).</li><li><strong>판정 규칙 (★내 오답 <code>2018_24</code>)</strong>:</li><li>**$p \le \alpha$** (유의확률 $\le$ 유의수준): **$H_0$ 기각** (통계적으로 유의한 차이 있음!).</li><li>**$p > \alpha$** (유의확률 $>$ 유의수준): **$H_0$ 채택** (차이 있다고 할 수 없음!).</li><li><strong>유의성 별표 표기 (<code>2018_23</code>)</strong>: 5%($\alpha = 0.05$) 기각 = <strong><code><em></code></strong>, </em>*1%($\alpha = 0.01$) 기각 = <code><strong></code></strong>!</li><li><strong>오류 2종</strong>:</li><li>**제1종 오류($\alpha$, 유의수준)**: $H_0$가 <strong>참</strong>인데 잘못 <strong>기각</strong>할 확률.</li><li>**제2종 오류($\beta$)**: $H_0$가 <strong>거짓</strong>인데 잘못 <strong>채택</strong>할 확률. (**검정력 = $1 - \beta$**).</li></ul>
+<h3>④ 분산분석(ANOVA) · 회귀/상관 · 카이제곱 · 실험계획법 (10~15강)</h3>
+<ul><li><strong>일원배치 분산분석(One-Way ANOVA)</strong>: 3개 이상 집단 평균 동시 비교.</li><li><strong>제곱합 분해</strong>: **$SS_{\text{총}} = SS_{\text{처리}} + SS_{\text{오차}}$** (<code>2018_30</code>!).</li><li><strong>자유도</strong>: $df_{\text{처리}} = k - 1$, $df_{\text{오차}} = N - k$, $df_{\text{총}} = N - 1$.</li><li>**평균제곱($MS$)**: $MS = SS / df$, **$F$비 = $\dfrac{MS_{\text{처리}}}{MS_{\text{오차}}}$**.</li><li><strong>회귀분석 vs 상관분석</strong>:</li><li><strong>단순선형회귀</strong>: $\hat{y} = a + bx$ (인과·예측, 기울기 $b$ = 회귀계수, 최소제곱법 = 잔차제곱합 최소화).</li><li>**피어슨 상관계수($r$)**: $-1 \le r \le +1$ (단위 무관, $x$와 $y$ 바꿔도 동일).</li><li>**결정계수($R^2 = r^2$)**: $0 \le R^2 \le 1$ (총 변동 중 회귀직선이 설명하는 비율, 예: $r = 0.8 \Rightarrow R^2 = 0.64 = 64\%$).</li><li>**카이제곱($\chi^2$) 검정**: $\chi^2 = \sum \dfrac{(O - E)^2}{E}$. 적합도($df = k-1$), 교차분할표 독립성($df = (r-1)(c-1)$), 정규성 검정(<code>2018_20</code>).</li><li><strong>표본추출법 &amp; 실험계획법 3대 원리 (반복 · 랜덤화 · 국소제어)</strong>:</li><li><strong>층화추출</strong>: 이질적 모집단(국민 여론 등)을 동질적 층으로 나눠 추출 (<code>2018_6</code>).</li><li><strong>다단표본추출</strong>: 선발된 표본집락 내에서 임의로 표본을 <strong>재추출</strong> (<code>2017_6</code>).</li><li><strong>완전확률화계획법(CRD)</strong>: <strong>토양비옥도가 균일한 포장</strong> (<code>2018_27</code>) / 불균일할 때 = <strong>확률화블록설계(RCBD, 난괴법)</strong> (상대효율 110% = CRD보다 10% 더 효율적!).</li></ul>
+<h2>2. 내가 자주 혼동하는 개념 비교표 (확률분포 선택 치트키!)</h2>
+<table><thead><tr><th>문제 상황 (기출 단서)</th><th>사용하는 확률분포 / 검정</th><th>내 오답 문항</th></tr></thead><tbody><tr><td>**모분산($\sigma^2$) 알고<strong> 평균 검정, 또는 </strong>대표본($n \ge 30$, 예: 50마리 vs 50마리)** 두 모평균 차</td><td>**$Z$-분포 ($Z$-검정)**</td><td><code>2019_21</code></td></tr><tr><td>**모분산($\sigma^2$) 모르고 소표본($n < 30$)** 모평균 / 두 표본 평균 차</td><td>**$t$-분포 ($t$-검정)**</td><td><code>2013_25</code></td></tr><tr><td><strong>표본분산 분포 / 모분산 신뢰구간 / 정규성 검정 / 교차분할표 독립성 검정</strong></td><td>**$\chi^2$-분포 ($\chi^2$-검정)**</td><td><code>2018_22</code>, <code>2018_20</code>, <code>2019_24</code>, <code>2017_25</code></td></tr><tr><td><strong>모분산의 비 검정 / 분산분석(ANOVA, 3집단 이상 평균 비교)</strong></td><td>**$F$-분포 ($F$-검정)**</td><td><code>2019_25</code></td></tr><tr><td>단위 시간/공간당 <strong>희귀 사건 발생 횟수</strong> (이산형!)</td><td><strong>포아송분포</strong></td><td><code>2019_23</code></td></tr></tbody></table>
+<h2>3. 공식과 계산법 (6단계 정석 풀이 예시 3종)</h2>
+<h3>[계산 1] 변이계수($CV$) 구하기 (<code>2018_15</code> — 내 2/3 오답)</h3>
+<div class="example-box"><strong>문제</strong>: 표본의 평균이 $20$이고 표준편차가 $5$일 때, 변이계수($CV$, %)는?<br>1. <strong>주어진 값</strong>: $\bar{x} = 20$, $s = 5$.<br>2. <strong>구할 값</strong>: 변이계수 $CV$ (%).<br>3. <strong>공식 선택</strong>: $CV(\%) = \dfrac{s}{\bar{x}} \times 100$.<br>4. <strong>숫자 대입</strong>: $CV = \dfrac{5}{20} \times 100$.<br>5. <strong>계산 과정</strong>: $5 \div 20 = 0.25 \to \times 100 = 25$. <em>(왜 평균으로 나누는가? 평균 크기에 따른 단위를 없애 상대적 흩어짐만 비교하기 위해!)</em><br>6. <strong>정답 확인</strong>: **$25\%$**.</div>
+<h3>[계산 2] 분산분석표 오차 제곱합($SS_{\text{오차}}$) &amp; $F$값 (<code>2018_30</code>)</h3>
+<div class="example-box"><strong>문제</strong>: 총 제곱합 $SS_{\text{총}} = 752$, 처리 제곱합 $SS_{\text{처리}} = 392$일 때 오차 제곱합($SS_{\text{오차}}$)은?<br>1. <strong>주어진 값</strong>: $SS_{\text{총}} = 752$, $SS_{\text{처리}} = 392$.<br>2. <strong>구할 값</strong>: $SS_{\text{오차}}$.<br>3. <strong>공식 선택</strong>: $SS_{\text{총}} = SS_{\text{처리}} + SS_{\text{오차}} \Rightarrow SS_{\text{오차}} = SS_{\text{총}} - SS_{\text{처리}}$.<br>4. <strong>숫자 대입</strong>: $752 - 392$.<br>5. <strong>계산 과정</strong>: $752 - 392 = 360$. *(이어서 $MS_{\text{처리}} = SS_{\text{처리}}/(k-1)$, $MS_{\text{오차}} = SS_{\text{오차}}/(N-k)$, $F = MS_{\text{처리}}/MS_{\text{오차}}$ 순으로 계산!)*<br>6. <strong>정답 확인</strong>: **$360$**.</div>
+<h3>[계산 3] 95% 모평균 신뢰구간</h3>
+<div class="math-block">$$\bar{x} \pm 1.96 \times \frac{\sigma}{\sqrt{n}} \quad (\text{소표본·}\sigma\text{ 미지 시 } t_{\alpha/2} \times \frac{s}{\sqrt{n}})$$</div>
+<ul><li><strong>Casio fx-991ES PLUS 2 팁</strong>: <code>[MODE]</code> → <code>3: STAT</code> → <code>1: 1-VAR</code>에 자료 입력 후 <code>[SHIFT]</code> <code>1</code> → <code>4: Var</code>에서 <code>2: x̄</code>(평균), <code>4: sx</code>(표본표준편차) 즉시 산출 가능!</li></ul>
+<h2>4. 문제 유형별 풀이 알고리즘</h2>
+<ol><li><strong>&quot;어떤 분포/검정을 쓰는가?&quot;</strong>: 위 비교표 5줄에서 키워드(<code>모분산 비 → F</code>, <code>표본분산·정규성·분할표 → χ²</code>, <code>대표본 n≥30 → Z</code>, <code>소표본 σ미지 → t</code>, <code>이산 → 포아송·이항</code>) 즉시 매칭.</li><li><strong>&quot;대푯값 선택&quot;</strong>: <code>치우침·특이점 → 중앙값</code>, <code>비율(P)·성장률 → 기하평균</code>, <code>대칭 → 산술평균</code>.</li></ol>
+<h2>5. 자주 틀리는 함정과 오답 이유 (내 실제 오답 기반)</h2>
+<ol><li><strong>표준정규분포 표준편차 (<code>2018_18</code>, 2/3 오답)</strong>: 원래 분포가 $\mu=12, \sigma=1$이든 $\sigma=10$이든 **표준화($Z = \frac{x-\mu}{\sigma}$)하면 무조건 평균 0, 표준편차 1**!</li><li><strong>표본분산 vs 모분산의 비 (<code>2018_22</code> vs <code>2019_25</code>)</strong>: <strong>표본분산 하나</strong>의 분포 = **$\chi^2$-분포<strong> / </strong>두 모분산의 비<strong> = </strong>$F$-분포**!</li><li><strong>실험오차 편의(Bias) 방지 (<code>2014_26</code>)</strong>: 표본 크기를 작게 하는 것은 정밀도를 <strong>떨어뜨리는 오답</strong>! 편의 방지는 <strong>랜덤화(확률화)</strong>, 정밀도 향상은 <strong>반복 수 증가 &amp; 국소제어(블록화)</strong>!</li></ol>
+<h2>6. 기출 변형 응용 유형 5종 대비</h2>
+<ul><li><strong>동일형</strong>: 치우친 분포→중앙값, 비율→기하평균, 독립성/정규성→$\chi^2$, 모분산 비→$F$.</li><li><strong>표현 변형형</strong>: &quot;표본 크기를 4배 늘리면 표준오차($SE$)는?&quot; → $\sqrt{4} = 2$배 줄어 <strong>절반(1/2)</strong>!</li><li><strong>개념 결합형</strong>: 상관계수 $r = -0.7$일 때 결정계수 $R^2$는? → $(-0.7)^2 = 0.49$ (<strong>49% 설명</strong>, 음수 아님!).</li><li><strong>계산 응용형</strong>: $3\times 4$ 교차분할표의 $\chi^2$ 자유도 = $(3-1)(4-1) = 6$.</li><li><strong>오답 유도형</strong>: $p = 0.03$, $\alpha = 0.05$일 때 &quot;$p < \alpha$이므로 $H_0$ 채택&quot;이라고 반대로 속이는 선지 → **$p \le \alpha$는 기각!**</li></ul>
+<h2>7. 마지막 5분 암기용 초압축 요약</h2>
+<ul><li><strong>대푯값·산포도</strong>: 치우침/특이점 = <strong>중앙값</strong> · 비율 = <strong>기하평균</strong> · $CV = \frac{s}{\bar{x}}\times 100$ · $SE = \frac{s}{\sqrt{n}}$</li><li><strong>분포 1초 매칭</strong>: 이산(<strong>이항·포아송</strong>) | 대표본 평균(**$Z$<strong>) | 소표본 평균(</strong>$t$<strong>) | 표본분산·정규성·분할표(</strong>$\chi^2$<strong>) | 모분산 비·ANOVA(</strong>$F$**)</li><li><strong>검정·표기</strong>: **$p \le \alpha$ → 기각<strong>, </strong>$p > \alpha$ → 채택<strong> | 5% = <code>*</code>, </strong>1% = <code><strong></code></strong> | 1종 오류 = $\alpha$, 검정력 = $1-\beta$</li><li><strong>표본·실험</strong>: 여론 = <strong>층화추출</strong>, 집락 내 재추출 = <strong>다단추출</strong>, 균일 포장 = <strong>CRD</strong>, 불균일 = <strong>RCBD(난괴법)</strong>, $SS_{\text{총}} = SS_{\text{처리}} + SS_{\text{오차}}$</li></ul>
+    </section>
+    
+  </div>
+
+  <script>
+    function filterSub(key, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.querySelectorAll('.subject-sheet').forEach(sec => {
+        if (key === 'all' || sec.dataset.sub === key) {
+          sec.classList.remove('hidden');
+        } else {
+          sec.classList.add('hidden');
+        }
+      });
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>
