@@ -344,10 +344,16 @@
           <p class="text-xs sm:text-sm text-slate-400">빈출 핵심 테마, 계산 공식 치트시트 및 전 과목 요점 정리</p>
         </div>
 
-        <!-- Search Box -->
-        <div class="relative w-full sm:w-80">
-          <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-3.5 text-slate-400"></i>
-          <input type="text" id="conceptSearchInput" placeholder="공식, 용어, 테마 검색..." class="w-full pl-10 pr-4 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-sm text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+        <!-- Search Box & A4 Print Cheat Sheet Button -->
+        <div class="flex items-center gap-2 w-full sm:w-auto">
+          <div class="relative flex-1 sm:w-72">
+            <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-3.5 text-slate-400"></i>
+            <input type="text" id="conceptSearchInput" placeholder="공식, 용어, 테마 검색..." class="w-full pl-10 pr-4 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-sm text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          </div>
+          <a href="cheat_sheets/print_a4_all_6_subjects.html" target="_blank" rel="noopener" class="shrink-0 px-3.5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs flex items-center gap-1.5 shadow-md transition whitespace-nowrap" title="6과목 A4 인쇄용 통합 치트시트 열기">
+            <i data-lucide="printer" class="w-4 h-4"></i>
+            <span>A4 인쇄용</span>
+          </a>
         </div>
       </div>
 
