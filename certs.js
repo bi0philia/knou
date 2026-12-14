@@ -79,22 +79,22 @@
     const roundRows = tl.rounds.map(r => {
       const isSelected = certState.selectedRoundId === r.id;
       const barsHtml = r.bars.map(b => `
-        <div class="absolute top-1.5 bottom-1.5 rounded-md border text-[9px] font-black flex items-center justify-center overflow-hidden whitespace-nowrap px-0.5 shadow-sm ${barColor(b.type)}"
-             style="left:${b.left}%; width:${Math.max(b.width, 2.6)}%;"
-             title="${r.name} · ${b.tip}">
+        <div class="absolute top-1.5 bottom-1.5 rounded-md border text-[10px] font-black flex items-center justify-center whitespace-nowrap px-1 shadow-sm ${barColor(b.type)}"
+             style="left:${b.left}%; width:${Math.max(b.width, 3.6)}%;"
+             title="${r.fullName || r.name} · ${b.tip}">
           ${b.label}
         </div>
       `).join('');
 
       return `
-        <div class="btn-tl-round grid grid-cols-[132px_1fr] items-center rounded-xl transition cursor-pointer ${
+        <div class="btn-tl-round grid grid-cols-[128px_1fr] items-center rounded-xl transition cursor-pointer ${
           isSelected ? 'bg-slate-800/95 ring-1 ring-emerald-500/45' : 'hover:bg-slate-800/50'
         }" data-round-id="${r.id}">
           <div class="px-2.5 py-2 pr-2 min-w-0">
-            <div class="text-[11px] font-extrabold text-slate-100 truncate">${r.name}</div>
-            <div class="text-[9px] text-slate-400 truncate">${r.tag}</div>
+            <div class="text-xs font-extrabold text-slate-100 whitespace-nowrap">${r.name}</div>
+            <div class="text-[10px] text-slate-400 whitespace-nowrap">${r.tag}</div>
           </div>
-          <div class="relative h-9 border-l border-slate-800/90">
+          <div class="relative h-10 border-l border-slate-800/90">
             ${verticalLines}
             ${barsHtml}
           </div>
@@ -166,10 +166,10 @@
         ${certState.timelineExpanded ? `
           <!-- Scrollable 12-Month Gantt Track -->
           <div class="overflow-x-auto pb-1">
-            <div class="min-w-[680px] space-y-1.5">
+            <div class="min-w-[820px] space-y-1.5">
               <!-- Month Header -->
-              <div class="grid grid-cols-[132px_1fr] items-center border-b border-slate-800 pb-1">
-                <div class="px-2.5 text-[10px] font-bold text-slate-500 uppercase">2027 연간 일정</div>
+              <div class="grid grid-cols-[128px_1fr] items-center border-b border-slate-800 pb-1">
+                <div class="px-2.5 text-[10px] font-bold text-slate-500 whitespace-nowrap">구분</div>
                 <div class="grid grid-cols-12 border-l border-slate-800/90">
                   ${gridColsHtml}
                 </div>
@@ -179,12 +179,12 @@
               ${roundRows}
 
               <!-- Academic & License Alignment Lane -->
-              <div class="grid grid-cols-[132px_1fr] items-center pt-1 border-t border-slate-800/80">
+              <div class="grid grid-cols-[128px_1fr] items-center pt-1 border-t border-slate-800/80">
                 <div class="px-2.5 py-2 pr-2 min-w-0">
-                  <div class="text-[11px] font-extrabold text-teal-300 truncate">방통대 학사 연계</div>
-                  <div class="text-[9px] text-slate-400 truncate">4학년(96학점) · 위생사</div>
+                  <div class="text-xs font-extrabold text-teal-300 whitespace-nowrap">학사 · 위생사</div>
+                  <div class="text-[10px] text-slate-400 whitespace-nowrap">방통대 · 11월</div>
                 </div>
-                <div class="relative h-9 border-l border-slate-800/90">
+                <div class="relative h-10 border-l border-slate-800/90">
                   ${verticalLines}
                   ${academicBars}
                 </div>
@@ -195,7 +195,7 @@
           <!-- Selected Round Detail Strip -->
           <div class="space-y-1.5">
             <div class="flex items-center justify-between gap-2 flex-wrap">
-              <span class="text-xs font-extrabold text-emerald-300">🎯 선택된 회차: ${selectedRound.name} <span class="text-slate-400 font-normal">(${selectedRound.tag})</span></span>
+              <span class="text-xs font-extrabold text-emerald-300">🎯 선택된 회차: ${selectedRound.fullName || selectedRound.name} <span class="text-slate-400 font-normal">(${selectedRound.tag})</span></span>
               <span class="text-[10px] text-slate-400">유기농업·자연생태복원·토양·식물보호·수질환경 연 3회 기준</span>
             </div>
             ${detailHtml}

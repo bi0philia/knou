@@ -29,7 +29,8 @@ window.KNOU_CERTS = {
     rounds: [
       {
         id: 'r1',
-        name: '2027 정기 기사 1회',
+        name: '기사 1회',
+        fullName: '2027 정기 기사 1회',
         tag: '겨울방학 직후',
         accent: 'amber',
         applyWritten: '01.18 ~ 01.21',
@@ -49,8 +50,9 @@ window.KNOU_CERTS = {
       },
       {
         id: 'r2',
-        name: '2027 정기 기사 2회',
-        tag: '1학기 기말 직전·직후',
+        name: '기사 2회',
+        fullName: '2027 정기 기사 2회',
+        tag: '1학기 기말',
         accent: 'sky',
         applyWritten: '04.12 ~ 04.15',
         examWritten: '05.07 ~ 05.26',
@@ -68,8 +70,9 @@ window.KNOU_CERTS = {
       },
       {
         id: 'r3',
-        name: '2027 정기 기사 3회',
-        tag: '★ 4학년(100학점) 확실 응시',
+        name: '기사 3회 ★',
+        fullName: '2027 정기 기사 3회',
+        tag: '4학년(100학점) 충족',
         accent: 'emerald',
         applyWritten: '07.20 ~ 07.23',
         examWritten: '08.13 ~ 09.01',
