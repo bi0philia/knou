@@ -27,6 +27,8 @@
     subTab: 'catalog', // 'catalog' | 'plan' | 'bank'
     trackFilter: 'all',
     bankCertFilter: 'all', // 'all' | certId
+    timelineExpanded: true,
+    selectedRoundId: 'r1',
     statuses: loadJson(STORAGE_STATUS_KEY, {}),
     doneWeeks: loadJson(STORAGE_PLAN_KEY, {}),
     quizAnswers: loadJson(STORAGE_QUIZ_KEY, {}) // { qId: choiceIdx(1-based) }
@@ -47,6 +49,177 @@
     const all = (window.KNOU_CERTS && window.KNOU_CERTS.sampleQuestions) || [];
     if (certId === 'all') return all;
     return all.filter(q => q.certId === certId);
+  }
+
+  function renderAnnualTimeline() {
+    const container = document.getElementById('certTimelineContainer');
+    if (!container || !window.KNOU_CERTS || !window.KNOU_CERTS.timeline2027) return;
+
+    const tl = window.KNOU_CERTS.timeline2027;
+    const months = ['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월'];
+
+    const barColor = (type) => {
+      if (type === 'apply') return 'bg-sky-500/85 text-slate-950 border-sky-300/60';
+      if (type === 'written') return 'bg-emerald-500/90 text-slate-950 border-emerald-300/60';
+      if (type === 'practical') return 'bg-amber-500/90 text-slate-950 border-amber-300/60';
+      if (type === 'final') return 'bg-purple-500/90 text-white border-purple-300/60';
+      return 'bg-slate-600 text-white';
+    };
+
+    const gridColsHtml = months.map((m, idx) => `
+      <div class="text-center text-[10px] font-bold text-slate-400 py-1 ${idx > 0 ? 'border-l border-slate-800/90' : ''}">
+        ${m}
+      </div>
+    `).join('');
+
+    const verticalLines = months.map((_, idx) => idx === 0 ? '' : `
+      <div class="absolute top-0 bottom-0 border-l border-slate-800/70 pointer-events-none" style="left:${(idx / 12) * 100}%"></div>
+    `).join('');
+
+    const roundRows = tl.rounds.map(r => {
+      const isSelected = certState.selectedRoundId === r.id;
+      const barsHtml = r.bars.map(b => `
+        <div class="absolute top-1.5 bottom-1.5 rounded-md border text-[9px] font-black flex items-center justify-center overflow-hidden whitespace-nowrap px-0.5 shadow-sm ${barColor(b.type)}"
+             style="left:${b.left}%; width:${Math.max(b.width, 2.6)}%;"
+             title="${r.name} · ${b.tip}">
+          ${b.label}
+        </div>
+      `).join('');
+
+      return `
+        <div class="btn-tl-round grid grid-cols-[132px_1fr] items-center rounded-xl transition cursor-pointer ${
+          isSelected ? 'bg-slate-800/95 ring-1 ring-emerald-500/45' : 'hover:bg-slate-800/50'
+        }" data-round-id="${r.id}">
+          <div class="px-2.5 py-2 pr-2 min-w-0">
+            <div class="text-[11px] font-extrabold text-slate-100 truncate">${r.name}</div>
+            <div class="text-[9px] text-slate-400 truncate">${r.tag}</div>
+          </div>
+          <div class="relative h-9 border-l border-slate-800/90">
+            ${verticalLines}
+            ${barsHtml}
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    const academicBars = tl.academicLane.map(a => `
+      <div class="absolute top-1.5 bottom-1.5 rounded-md border text-[9px] font-bold flex items-center justify-center overflow-hidden whitespace-nowrap px-1 ${a.cls}"
+           style="left:${a.left}%; width:${a.width}%;"
+           title="${a.tip}">
+        ${a.label}
+      </div>
+    `).join('');
+
+    const selectedRound = tl.rounds.find(r => r.id === certState.selectedRoundId) || tl.rounds[0];
+
+    const detailHtml = `
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 pt-2 border-t border-slate-800/90 text-[11px]">
+        <div class="p-2 rounded-xl bg-slate-900/90 border border-sky-500/25">
+          <div class="text-[10px] text-sky-300 font-bold">1. 필기 원서접수</div>
+          <div class="font-extrabold text-slate-100 mt-0.5">${selectedRound.applyWritten}</div>
+        </div>
+        <div class="p-2 rounded-xl bg-slate-900/90 border border-emerald-500/25">
+          <div class="text-[10px] text-emerald-300 font-bold">2. 필기시험 (CBT)</div>
+          <div class="font-extrabold text-slate-100 mt-0.5">${selectedRound.examWritten}</div>
+        </div>
+        <div class="p-2 rounded-xl bg-slate-900/90 border border-slate-700/70">
+          <div class="text-[10px] text-slate-400 font-bold">3. 필기 발표</div>
+          <div class="font-extrabold text-slate-100 mt-0.5">${selectedRound.passWritten}</div>
+        </div>
+        <div class="p-2 rounded-xl bg-slate-900/90 border border-sky-500/25">
+          <div class="text-[10px] text-sky-300 font-bold">4. 실기 원서접수</div>
+          <div class="font-extrabold text-slate-100 mt-0.5">${selectedRound.applyPractical}</div>
+        </div>
+        <div class="p-2 rounded-xl bg-slate-900/90 border border-amber-500/25">
+          <div class="text-[10px] text-amber-300 font-bold">5. 실기시험</div>
+          <div class="font-extrabold text-slate-100 mt-0.5">${selectedRound.examPractical}</div>
+        </div>
+        <div class="p-2 rounded-xl bg-slate-900/90 border border-purple-500/30">
+          <div class="text-[10px] text-purple-300 font-bold">6. 최종 합격발표</div>
+          <div class="font-extrabold text-slate-100 mt-0.5">${selectedRound.passFinal}</div>
+        </div>
+      </div>
+    `;
+
+    container.innerHTML = `
+      <div class="rounded-2xl bg-slate-900/90 border border-slate-700/80 p-4 space-y-3 shadow-md">
+        <!-- Header & Legend -->
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h3 class="text-sm font-black text-slate-100 flex items-center gap-1.5">
+              <span>📅</span>
+              <span>2027년 자격증 연간 마일스톤 타임라인</span>
+            </h3>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-bold">회차 클릭 시 세부일정 표시</span>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap text-[10px] font-bold">
+            <span class="flex items-center gap-1 text-sky-300"><span class="w-2.5 h-2.5 rounded-sm bg-sky-500 inline-block"></span>원서접수</span>
+            <span class="flex items-center gap-1 text-emerald-300"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></span>필기</span>
+            <span class="flex items-center gap-1 text-amber-300"><span class="w-2.5 h-2.5 rounded-sm bg-amber-500 inline-block"></span>실기</span>
+            <span class="flex items-center gap-1 text-purple-300"><span class="w-2.5 h-2.5 rounded-sm bg-purple-500 inline-block"></span>최종발표</span>
+            <button type="button" id="btnToggleTimeline" class="ml-1 px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
+              ${certState.timelineExpanded ? '접기 ▲' : '펼치기 ▼'}
+            </button>
+          </div>
+        </div>
+
+        ${certState.timelineExpanded ? `
+          <!-- Scrollable 12-Month Gantt Track -->
+          <div class="overflow-x-auto pb-1">
+            <div class="min-w-[680px] space-y-1.5">
+              <!-- Month Header -->
+              <div class="grid grid-cols-[132px_1fr] items-center border-b border-slate-800 pb-1">
+                <div class="px-2.5 text-[10px] font-bold text-slate-500 uppercase">2027 연간 일정</div>
+                <div class="grid grid-cols-12 border-l border-slate-800/90">
+                  ${gridColsHtml}
+                </div>
+              </div>
+
+              <!-- 3 Regular Engineer Rounds -->
+              ${roundRows}
+
+              <!-- Academic & License Alignment Lane -->
+              <div class="grid grid-cols-[132px_1fr] items-center pt-1 border-t border-slate-800/80">
+                <div class="px-2.5 py-2 pr-2 min-w-0">
+                  <div class="text-[11px] font-extrabold text-teal-300 truncate">방통대 학사 연계</div>
+                  <div class="text-[9px] text-slate-400 truncate">4학년(96학점) · 위생사</div>
+                </div>
+                <div class="relative h-9 border-l border-slate-800/90">
+                  ${verticalLines}
+                  ${academicBars}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Selected Round Detail Strip -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="text-xs font-extrabold text-emerald-300">🎯 선택된 회차: ${selectedRound.name} <span class="text-slate-400 font-normal">(${selectedRound.tag})</span></span>
+              <span class="text-[10px] text-slate-400">유기농업·자연생태복원·토양·식물보호·수질환경 연 3회 기준</span>
+            </div>
+            ${detailHtml}
+          </div>
+
+          <p class="text-[10px] text-slate-400 leading-relaxed">${tl.notice}</p>
+        ` : ''}
+      </div>
+    `;
+
+    const toggleBtn = document.getElementById('btnToggleTimeline');
+    if (toggleBtn) {
+      toggleBtn.onclick = () => {
+        certState.timelineExpanded = !certState.timelineExpanded;
+        renderAnnualTimeline();
+      };
+    }
+
+    container.querySelectorAll('.btn-tl-round').forEach(row => {
+      row.onclick = () => {
+        certState.selectedRoundId = row.dataset.roundId;
+        renderAnnualTimeline();
+      };
+    });
   }
 
   function switchCertSubTab(tab) {
@@ -170,9 +343,10 @@
               </div>
             </div>
 
-            <!-- Practical Format -->
-            <div class="text-[11px] text-slate-300">
-              <span class="text-slate-400 font-semibold">실기 방식:</span> <span class="font-semibold text-slate-200">${c.practicalType}</span>
+            <!-- Practical Format & 2027 Schedule -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px] text-slate-300">
+              <div><span class="text-slate-400 font-semibold">실기 방식:</span> <span class="font-semibold text-slate-200">${c.practicalType}</span></div>
+              <div><span class="text-slate-400 font-semibold">2027 일정:</span> <span class="font-semibold text-sky-300">${c.schedule2027 || '큐넷 공고 확인'}</span></div>
             </div>
 
             <!-- Subjects -->
@@ -201,10 +375,16 @@
           </div>
 
           <!-- Footer Action -->
-          <div class="pt-2 border-t border-slate-700/60 flex items-center justify-between gap-2">
-            <span class="text-[11px] text-slate-400">
-              탑재 기출: <b class="${qCount > 0 ? 'text-emerald-300' : 'text-slate-500'}">${qCount}문항</b>
-            </span>
+          <div class="pt-2 border-t border-slate-700/60 flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] text-slate-400">
+                탑재 기출: <b class="${qCount > 0 ? 'text-emerald-300' : 'text-slate-500'}">${qCount}문항</b>
+              </span>
+              ${c.qnetUrl ? `
+              <a href="${c.qnetUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/30 border border-sky-500/35 text-[11px] font-bold text-sky-300 transition">
+                ${c.qnetLabel || 'Q-Net 상세'} ↗
+              </a>` : ''}
+            </div>
             <button type="button" class="btn-cert-open-bank px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${
               qCount > 0
                 ? 'bg-emerald-600 hover:bg-emerald-500 text-white'
@@ -536,7 +716,11 @@
     if (bPlan) bPlan.onclick = () => switchCertSubTab('plan');
     if (bBank) bBank.onclick = () => switchCertSubTab('bank');
 
-    window.renderCertsHub = () => switchCertSubTab(certState.subTab);
+    window.renderCertsHub = () => {
+      renderAnnualTimeline();
+      switchCertSubTab(certState.subTab);
+    };
+    renderAnnualTimeline();
     switchCertSubTab('catalog');
   }
 

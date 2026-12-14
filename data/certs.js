@@ -23,27 +23,106 @@ window.KNOU_CERTS = {
     { id: 'track3', label: 'Track 03 · 농작업 안전/보건', badge: 'bg-sky-500/20 text-sky-300 border-sky-500/30' }
   ],
 
+  // 2027년 정기 기사 1~3회 및 학사 연계 마일스톤 (타임라인 시각화용)
+  timeline2027: {
+    notice: '※ 2027년 10월 8일~18일은 큐넷 차세대 전산 시스템 전환으로 서비스가 일시 중단됩니다. 정확한 종목별 시행 여부는 각 Q-Net 상세페이지에서 최종 확인하세요.',
+    rounds: [
+      {
+        id: 'r1',
+        name: '2027 정기 기사 1회',
+        tag: '겨울방학 직후',
+        accent: 'amber',
+        applyWritten: '01.18 ~ 01.21',
+        examWritten: '02.12 ~ 03.02',
+        passWritten: '03.10',
+        applyPractical: '03.22 ~ 03.25',
+        examPractical: '04.17 ~ 05.04',
+        passFinal: '06.04 / 06.11',
+        // 12개월 기준 % 위치 (1월1일=0%, 12월31일=100%)
+        bars: [
+          { type: 'apply', label: '접수', left: 4.7, width: 2.2, tip: '필기접수 1/18~1/21' },
+          { type: 'written', label: '필기', left: 11.5, width: 5.2, tip: '필기시험 2/12~3/2 (발표 3/10)' },
+          { type: 'apply', label: '실접', left: 22.2, width: 1.8, tip: '실기접수 3/22~3/25' },
+          { type: 'practical', label: '실기', left: 29.3, width: 4.9, tip: '실기시험 4/17~5/4' },
+          { type: 'final', label: '발표', left: 42.5, width: 2.5, tip: '최종발표 6/4 · 6/11' }
+        ]
+      },
+      {
+        id: 'r2',
+        name: '2027 정기 기사 2회',
+        tag: '1학기 기말 직전·직후',
+        accent: 'sky',
+        applyWritten: '04.12 ~ 04.15',
+        examWritten: '05.07 ~ 05.26',
+        passWritten: '06.02',
+        applyPractical: '06.15 ~ 06.18',
+        examPractical: '07.10 ~ 07.28',
+        passFinal: '09.03 / 09.10',
+        bars: [
+          { type: 'apply', label: '접수', left: 27.9, width: 2.2, tip: '필기접수 4/12~4/15' },
+          { type: 'written', label: '필기', left: 34.8, width: 5.5, tip: '필기시험 5/7~5/26 (발표 6/2)' },
+          { type: 'apply', label: '실접', left: 45.5, width: 1.8, tip: '실기접수 6/15~6/18' },
+          { type: 'practical', label: '실기', left: 52.3, width: 5.2, tip: '실기시험 7/10~7/28' },
+          { type: 'final', label: '발표', left: 67.4, width: 2.5, tip: '최종발표 9/3 · 9/10' }
+        ]
+      },
+      {
+        id: 'r3',
+        name: '2027 정기 기사 3회',
+        tag: '★ 4학년(100학점) 확실 응시',
+        accent: 'emerald',
+        applyWritten: '07.20 ~ 07.23',
+        examWritten: '08.13 ~ 09.01',
+        passWritten: '09.08',
+        applyPractical: '09.21 ~ 09.24',
+        examPractical: '10.30 ~ 11.19',
+        passFinal: '12.24 / 12.31',
+        bars: [
+          { type: 'apply', label: '접수', left: 55.1, width: 2.2, tip: '필기접수 7/20~7/23' },
+          { type: 'written', label: '필기', left: 61.6, width: 5.5, tip: '필기시험 8/13~9/1 (발표 9/8)' },
+          { type: 'apply', label: '실접', left: 72.3, width: 1.8, tip: '실기접수 9/21~9/24' },
+          { type: 'practical', label: '실기', left: 83.0, width: 5.8, tip: '실기시험 10/30~11/19' },
+          { type: 'final', label: '발표', left: 96.8, width: 2.8, tip: '최종발표 12/24 · 12/31' }
+        ]
+      }
+    ],
+    academicLane: [
+      { label: '1~2월 방학 선행', left: 0.5, width: 15.8, cls: 'bg-amber-500/25 border-amber-400/50 text-amber-200', tip: '유기농업기사 + 자연생태복원기사 필기 선행' },
+      { label: '2027-1학기 (3.5+ 돌파)', left: 16.8, width: 32.5, cls: 'bg-teal-500/20 border-teal-400/45 text-teal-200', tip: '18학점 이수 → 누적 100학점(4학년 진급) & 복수전공 신청' },
+      { label: '🎓 4학년 달성', left: 50.0, width: 15.5, cls: 'bg-emerald-500/30 border-emerald-400/60 text-emerald-200 font-black', tip: '누적 100학점 돌파 → 기사 응시자격 완전 충족!' },
+      { label: '2027-2학기 · 위생사(11월)', left: 66.5, width: 33.0, cls: 'bg-purple-500/20 border-purple-400/45 text-purple-200', tip: '복수전공 본격 이수 + 위생사(연 1회 11월)' }
+    ]
+  },
+
   certifications: [
     {
       id: 'organic_agri',
       name: '유기농업기사',
+      jmCd: '1563',
+      qnetUrl: 'https://www.q-net.or.kr/crf005.do?id=crf00503&jmCd=1563',
+      qnetLabel: 'Q-Net 상세',
+      schedule2027: '정기 기사 1·2·3회 (연 3회)',
       track: 'track2',
       trackLabel: 'Track 02 · 농생태',
       defaultStatus: 'studying', // 'watch' | 'studying' | 'written_pass' | 'acquired'
       featured: true,
-      badge: '🔥 1월 메인 · 바로 시작',
+      badge: '🔥 1월 메인 · 2027 4과목 개편!',
       difficulty: '하~중',
       passRateWritten: '57 ~ 62%',
       passRatePractical: '53 ~ 73% (2025: 72.7%)',
       practicalType: '필답형 단독 (2시간 30분)',
-      writtenSubjects: ['재배원론', '토양비옥도 및 관리', '유기농업개론', '유기식품 가공·유통론', '유기농업관련 규정'],
+      writtenSubjects: ['재배원론 (20)', '토양특성 및 관리 (20)', '유기농업 이해 (20)', '유기가공식품 및 유기농업 규정 (20)'],
       linkedCourses: ['환경친화형농업(26-2 A0)', '토양학(27-1 예정)', '비료학(27-2)', '농업생태학(27-2)', '유기농업론(28-1)'],
       linkedInterests: ['🌱 생태 전환과 다종 공생', '🏛️ 커먼즈 · 농생태학'],
-      tip: '2026-2 환경친화형농업(A0)과 직결되며 기출 반복률이 매우 높음. 2027-1 토양학 예습 효과까지 챙길 수 있는 최고의 첫 타자.'
+      tip: '2027년부터 5과목(100문항) → 4과목(80문항)으로 축소 개편! 2026-2 환경친화형농업(A0)과 직결되며 2027-1 토양학 예습 효과까지 챙기는 최고의 첫 타자.'
     },
     {
       id: 'eco_restoration',
       name: '자연생태복원기사',
+      jmCd: '2255',
+      qnetUrl: 'https://www.q-net.or.kr/crf005.do?id=crf00503&jmCd=2255',
+      qnetLabel: 'Q-Net 상세',
+      schedule2027: '정기 기사 1·2·3회 (연 3회)',
       track: 'track1',
       trackLabel: 'Track 01 · 생태복원',
       defaultStatus: 'studying',
@@ -61,6 +140,10 @@ window.KNOU_CERTS = {
     {
       id: 'soil_env',
       name: '토양환경기사',
+      jmCd: '1669',
+      qnetUrl: 'https://www.q-net.or.kr/crf005.do?id=crf00503&jmCd=1669',
+      qnetLabel: 'Q-Net 상세',
+      schedule2027: '정기 기사 1·2·3회 (연 3회)',
       track: 'track1',
       trackLabel: 'Track 01 · 토양/생태',
       defaultStatus: 'watch',
@@ -78,6 +161,10 @@ window.KNOU_CERTS = {
     {
       id: 'plant_protection',
       name: '식물보호기사',
+      jmCd: '1562',
+      qnetUrl: 'https://www.q-net.or.kr/crf005.do?id=crf00503&jmCd=1562',
+      qnetLabel: 'Q-Net 상세',
+      schedule2027: '정기 기사 1·2·3회 (연 3회)',
       track: 'track2',
       trackLabel: 'Track 02 · 농학 실무',
       defaultStatus: 'watch',
@@ -95,6 +182,10 @@ window.KNOU_CERTS = {
     {
       id: 'bio_taxonomy_plant',
       name: '생물분류기사(식물)',
+      jmCd: '2332',
+      qnetUrl: 'https://www.q-net.or.kr/crf005.do?id=crf00503&jmCd=2332',
+      qnetLabel: 'Q-Net 상세',
+      schedule2027: '정기 기사 (시행 회차 공고 확인)',
       track: 'track1',
       trackLabel: 'Track 01 · 생태복원',
       defaultStatus: 'watch',
@@ -112,6 +203,10 @@ window.KNOU_CERTS = {
     {
       id: 'water_env',
       name: '수질환경기사',
+      jmCd: '1662',
+      qnetUrl: 'https://www.q-net.or.kr/crf005.do?id=crf00503&jmCd=1662',
+      qnetLabel: 'Q-Net 상세',
+      schedule2027: '정기 기사 1·2·3회 (연 3회)',
       track: 'track1',
       trackLabel: 'Track 01 · 환경 확장',
       defaultStatus: 'watch',
@@ -129,6 +224,10 @@ window.KNOU_CERTS = {
     {
       id: 'urban_agri',
       name: '도시농업관리사',
+      jmCd: null,
+      qnetUrl: 'https://www.modunong.or.kr/',
+      qnetLabel: '모두가도시농부',
+      schedule2027: '상시 교육 수료 (지정 양성기관 80h)',
       track: 'track2',
       trackLabel: 'Track 02 · 현장 실천',
       defaultStatus: 'watch',
@@ -146,6 +245,10 @@ window.KNOU_CERTS = {
     {
       id: 'agri_safety',
       name: '농작업안전보건기사',
+      jmCd: '1592',
+      qnetUrl: 'https://www.q-net.or.kr/crf005.do?id=crf00503&jmCd=1592',
+      qnetLabel: 'Q-Net 상세',
+      schedule2027: '정기 기사 (시행 회차 공고 확인)',
       track: 'track3',
       trackLabel: 'Track 03 · 복수전공 시너지',
       defaultStatus: 'watch',
@@ -163,6 +266,10 @@ window.KNOU_CERTS = {
     {
       id: 'env_risk',
       name: '환경위해관리기사',
+      jmCd: null,
+      qnetUrl: 'https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=',
+      qnetLabel: 'Q-Net 종목검색',
+      schedule2027: '정기 기사 (시행 회차 공고 확인)',
       track: 'track3',
       trackLabel: 'Track 03 · 보건환경',
       defaultStatus: 'watch',
@@ -180,6 +287,10 @@ window.KNOU_CERTS = {
     {
       id: 'sanitarian',
       name: '위생사',
+      jmCd: null,
+      qnetUrl: 'https://www.kuksiwon.or.kr/',
+      qnetLabel: '국시원 상세',
+      schedule2027: '연 1회 (접수 9월 · 시험 11월 · 발표 12월)',
       track: 'track3',
       trackLabel: 'Track 03 · 보건 면허',
       defaultStatus: 'watch',
