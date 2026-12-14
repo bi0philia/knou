@@ -305,13 +305,13 @@
       if (btn) btn.className = 'flex flex-col items-center py-1 text-slate-400 hover:text-slate-200 font-medium transition';
     });
 
-    // Reset desktop tab button colors
+    // Reset desktop LNB tab button colors
     const desktopNavButtons = [els.deskTabQuiz, els.deskTabConcepts, els.deskTabSaved, els.deskTabStats];
     desktopNavButtons.forEach(btn => {
-      if (btn) btn.className = 'px-3.5 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-700/60 flex items-center gap-1.5 transition';
+      if (btn) btn.className = 'w-full px-3 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 flex items-center gap-2.5 text-xs font-semibold transition';
     });
 
-    const deskActiveClasses = 'px-3.5 py-2 rounded-lg bg-emerald-600 text-white shadow-sm flex items-center gap-1.5 transition';
+    const deskActiveClasses = 'w-full px-3 py-2 rounded-xl bg-emerald-600 text-white shadow-sm flex items-center gap-2.5 text-xs font-bold transition';
 
     if (tabId === 'quiz') {
       els.viewQuiz.classList.remove('hidden');

@@ -54,91 +54,105 @@
 </head>
 <body class="bg-slate-900 text-slate-100 min-h-screen transition-colors duration-200 text-base">
 
-  <!-- ================= TOP APP BAR ================= -->
-  <header class="sticky top-0 z-30 bg-slate-900/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-800 px-4 sm:px-6 lg:px-8 py-3">
-    <div class="max-w-7xl mx-auto flex items-center justify-between">
-      
-      <!-- Logo Icon + Semester Switcher -->
-      <div class="flex items-center gap-2 shrink-0">
-        <button id="btnOpenProfile" type="button" class="flex items-center shrink-0 rounded-xl focus:outline-none group relative" title="내 아카이브 (관심사 · 수강 내역 · 자격증 테크트리)" aria-label="내 아카이브 열기">
-          <img src="assets/farmer-cat.png" alt="농부 고양이" class="w-10 h-10 rounded-xl object-contain bg-slate-800/80 border border-slate-700/70 group-hover:border-emerald-400/80 group-hover:scale-105 p-0.5 shadow-md transition-all">
-        </button>
-        <select id="semesterSelect" class="px-2.5 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700/90 text-emerald-300 border border-emerald-500/35 text-[11px] sm:text-xs font-bold focus:outline-none cursor-pointer" title="학기 전환">
-          <option value="2027-1" selected>📅 2027-1 (수강계획)</option>
-          <option value="2026-2">📦 2026-2 (이수완료 · 3.32)</option>
-        </select>
-      </div>
+  <!-- ================= DESKTOP LEFT NAVIGATION BAR (LNB) ================= -->
+  <aside id="leftLnb" class="hidden md:flex md:flex-col md:fixed md:inset-y-0 md:left-0 md:w-60 bg-slate-950/95 border-r border-slate-800/90 z-40 p-4 justify-between">
+    <div class="space-y-5">
+      <!-- Profile / Brand -->
+      <button id="btnOpenProfile" type="button" class="w-full flex items-center gap-3 p-2 rounded-2xl hover:bg-slate-800/70 border border-transparent hover:border-slate-700/70 transition text-left group" title="내 아카이브 (관심사 · 자격증 테크트리)">
+        <img src="assets/farmer-cat.png" alt="농부 고양이" class="w-10 h-10 rounded-xl object-contain bg-slate-900 border border-slate-700/70 group-hover:border-emerald-400/80 p-0.5 shadow-md shrink-0">
+        <div class="min-w-0">
+          <div class="text-sm font-black text-slate-100 truncate">StudyLab v2</div>
+          <div class="text-[11px] text-emerald-400 font-semibold truncate">농학 · 보건환경 복수전공</div>
+        </div>
+      </button>
 
-      <!-- Desktop Nav Tabs (Hidden on mobile, visible on tablet/PC) -->
-      <nav class="hidden md:flex items-center gap-1 bg-slate-800/80 p-1 rounded-xl border border-slate-700/70 text-xs font-semibold">
-        <button id="deskTabStats" class="px-3.5 py-2 rounded-lg bg-emerald-600 text-white shadow-sm flex items-center gap-1.5 transition">
-          <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+      <!-- Section 1: Global Academic Management -->
+      <div class="space-y-1.5">
+        <div class="px-2 text-[10px] font-bold uppercase tracking-wider text-slate-500">학사 관리 (전체 학기)</div>
+        <button id="deskTabStats" class="w-full px-3 py-2.5 rounded-xl bg-emerald-600 text-white shadow-sm flex items-center gap-2.5 text-xs font-bold transition">
+          <i data-lucide="graduation-cap" class="w-4 h-4 shrink-0"></i>
           <span>학사·성적</span>
         </button>
-        <button id="deskTabQuiz" class="px-3.5 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-700/60 flex items-center gap-1.5 transition">
-          <i data-lucide="sparkles" class="w-4 h-4"></i>
-          <span>문제 풀기 (26-2)</span>
-        </button>
-        <button id="deskTabConcepts" class="px-3.5 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-700/60 flex items-center gap-1.5 transition">
-          <i data-lucide="book-text" class="w-4 h-4"></i>
-          <span>핵심 개념</span>
-        </button>
-        <button id="deskTabSaved" class="px-3.5 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-700/60 flex items-center gap-1.5 transition relative">
-          <i data-lucide="bookmark" class="w-4 h-4"></i>
-          <span>오답/북마크</span>
-          <span id="deskSavedBadge" class="hidden w-2 h-2 rounded-full bg-amber-400 ml-0.5"></span>
-        </button>
-      </nav>
-
-      <!-- Quick Action Controls (Right) -->
-      <div class="flex items-center space-x-2">
-        <!-- Roadmap & Timetable Button -->
-        <button id="btnOpenRoadmap" class="px-2.5 py-1.5 rounded-xl bg-gradient-to-r from-emerald-500/20 to-teal-500/20 hover:from-emerald-500/30 hover:to-teal-500/30 text-emerald-300 border border-emerald-500/40 text-xs font-bold transition flex items-center gap-1.5 shadow-sm shrink-0" title="2026-2학기 시험 로드맵 & 듀얼트랙 시간표">
-          <span>🎯</span>
-          <span class="hidden sm:inline font-bold">시험 전략·시간표</span>
-          <span class="js-dday-next text-[10px] bg-emerald-500 text-slate-950 px-1.5 py-0.2 rounded font-black">D-4</span>
-        </button>
-
-        <!-- Exam Timer Badge -->
-        <div id="examTimerBadge" class="hidden items-center gap-1.5 bg-red-500/20 border border-red-500/40 text-red-400 text-xs sm:text-sm px-3 py-1.5 rounded-full font-mono font-bold animate-pulse">
-          <i data-lucide="clock" class="w-4 h-4"></i>
-          <span id="timerText">25:00</span>
-        </div>
-
-        <!-- Font Size Button with Visual Badge -->
-        <button id="btnFontSize" class="px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-700/60 transition flex items-center gap-1.5 text-xs font-semibold shrink-0" title="글자 크기 변경 (기본 / 크게 / 아주 크게)">
-          <i data-lucide="type" class="w-4 h-4 text-emerald-400"></i>
-          <span class="hidden sm:inline text-slate-300">글자</span>
-          <span id="fontSizeBadge" class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">보통</span>
-        </button>
       </div>
 
+      <!-- Section 2: Semester-Scoped Study Group (Dropdown + 3 linked views) -->
+      <div class="p-3 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-2.5">
+        <div class="space-y-1.5">
+          <label for="semesterSelect" class="block text-[10px] font-bold uppercase tracking-wider text-emerald-400">📅 학기별 학습</label>
+          <select id="semesterSelect" class="w-full px-2.5 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 text-slate-100 border border-emerald-500/40 text-xs font-bold focus:outline-none focus:border-emerald-400 cursor-pointer" title="학습할 학기 선택">
+            <option value="2026-2" selected>2026-2 (이수완료 · 3.32)</option>
+            <option value="2027-1">2027-1 (수강예정)</option>
+          </select>
+        </div>
+
+        <nav class="space-y-1 pt-1 border-t border-slate-800/80 text-xs font-semibold">
+          <button id="deskTabQuiz" class="w-full px-3 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 flex items-center gap-2.5 transition">
+            <i data-lucide="sparkles" class="w-4 h-4 shrink-0"></i>
+            <span>문제 풀기</span>
+          </button>
+          <button id="deskTabConcepts" class="w-full px-3 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 flex items-center gap-2.5 transition">
+            <i data-lucide="book-text" class="w-4 h-4 shrink-0"></i>
+            <span>핵심 개념</span>
+          </button>
+          <button id="deskTabSaved" class="w-full px-3 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 flex items-center gap-2.5 transition relative">
+            <i data-lucide="bookmark" class="w-4 h-4 shrink-0"></i>
+            <span>오답/북마크</span>
+            <span id="deskSavedBadge" class="hidden w-2 h-2 rounded-full bg-amber-400 ml-auto"></span>
+          </button>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Bottom Utility Controls -->
+    <div class="space-y-2 pt-4 border-t border-slate-800/80">
+      <div id="examTimerBadge" class="hidden items-center justify-center gap-1.5 bg-red-500/20 border border-red-500/40 text-red-400 text-xs px-3 py-2 rounded-xl font-mono font-bold animate-pulse">
+        <i data-lucide="clock" class="w-4 h-4"></i>
+        <span id="timerText">25:00</span>
+      </div>
+      <a href="cheat_sheets/print_a4_all_6_subjects.html" target="_blank" rel="noopener" class="w-full px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/35 text-xs font-bold flex items-center gap-2 transition">
+        <i data-lucide="printer" class="w-4 h-4 shrink-0"></i>
+        <span>A4 인쇄용 치트시트</span>
+      </a>
+      <button id="btnFontSize" class="w-full px-3 py-2 rounded-xl bg-slate-900 text-slate-200 hover:bg-slate-800 border border-slate-700/70 transition flex items-center justify-between text-xs font-semibold" title="글자 크기 변경">
+        <span class="flex items-center gap-2"><i data-lucide="type" class="w-4 h-4 text-emerald-400"></i><span>글자 크기</span></span>
+        <span id="fontSizeBadge" class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">보통</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ================= MOBILE TOP HEADER (Hidden on Desktop) ================= -->
+  <header class="md:hidden sticky top-0 z-30 bg-slate-950/95 backdrop-blur-md border-b border-slate-800 px-3.5 py-2.5">
+    <div class="flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <button id="btnOpenProfileMobile" type="button" class="shrink-0 rounded-xl" aria-label="내 아카이브 열기">
+          <img src="assets/farmer-cat.png" alt="농부 고양이" class="w-9 h-9 rounded-xl object-contain bg-slate-900 border border-slate-700/70 p-0.5">
+        </button>
+        <select id="mobileSemesterSelect" class="px-2 py-1.5 rounded-xl bg-slate-900 text-emerald-300 border border-emerald-500/35 text-[11px] font-bold focus:outline-none cursor-pointer">
+          <option value="2026-2" selected>📅 2026-2 (이수완료)</option>
+          <option value="2027-1">📅 2027-1 (수강예정)</option>
+        </select>
+      </div>
+      <button id="btnFontSizeMobile" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-800 text-slate-200 border border-slate-700/70 text-[11px] font-bold flex items-center gap-1 shrink-0">
+        <i data-lucide="type" class="w-3.5 h-3.5 text-emerald-400"></i>
+        <span>글자</span>
+      </button>
     </div>
   </header>
 
-  <!-- ================= MAIN CONTAINER ================= -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-12">
+  <!-- ================= MAIN CONTENT SHELL (Shifted right on Desktop for LNB) ================= -->
+  <div class="md:pl-60 min-h-screen">
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-20 md:pb-12">
 
     <!-- ----------------- VIEW 1: QUIZ VIEW ----------------- -->
     <section id="viewQuiz" class="space-y-4">
-      
-      <!-- Interactive Roadmap Banner -->
-      <div id="bannerRoadmap" class="cursor-pointer bg-gradient-to-r from-slate-900 via-slate-800/90 to-slate-900 rounded-2xl border border-emerald-500/40 p-3 sm:p-4 flex items-center justify-between gap-3 shadow-md hover:border-emerald-400/70 transition group">
-        <div class="flex items-center gap-3">
-          <span class="text-2xl p-2 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">📅</span>
-          <div>
-            <div class="font-bold text-slate-100 flex items-center gap-2 flex-wrap text-xs sm:text-sm">
-              <span>2026-2학기 시험 로드맵 & 듀얼트랙 시간표</span>
-              <span class="js-dday-both px-1.5 py-0.5 rounded text-[10px] bg-emerald-500/20 text-emerald-400 font-bold border border-emerald-500/30">중간 D-4 · 기말 D-18</span>
-            </div>
-            <p class="text-slate-400 text-[11px] sm:text-xs mt-0.5">화학 중간(11/29, 1~6강) 스퍼트 + 전과목 기말(12/13, 총 1,551문항) 분산 시간표 & 과목별 빈출 족보</p>
-          </div>
-        </div>
-        <button class="shrink-0 px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition flex items-center gap-1">
-          <span>시간표 보기</span>
-          <span>→</span>
-        </button>
+      <!-- Active Semester Banner for Quiz -->
+      <div id="quizSemesterEmpty" class="hidden p-8 rounded-2xl bg-slate-800/80 border border-slate-700 text-center space-y-3">
+        <div class="text-3xl">🌱</div>
+        <h3 class="text-base font-black text-slate-100">2027-1학기 문제은행 준비 중</h3>
+        <p class="text-xs text-slate-400 max-w-md mx-auto leading-relaxed">개강 후 2027-1 수강 과목의 강의록·기출을 추가하면 이곳에 표시됩니다. 지난 학기 과목을 복습하려면 2026-2 학기로 전환하세요.</p>
+        <button type="button" class="btn-switch-to-262 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">📦 2026-2 아카이브 바로 보기</button>
       </div>
+      <div id="quizActiveContent" class="space-y-4">
 
       <!-- Top Filters Bar: Subject Chips & Scope / Mode Settings -->
       <div class="bg-slate-850/80 rounded-2xl border border-slate-800 p-3 sm:p-4 space-y-3 shadow-md">
@@ -336,11 +350,19 @@
         </aside>
 
       </div>
+      </div>
 
     </section>
 
     <!-- ----------------- VIEW 2: CONCEPTS VIEW ----------------- -->
     <section id="viewConcepts" class="hidden space-y-5">
+      <div id="conceptsSemesterEmpty" class="hidden p-8 rounded-2xl bg-slate-800/80 border border-slate-700 text-center space-y-3">
+        <div class="text-3xl">📖</div>
+        <h3 class="text-base font-black text-slate-100">2027-1학기 핵심 개념 준비 중</h3>
+        <p class="text-xs text-slate-400 max-w-md mx-auto leading-relaxed">2027-1학기 수강 과목이 확정되고 강의록이 정리되면 이곳에 과목별 핵심 개념과 치트시트가 추가됩니다.</p>
+        <button type="button" class="btn-switch-to-262 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">📦 2026-2 핵심 개념 보기</button>
+      </div>
+      <div id="conceptsActiveContent" class="space-y-5">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="space-y-1">
           <h2 class="text-xl sm:text-2xl font-bold flex items-center gap-2 text-slate-100">
@@ -372,10 +394,18 @@
       <div id="conceptCardsList" class="grid grid-cols-1 gap-6 max-w-4xl mx-auto items-start">
         <!-- Concept items injected here -->
       </div>
+      </div>
     </section>
 
     <!-- ----------------- VIEW 3: SAVED (BOOKMARKS & MISTAKES) VIEW ----------------- -->
     <section id="viewSaved" class="hidden space-y-5">
+      <div id="savedSemesterEmpty" class="hidden p-8 rounded-2xl bg-slate-800/80 border border-slate-700 text-center space-y-3">
+        <div class="text-3xl">⭐</div>
+        <h3 class="text-base font-black text-slate-100">2027-1학기 오답·북마크 없음</h3>
+        <p class="text-xs text-slate-400 max-w-md mx-auto leading-relaxed">2027-1학기 문제를 풀기 시작하면 오답노트와 북마크가 학기별로 자동 분리되어 이곳에 쌓입니다.</p>
+        <button type="button" class="btn-switch-to-262 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">📦 2026-2 오답·북마크 보기</button>
+      </div>
+      <div id="savedActiveContent" class="space-y-5">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="space-y-1">
           <h2 class="text-xl sm:text-2xl font-bold flex items-center gap-2 text-slate-100">
@@ -419,6 +449,7 @@
       <div id="savedListContainer" class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
         <!-- Injected dynamically -->
       </div>
+      </div>
     </section>
 
     <!-- ----------------- VIEW 4: ACADEMIC HUB (PLAN, GRADES, STATS) ----------------- -->
@@ -429,14 +460,14 @@
             <i data-lucide="graduation-cap" class="w-6 h-6 text-emerald-400"></i>
             <span>학사·성적 허브 (농학 + 보건환경 복수전공)</span>
           </h2>
-          <p class="text-xs sm:text-sm text-slate-400">졸업요건 잔여 학점 트래커 · 2027~2028 수강 플래너 · 2026-2 확정 성적표</p>
+          <p class="text-xs sm:text-sm text-slate-400">졸업요건 잔여 학점 트래커 · 2027~2028 수강 플래너 · 학기별 성적표</p>
         </div>
         <div class="flex items-center gap-1 bg-slate-800/90 p-1 rounded-xl border border-slate-700/80 w-full sm:w-auto">
           <button id="btnAcTabPlan" type="button" class="flex-1 py-2 px-3 rounded-lg bg-emerald-600 text-white font-extrabold text-xs sm:text-sm shadow-sm flex items-center justify-center gap-1.5 transition whitespace-nowrap">
             <span>🗺️ 수강·졸업 계획</span>
           </button>
           <button id="btnAcTabGrades" type="button" class="flex-1 py-2 px-3 rounded-lg text-slate-300 hover:text-white hover:bg-slate-700/60 font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition whitespace-nowrap">
-            <span>🏆 26-2 성적표</span>
+            <span>🏆 학기별 성적표</span>
           </button>
           <button id="btnAcTabStats" type="button" class="flex-1 py-2 px-3 rounded-lg text-slate-300 hover:text-white hover:bg-slate-700/60 font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition whitespace-nowrap">
             <span>📊 통계·백업</span>
@@ -856,6 +887,7 @@
     </section>
 
   </main>
+  </div>
 
   <!-- ================= FIXED BOTTOM NAVIGATION (MOBILE ONLY) ================= -->
   <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-slate-900/95 backdrop-blur-lg border-t border-slate-800 safe-pb">

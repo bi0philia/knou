@@ -20,11 +20,34 @@
 
   const acState = {
     subTab: 'plan', // 'plan' | 'grades' | 'stats'
+    activeSemester: '2026-2', // '2026-2' | '2027-1'
+    gradeSemesterFilter: '2026-2', // 'all' | '2026-2' | '2027-1'
     includeRemote1Credit: true, // 총 19학점 기본 ON
     simChemRetakeGp: 1.0, // 1.0 (유지 D0), 3.5 (B+), 4.0 (A0), 4.5 (A+)
     simNextSemGpa: 3.83,  // 2027-1 18학점 예상 평점
     plan: loadPlan()
   };
+
+  function applySemesterScope(semId) {
+    acState.activeSemester = semId;
+    const deskSel = document.getElementById('semesterSelect');
+    const mobSel = document.getElementById('mobileSemesterSelect');
+    if (deskSel && deskSel.value !== semId) deskSel.value = semId;
+    if (mobSel && mobSel.value !== semId) mobSel.value = semId;
+
+    const isEmptySem = semId !== '2026-2';
+    const pairs = [
+      ['quizSemesterEmpty', 'quizActiveContent'],
+      ['conceptsSemesterEmpty', 'conceptsActiveContent'],
+      ['savedSemesterEmpty', 'savedActiveContent']
+    ];
+    pairs.forEach(([emptyId, activeId]) => {
+      const eEl = document.getElementById(emptyId);
+      const aEl = document.getElementById(activeId);
+      if (eEl) eEl.classList.toggle('hidden', !isEmptySem);
+      if (aEl) aEl.classList.toggle('hidden', isEmptySem);
+    });
+  }
 
   function calcCompletedMetrics() {
     const cfg = window.KNOU_ACADEMIC.profile;
@@ -314,28 +337,59 @@
       `;
     }).join('');
 
+    const gradeSemPills = [
+      { id: '2026-2', label: '2026-2 (이수완료 · 3.32)' },
+      { id: '2027-1', label: '2027-1 (수강예정)' },
+      { id: 'all', label: '전체 학기 누적' }
+    ].map(p => `
+      <button type="button" class="btn-grade-sem px-3 py-1.5 rounded-xl text-xs font-bold transition whitespace-nowrap ${
+        acState.gradeSemesterFilter === p.id
+          ? 'bg-emerald-500 text-slate-950 shadow-sm'
+          : 'bg-slate-900/80 text-slate-300 hover:bg-slate-700 border border-slate-700'
+      }" data-sem="${p.id}">${p.label}</button>
+    `).join('');
+
+    const isPlannedSemOnly = acState.gradeSemesterFilter === '2027-1';
+    const planned2027 = acState.plan.find(s => s.semester === '2027-1');
+    const planned2027Rows = (planned2027 ? planned2027.courses : []).map(c => `
+      <tr class="border-b border-slate-700/50">
+        <td class="py-2.5 px-3 font-bold text-slate-100">${c.name}</td>
+        <td class="py-2.5 px-2 text-center font-mono text-slate-300">${c.credits}</td>
+        <td class="py-2.5 px-2 text-center text-slate-500 hidden sm:table-cell">-</td>
+        <td class="py-2.5 px-2 text-center text-slate-500 hidden sm:table-cell">-</td>
+        <td class="py-2.5 px-2 text-center text-slate-500 hidden sm:table-cell">-</td>
+        <td class="py-2.5 px-2 text-center text-slate-500">예정</td>
+        <td class="py-2.5 px-3 text-center"><span class="px-2 py-0.5 rounded-md border text-[11px] font-bold text-amber-300 bg-amber-500/15 border-amber-500/30">미산출</span></td>
+      </tr>
+    `).join('');
+
     container.innerHTML = `
+      <!-- Per-Semester Grade Selector -->
+      <div class="flex items-center gap-2 overflow-x-auto pb-0.5 no-scrollbar">
+        ${gradeSemPills}
+      </div>
+
       <!-- Summary KPI & Toggle -->
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-800/80 p-4 rounded-2xl border border-slate-700">
         <div class="flex items-center gap-4 flex-wrap">
           <div>
-            <div class="text-[11px] text-slate-400">2026-2 확정 평점 (${dispCredits}학점)</div>
-            <div class="text-2xl sm:text-3xl font-black text-emerald-400">${dispGpa.toFixed(2)} <span class="text-sm text-slate-400 font-bold">/ 4.5</span></div>
+            <div class="text-[11px] text-slate-400">${acState.gradeSemesterFilter === 'all' ? '누적 확정 평점' : (isPlannedSemOnly ? '2027-1 목표 평점' : '2026-2 확정 평점')} (${isPlannedSemOnly ? '18' : dispCredits}학점)</div>
+            <div class="text-2xl sm:text-3xl font-black text-emerald-400">${isPlannedSemOnly ? acState.simNextSemGpa.toFixed(2) : dispGpa.toFixed(2)} <span class="text-sm text-slate-400 font-bold">/ 4.5</span></div>
           </div>
           <div class="h-8 w-px bg-slate-700 hidden sm:block"></div>
           <div>
-            <div class="text-[11px] text-slate-400">평균 실점</div>
-            <div class="text-xl font-black text-slate-100">${avgScore.toFixed(1)}점</div>
+            <div class="text-[11px] text-slate-400">${isPlannedSemOnly ? '복수전공 목표' : '평균 실점'}</div>
+            <div class="text-xl font-black text-slate-100">${isPlannedSemOnly ? '누적 3.50+ 돌파' : avgScore.toFixed(1) + '점'}</div>
           </div>
           <div class="h-8 w-px bg-slate-700 hidden sm:block"></div>
           <div>
             <div class="text-[11px] text-slate-400">이수 결과</div>
-            <div class="text-sm font-bold text-emerald-300">전 과목 과락(F) 없음 · A권 4과목</div>
+            <div class="text-sm font-bold text-emerald-300">${isPlannedSemOnly ? '수강 예정 6과목 (18학점)' : '전 과목 과락(F) 없음 · A권 4과목'}</div>
           </div>
         </div>
-        <button id="btnToggleRemoteCredit" type="button" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-slate-200 transition self-start sm:self-auto">
+        ${!isPlannedSemOnly ? `<button id="btnToggleRemoteCredit" type="button" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-slate-200 transition self-start sm:self-auto">
           ${acState.includeRemote1Credit ? '✓ 원격 1학점 포함 (총 19학점)' : '전공 6과목만 보기 (18학점)'}
-        </button>
+        </button>` : ''}
       </div>
 
       <!-- Grade Table -->
@@ -353,7 +407,7 @@
                 <th class="py-2.5 px-3 text-center">등급(평점)</th>
               </tr>
             </thead>
-            <tbody>${rowsHtml}</tbody>
+            <tbody>${isPlannedSemOnly ? planned2027Rows : rowsHtml}</tbody>
           </table>
         </div>
       </div>
@@ -400,6 +454,13 @@
         </div>
       </div>
     `;
+
+    container.querySelectorAll('.btn-grade-sem').forEach(btn => {
+      btn.onclick = () => {
+        acState.gradeSemesterFilter = btn.dataset.sem;
+        renderGradebook();
+      };
+    });
 
     const btnToggle = document.getElementById('btnToggleRemoteCredit');
     if (btnToggle) {
@@ -478,22 +539,36 @@
       };
     }
 
-    // Top bar Semester Switcher
+    // Sync Desktop LNB & Mobile Semester Switcher (updates Quiz / Concepts / Saved scope cleanly)
+    const mobSemSelect = document.getElementById('mobileSemesterSelect');
     if (semSelect) {
-      semSelect.onchange = () => {
-        const val = semSelect.value;
-        if (val === '2027-1') {
-          const statsTab = document.getElementById('deskTabStats') || document.getElementById('navTabStats');
-          if (statsTab) statsTab.click();
-          switchAcademicSubTab('plan');
-        } else if (val === '2026-2') {
-          const quizTab = document.getElementById('deskTabQuiz') || document.getElementById('navTabQuiz');
-          if (quizTab) quizTab.click();
-        }
+      semSelect.onchange = () => applySemesterScope(semSelect.value);
+    }
+    if (mobSemSelect) {
+      mobSemSelect.onchange = () => applySemesterScope(mobSemSelect.value);
+    }
+    document.querySelectorAll('.btn-switch-to-262').forEach(btn => {
+      btn.onclick = () => applySemesterScope('2026-2');
+    });
+
+    // Mobile header mirror buttons
+    const btnProfMob = document.getElementById('btnOpenProfileMobile');
+    if (btnProfMob) {
+      btnProfMob.onclick = () => {
+        const desktopBtn = document.getElementById('btnOpenProfile');
+        if (desktopBtn) desktopBtn.click();
+      };
+    }
+    const btnFontMob = document.getElementById('btnFontSizeMobile');
+    if (btnFontMob) {
+      btnFontMob.onclick = () => {
+        const desktopBtn = document.getElementById('btnFontSize');
+        if (desktopBtn) desktopBtn.click();
       };
     }
 
     // Initial render
+    applySemesterScope('2026-2');
     switchAcademicSubTab('plan');
 
     // Default landing view: open '학사·성적 (수강 계획)' tab first!
