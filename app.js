@@ -51,6 +51,7 @@
     navTabConcepts: document.getElementById('navTabConcepts'),
     navTabSaved: document.getElementById('navTabSaved'),
     navTabStats: document.getElementById('navTabStats'),
+    navTabCerts: document.getElementById('navTabCerts'),
     navSavedBadge: document.getElementById('navSavedBadge'),
 
     // Nav tabs (Desktop)
@@ -58,6 +59,7 @@
     deskTabConcepts: document.getElementById('deskTabConcepts'),
     deskTabSaved: document.getElementById('deskTabSaved'),
     deskTabStats: document.getElementById('deskTabStats'),
+    deskTabCerts: document.getElementById('deskTabCerts'),
     deskSavedBadge: document.getElementById('deskSavedBadge'),
 
     // Desktop Question Board
@@ -69,6 +71,7 @@
     viewConcepts: document.getElementById('viewConcepts'),
     viewSaved: document.getElementById('viewSaved'),
     viewStats: document.getElementById('viewStats'),
+    viewCerts: document.getElementById('viewCerts'),
     viewProfile: document.getElementById('viewProfile'),
 
     // Top Bar
@@ -300,16 +303,17 @@
     els.viewConcepts.classList.add('hidden');
     els.viewSaved.classList.add('hidden');
     els.viewStats.classList.add('hidden');
+    if (els.viewCerts) els.viewCerts.classList.add('hidden');
     if (els.viewProfile) els.viewProfile.classList.add('hidden');
 
     // Reset mobile tab button colors
-    const mobileNavButtons = [els.navTabQuiz, els.navTabConcepts, els.navTabSaved, els.navTabStats];
+    const mobileNavButtons = [els.navTabQuiz, els.navTabConcepts, els.navTabSaved, els.navTabStats, els.navTabCerts];
     mobileNavButtons.forEach(btn => {
       if (btn) btn.className = 'flex flex-col items-center py-1 text-slate-400 hover:text-slate-200 font-medium transition';
     });
 
     // Reset desktop LNB tab button colors
-    const desktopNavButtons = [els.deskTabQuiz, els.deskTabConcepts, els.deskTabSaved, els.deskTabStats];
+    const desktopNavButtons = [els.deskTabQuiz, els.deskTabConcepts, els.deskTabSaved, els.deskTabStats, els.deskTabCerts];
     desktopNavButtons.forEach(btn => {
       if (btn) btn.className = 'w-full px-3 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 flex items-center gap-2.5 text-xs font-semibold transition';
     });
@@ -339,6 +343,11 @@
       if (els.navTabStats) els.navTabStats.className = 'flex flex-col items-center py-1 text-emerald-400 font-bold transition';
       if (els.deskTabStats) els.deskTabStats.className = deskActiveClasses;
       renderStats();
+    } else if (tabId === 'certs') {
+      if (els.viewCerts) els.viewCerts.classList.remove('hidden');
+      if (els.navTabCerts) els.navTabCerts.className = 'flex flex-col items-center py-1 text-emerald-400 font-bold transition';
+      if (els.deskTabCerts) els.deskTabCerts.className = deskActiveClasses;
+      if (typeof window.renderCertsHub === 'function') window.renderCertsHub();
     } else if (tabId === 'profile') {
       if (els.viewProfile) els.viewProfile.classList.remove('hidden');
     }
@@ -1527,12 +1536,14 @@
     if (els.navTabConcepts) els.navTabConcepts.onclick = () => switchTab('concepts');
     if (els.navTabSaved) els.navTabSaved.onclick = () => switchTab('saved');
     if (els.navTabStats) els.navTabStats.onclick = () => switchTab('stats');
+    if (els.navTabCerts) els.navTabCerts.onclick = () => switchTab('certs');
 
     // Nav Tabs (Desktop)
     if (els.deskTabQuiz) els.deskTabQuiz.onclick = () => switchTab('quiz');
     if (els.deskTabConcepts) els.deskTabConcepts.onclick = () => switchTab('concepts');
     if (els.deskTabSaved) els.deskTabSaved.onclick = () => switchTab('saved');
     if (els.deskTabStats) els.deskTabStats.onclick = () => switchTab('stats');
+    if (els.deskTabCerts) els.deskTabCerts.onclick = () => switchTab('certs');
 
     // Theme & Font
     // Font size
