@@ -58,16 +58,26 @@
   <header class="sticky top-0 z-30 bg-slate-900/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-800 px-4 sm:px-6 lg:px-8 py-3">
     <div class="max-w-7xl mx-auto flex items-center justify-between">
       
-      <!-- Logo Icon (Click to open Profile / Archive) -->
-      <button id="btnOpenProfile" type="button" class="flex items-center shrink-0 rounded-xl focus:outline-none group relative" title="내 아카이브 (관심사 · 수강 내역 · 자격증 테크트리)" aria-label="내 아카이브 열기">
-        <img src="assets/farmer-cat.png" alt="농부 고양이" class="w-10 h-10 rounded-xl object-contain bg-slate-800/80 border border-slate-700/70 group-hover:border-emerald-400/80 group-hover:scale-105 p-0.5 shadow-md transition-all">
-      </button>
+      <!-- Logo Icon + Semester Switcher -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btnOpenProfile" type="button" class="flex items-center shrink-0 rounded-xl focus:outline-none group relative" title="내 아카이브 (관심사 · 수강 내역 · 자격증 테크트리)" aria-label="내 아카이브 열기">
+          <img src="assets/farmer-cat.png" alt="농부 고양이" class="w-10 h-10 rounded-xl object-contain bg-slate-800/80 border border-slate-700/70 group-hover:border-emerald-400/80 group-hover:scale-105 p-0.5 shadow-md transition-all">
+        </button>
+        <select id="semesterSelect" class="px-2.5 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700/90 text-emerald-300 border border-emerald-500/35 text-[11px] sm:text-xs font-bold focus:outline-none cursor-pointer" title="학기 전환">
+          <option value="2027-1" selected>📅 2027-1 (수강계획)</option>
+          <option value="2026-2">📦 2026-2 (이수완료 · 3.32)</option>
+        </select>
+      </div>
 
       <!-- Desktop Nav Tabs (Hidden on mobile, visible on tablet/PC) -->
       <nav class="hidden md:flex items-center gap-1 bg-slate-800/80 p-1 rounded-xl border border-slate-700/70 text-xs font-semibold">
-        <button id="deskTabQuiz" class="px-3.5 py-2 rounded-lg bg-emerald-600 text-white shadow-sm flex items-center gap-1.5 transition">
+        <button id="deskTabStats" class="px-3.5 py-2 rounded-lg bg-emerald-600 text-white shadow-sm flex items-center gap-1.5 transition">
+          <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+          <span>학사·성적</span>
+        </button>
+        <button id="deskTabQuiz" class="px-3.5 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-700/60 flex items-center gap-1.5 transition">
           <i data-lucide="sparkles" class="w-4 h-4"></i>
-          <span>문제 풀기</span>
+          <span>문제 풀기 (26-2)</span>
         </button>
         <button id="deskTabConcepts" class="px-3.5 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-700/60 flex items-center gap-1.5 transition">
           <i data-lucide="book-text" class="w-4 h-4"></i>
@@ -77,10 +87,6 @@
           <i data-lucide="bookmark" class="w-4 h-4"></i>
           <span>오답/북마크</span>
           <span id="deskSavedBadge" class="hidden w-2 h-2 rounded-full bg-amber-400 ml-0.5"></span>
-        </button>
-        <button id="deskTabStats" class="px-3.5 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-700/60 flex items-center gap-1.5 transition">
-          <i data-lucide="pie-chart" class="w-4 h-4"></i>
-          <span>통계/설정</span>
         </button>
       </nav>
 
@@ -415,16 +421,54 @@
       </div>
     </section>
 
-    <!-- ----------------- VIEW 4: STATS & SETTINGS VIEW ----------------- -->
-    <section id="viewStats" class="hidden space-y-6">
-      <div class="space-y-1">
-        <h2 class="text-xl sm:text-2xl font-bold flex items-center gap-2 text-slate-100">
-          <i data-lucide="bar-chart-2" class="w-6 h-6 text-indigo-400"></i>
-          <span>학습 통계 및 설정</span>
-        </h2>
-        <p class="text-xs sm:text-sm text-slate-400">나의 누적 학습 진행 상황 및 데이터 관리</p>
+    <!-- ----------------- VIEW 4: ACADEMIC HUB (PLAN, GRADES, STATS) ----------------- -->
+    <section id="viewStats" class="hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="space-y-1">
+          <h2 class="text-xl sm:text-2xl font-bold flex items-center gap-2 text-slate-100">
+            <i data-lucide="graduation-cap" class="w-6 h-6 text-emerald-400"></i>
+            <span>학사·성적 허브 (농학 + 보건환경 복수전공)</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400">졸업요건 잔여 학점 트래커 · 2027~2028 수강 플래너 · 2026-2 확정 성적표</p>
+        </div>
+        <div class="flex items-center gap-1 bg-slate-800/90 p-1 rounded-xl border border-slate-700/80 w-full sm:w-auto">
+          <button id="btnAcTabPlan" type="button" class="flex-1 py-2 px-3 rounded-lg bg-emerald-600 text-white font-extrabold text-xs sm:text-sm shadow-sm flex items-center justify-center gap-1.5 transition whitespace-nowrap">
+            <span>🗺️ 수강·졸업 계획</span>
+          </button>
+          <button id="btnAcTabGrades" type="button" class="flex-1 py-2 px-3 rounded-lg text-slate-300 hover:text-white hover:bg-slate-700/60 font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition whitespace-nowrap">
+            <span>🏆 26-2 성적표</span>
+          </button>
+          <button id="btnAcTabStats" type="button" class="flex-1 py-2 px-3 rounded-lg text-slate-300 hover:text-white hover:bg-slate-700/60 font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition whitespace-nowrap">
+            <span>📊 통계·백업</span>
+          </button>
+        </div>
       </div>
 
+      <!-- SUB-PANEL 1: COURSE PLANNER & GRADUATION TRACKER (DEFAULT) -->
+      <div id="acPanelPlan" class="space-y-5">
+        <div id="gradTrackerContainer" class="space-y-4"></div>
+
+        <div class="space-y-3">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-100 flex items-center gap-2">
+              <span>📅 남은 학기 수강 계획 (2027-1 ~ 2028-2)</span>
+              <span class="text-[11px] font-normal text-slate-400">과목 추가·삭제 시 졸업요건 자동 재계산</span>
+            </h3>
+            <button id="btnResetCoursePlan" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-slate-300 transition">
+              ↺ 기본 추천안으로 초기화
+            </button>
+          </div>
+          <div id="semesterPlannerGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+        </div>
+      </div>
+
+      <!-- SUB-PANEL 2: SEMESTER GRADEBOOK & RETAKE SIMULATOR -->
+      <div id="acPanelGrades" class="hidden space-y-5">
+        <div id="gradebookContainer" class="space-y-4"></div>
+      </div>
+
+      <!-- SUB-PANEL 3: EXISTING STUDY STATS & DATA BACKUP -->
+      <div id="acPanelStats" class="hidden space-y-6">
       <!-- Summary KPI Cards (Responsive 4-col on desktop) -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="bg-slate-800/90 p-4 rounded-2xl border border-slate-700 flex flex-col justify-between shadow-md">
@@ -500,9 +544,9 @@
 
       <!-- App Info Footer -->
       <div class="text-center text-xs text-slate-400 space-y-1.5 pt-4">
-        <p class="font-medium text-slate-300">Science Study Lab</p>
-        <p>환경화학 · 농업생태학 · 생물통계학 · 생명과학 전문 아카이브</p>
-        <p class="text-[11px] text-slate-400">기초 핵심 평가(1~6강) & 심화 종합 평가(7~15강) 단계별 마스터</p>
+        <p class="font-medium text-slate-300">KNOU Academic & Study Lab v2</p>
+        <p>농학과 · 보건환경안전학과 복수전공 학사 플래너 & 아카이브</p>
+      </div>
       </div>
     </section>
 
@@ -836,10 +880,10 @@
         <span id="navSavedBadge" class="hidden absolute top-0.5 right-6 w-2 h-2 rounded-full bg-amber-400"></span>
       </button>
 
-      <!-- Tab 4: Stats -->
-      <button id="navTabStats" class="flex flex-col items-center py-1 text-slate-400 hover:text-slate-200 font-medium transition">
-        <i data-lucide="pie-chart" class="w-5 h-5 mb-0.5"></i>
-        <span class="text-[11px]">통계/설정</span>
+      <!-- Tab 4: Academic Hub -->
+      <button id="navTabStats" class="flex flex-col items-center py-1 text-emerald-400 font-bold transition">
+        <i data-lucide="graduation-cap" class="w-5 h-5 mb-0.5"></i>
+        <span class="text-[11px]">학사·성적</span>
       </button>
 
     </div>
@@ -1189,8 +1233,10 @@
     <img id="zoomImageTarget" src="" alt="확대 이미지" class="max-w-full max-h-[85vh] object-contain rounded-xl">
   </div>
 
-  <!-- Data & Application Script -->
-  <script src="data/bundle.js?v=20261125_03"></script>
-  <script src="app.js?v=20261125_03"></script>
+  <!-- Data & Application Scripts -->
+  <script src="data/bundle.js?v=20261214_01"></script>
+  <script src="data/academic.js?v=20261214_01"></script>
+  <script src="app.js?v=20261214_01"></script>
+  <script src="academic.js?v=20261214_01"></script>
 </body>
 </html>
