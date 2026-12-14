@@ -57,14 +57,12 @@
   <!-- ================= DESKTOP LEFT NAVIGATION BAR (LNB) ================= -->
   <aside id="leftLnb" class="hidden md:flex md:flex-col md:fixed md:inset-y-0 md:left-0 md:w-60 bg-slate-950/95 border-r border-slate-800/90 z-40 p-4 justify-between">
     <div class="space-y-5">
-      <!-- Profile / Brand -->
-      <button id="btnOpenProfile" type="button" class="w-full flex items-center gap-3 p-2 rounded-2xl hover:bg-slate-800/70 border border-transparent hover:border-slate-700/70 transition text-left group" title="내 아카이브 (관심사 · 자격증 테크트리)">
-        <img src="assets/farmer-cat.png" alt="농부 고양이" class="w-10 h-10 rounded-xl object-contain bg-slate-900 border border-slate-700/70 group-hover:border-emerald-400/80 p-0.5 shadow-md shrink-0">
-        <div class="min-w-0">
-          <div class="text-sm font-black text-slate-100 truncate">StudyLab v2</div>
-          <div class="text-[11px] text-emerald-400 font-semibold truncate">농학 · 보건환경 복수전공</div>
-        </div>
-      </button>
+      <!-- Profile Icon Only (Clean) -->
+      <div class="flex items-center">
+        <button id="btnOpenProfile" type="button" class="flex items-center p-1 rounded-2xl hover:bg-slate-800/70 border border-transparent hover:border-slate-700/70 transition group" title="내 아카이브 (관심사 · 자격증 테크트리)" aria-label="내 아카이브 열기">
+          <img src="assets/farmer-cat.png" alt="농부 고양이" class="w-11 h-11 rounded-xl object-contain bg-slate-900 border border-slate-700/70 group-hover:border-emerald-400/80 p-0.5 shadow-md">
+        </button>
+      </div>
 
       <!-- Section 1: Global Academic Management -->
       <div class="space-y-1.5">
@@ -109,10 +107,6 @@
         <i data-lucide="clock" class="w-4 h-4"></i>
         <span id="timerText">25:00</span>
       </div>
-      <a href="cheat_sheets/print_a4_all_6_subjects.html" target="_blank" rel="noopener" class="w-full px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/35 text-xs font-bold flex items-center gap-2 transition">
-        <i data-lucide="printer" class="w-4 h-4 shrink-0"></i>
-        <span>A4 인쇄용 치트시트</span>
-      </a>
       <button id="btnFontSize" class="w-full px-3 py-2 rounded-xl bg-slate-900 text-slate-200 hover:bg-slate-800 border border-slate-700/70 transition flex items-center justify-between text-xs font-semibold" title="글자 크기 변경">
         <span class="flex items-center gap-2"><i data-lucide="type" class="w-4 h-4 text-emerald-400"></i><span>글자 크기</span></span>
         <span id="fontSizeBadge" class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">보통</span>
@@ -415,19 +409,24 @@
           <p class="text-xs sm:text-sm text-slate-400">오답 문항과 별표 표시한 중요 문항을 집중적으로 복습하세요.</p>
         </div>
 
-        <!-- Sub Tabs: Bookmarks vs Mistakes -->
-        <div class="grid grid-cols-2 p-1 bg-slate-800 rounded-xl border border-slate-700 text-xs font-bold text-center w-full sm:w-64">
-          <button id="btnSavedBookmarksTab" class="py-2 rounded-lg bg-amber-500 text-slate-900 shadow-sm flex items-center justify-center gap-1.5 transition">
-            <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+        <!-- Sub Tabs: Bookmarks vs Mistakes vs Stats/Backup -->
+        <div class="grid grid-cols-3 p-1 bg-slate-800 rounded-xl border border-slate-700 text-xs font-bold text-center w-full sm:w-auto sm:min-w-[320px] gap-1">
+          <button id="btnSavedBookmarksTab" class="py-2 px-2.5 rounded-lg bg-amber-500 text-slate-900 shadow-sm flex items-center justify-center gap-1 transition whitespace-nowrap">
+            <i data-lucide="star" class="w-3.5 h-3.5 fill-current shrink-0"></i>
             <span id="savedBookmarksCountLabel">북마크 (0)</span>
           </button>
-          <button id="btnSavedMistakesTab" class="py-2 rounded-lg text-slate-400 hover:text-white flex items-center justify-center gap-1.5 transition">
-            <i data-lucide="alert-circle" class="w-3.5 h-3.5"></i>
+          <button id="btnSavedMistakesTab" class="py-2 px-2.5 rounded-lg text-slate-400 hover:text-white flex items-center justify-center gap-1 transition whitespace-nowrap">
+            <i data-lucide="alert-circle" class="w-3.5 h-3.5 shrink-0"></i>
             <span id="savedMistakesCountLabel">오답노트 (0)</span>
+          </button>
+          <button id="btnSavedStatsTab" class="py-2 px-2.5 rounded-lg text-slate-400 hover:text-white flex items-center justify-center gap-1 transition whitespace-nowrap">
+            <i data-lucide="bar-chart-3" class="w-3.5 h-3.5 shrink-0"></i>
+            <span>통계·백업</span>
           </button>
         </div>
       </div>
 
+      <div id="savedListWrapper" class="space-y-5">
       <!-- Quick Action Controls & Subject Filter -->
       <div class="bg-slate-800/80 p-3 rounded-2xl border border-slate-700/60 space-y-2.5">
         <div class="flex items-center justify-between gap-2 flex-wrap">
@@ -450,9 +449,84 @@
         <!-- Injected dynamically -->
       </div>
       </div>
+
+      <!-- SUB-PANEL 3: STUDY STATS & DATA BACKUP (MOVED INTO SAVED) -->
+      <div id="acPanelStats" class="hidden space-y-6">
+        <!-- Summary KPI Cards (Responsive 4-col on desktop) -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-slate-800/90 p-4 rounded-2xl border border-slate-700 flex flex-col justify-between shadow-md">
+            <span class="text-xs text-slate-400 font-medium">총 풀이 문항</span>
+            <div class="mt-3 flex items-baseline gap-1.5">
+              <span id="statTotalSolved" class="text-3xl font-black text-slate-100">0</span>
+              <span id="statTotalCount" class="text-xs text-slate-400">/ 1,551</span>
+            </div>
+          </div>
+          <div class="bg-slate-800/90 p-4 rounded-2xl border border-slate-700 flex flex-col justify-between shadow-md">
+            <span class="text-xs text-slate-400 font-medium">전체 정답률</span>
+            <div class="mt-3 flex items-baseline gap-1.5">
+              <span id="statAccuracy" class="text-3xl font-black text-emerald-400">0%</span>
+            </div>
+          </div>
+          <div class="bg-slate-800/90 p-4 rounded-2xl border border-slate-700 flex flex-col justify-between shadow-md">
+            <span class="text-xs text-slate-400 font-medium">저장된 북마크</span>
+            <div class="mt-3 flex items-baseline gap-1.5">
+              <span id="statBookmarks" class="text-3xl font-black text-amber-400">0</span>
+              <span class="text-xs text-slate-400">개</span>
+            </div>
+          </div>
+          <div class="bg-slate-800/90 p-4 rounded-2xl border border-slate-700 flex flex-col justify-between shadow-md">
+            <span class="text-xs text-slate-400 font-medium">오답 누적</span>
+            <div class="mt-3 flex items-baseline gap-1.5">
+              <span id="statMistakes" class="text-3xl font-black text-rose-400">0</span>
+              <span class="text-xs text-slate-400">개</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Desktop 2-Column: Progress breakdown on Left, Management on Right -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+          <!-- Subject Breakdown Table -->
+          <div class="bg-slate-800/80 rounded-2xl p-5 border border-slate-700 space-y-4 shadow-md">
+            <h3 class="text-sm font-bold text-slate-200 uppercase tracking-wider flex items-center gap-2">
+              <i data-lucide="layers" class="w-4 h-4 text-emerald-400"></i>
+              과목별 학습 진행률
+            </h3>
+            <div id="statSubjectBreakdown" class="space-y-3.5">
+              <!-- Injected dynamically -->
+            </div>
+          </div>
+
+          <!-- Data Backup & Reset Actions -->
+          <div class="bg-slate-800/80 rounded-2xl p-5 border border-slate-700 space-y-4 shadow-md">
+            <h3 class="text-sm font-bold text-slate-200 uppercase tracking-wider flex items-center gap-2">
+              <i data-lucide="database" class="w-4 h-4 text-indigo-400"></i>
+              데이터 백업 및 초기화
+            </h3>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              학습 진행 데이터는 현재 브라우저의 로컬 스토리지에 안전하게 보관됩니다. 다른 기기나 PC로 데이터를 옮기려면 아래 버튼을 이용하세요.
+            </p>
+            <div class="flex gap-3">
+              <button id="btnExportData" class="flex-1 py-3 px-4 bg-slate-700 hover:bg-slate-600 rounded-xl text-xs sm:text-sm font-semibold text-slate-200 flex items-center justify-center gap-2 transition">
+                <i data-lucide="download" class="w-4 h-4"></i>
+                <span>학습기록 내보내기</span>
+              </button>
+              <button id="btnImportData" class="flex-1 py-3 px-4 bg-slate-700 hover:bg-slate-600 rounded-xl text-xs sm:text-sm font-semibold text-slate-200 flex items-center justify-center gap-2 transition">
+                <i data-lucide="upload" class="w-4 h-4"></i>
+                <span>기록 가져오기</span>
+              </button>
+            </div>
+            <input type="file" id="importFileInput" accept=".json" class="hidden">
+            <button id="btnResetAllData" class="w-full py-3 px-4 bg-red-950/40 hover:bg-red-900/60 border border-red-800/60 rounded-xl text-xs sm:text-sm font-semibold text-red-400 flex items-center justify-center gap-2 transition">
+              <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+              <span>모든 학습 기록 초기화</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      </div>
     </section>
 
-    <!-- ----------------- VIEW 4: ACADEMIC HUB (PLAN, GRADES, STATS) ----------------- -->
+    <!-- ----------------- VIEW 4: ACADEMIC HUB (PLAN, GRADES) ----------------- -->
     <section id="viewStats" class="hidden space-y-5">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="space-y-1">
@@ -462,15 +536,12 @@
           </h2>
           <p class="text-xs sm:text-sm text-slate-400">졸업요건 잔여 학점 트래커 · 2027~2028 수강 플래너 · 학기별 성적표</p>
         </div>
-        <div class="flex items-center gap-1 bg-slate-800/90 p-1 rounded-xl border border-slate-700/80 w-full sm:w-auto">
-          <button id="btnAcTabPlan" type="button" class="flex-1 py-2 px-3 rounded-lg bg-emerald-600 text-white font-extrabold text-xs sm:text-sm shadow-sm flex items-center justify-center gap-1.5 transition whitespace-nowrap">
-            <span>🗺️ 수강·졸업 계획</span>
+        <div class="flex items-center gap-1 bg-slate-800/90 p-1 rounded-xl border border-slate-700/80 w-full sm:w-auto shrink-0">
+          <button id="btnAcTabPlan" type="button" class="flex-1 sm:flex-initial py-2 px-4 rounded-lg bg-emerald-600 text-white font-extrabold text-xs sm:text-sm shadow-sm flex items-center justify-center gap-1.5 transition whitespace-nowrap">
+            <span>🗺️ 계획</span>
           </button>
-          <button id="btnAcTabGrades" type="button" class="flex-1 py-2 px-3 rounded-lg text-slate-300 hover:text-white hover:bg-slate-700/60 font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition whitespace-nowrap">
-            <span>🏆 학기별 성적표</span>
-          </button>
-          <button id="btnAcTabStats" type="button" class="flex-1 py-2 px-3 rounded-lg text-slate-300 hover:text-white hover:bg-slate-700/60 font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition whitespace-nowrap">
-            <span>📊 통계·백업</span>
+          <button id="btnAcTabGrades" type="button" class="flex-1 sm:flex-initial py-2 px-4 rounded-lg text-slate-300 hover:text-white hover:bg-slate-700/60 font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition whitespace-nowrap">
+            <span>🏆 성적</span>
           </button>
         </div>
       </div>
@@ -496,88 +567,6 @@
       <!-- SUB-PANEL 2: SEMESTER GRADEBOOK & RETAKE SIMULATOR -->
       <div id="acPanelGrades" class="hidden space-y-5">
         <div id="gradebookContainer" class="space-y-4"></div>
-      </div>
-
-      <!-- SUB-PANEL 3: EXISTING STUDY STATS & DATA BACKUP -->
-      <div id="acPanelStats" class="hidden space-y-6">
-      <!-- Summary KPI Cards (Responsive 4-col on desktop) -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-slate-800/90 p-4 rounded-2xl border border-slate-700 flex flex-col justify-between shadow-md">
-          <span class="text-xs text-slate-400 font-medium">총 풀이 문항</span>
-          <div class="mt-3 flex items-baseline gap-1.5">
-            <span id="statTotalSolved" class="text-3xl font-black text-slate-100">0</span>
-            <span id="statTotalCount" class="text-xs text-slate-400">/ 1,551</span>
-          </div>
-        </div>
-        <div class="bg-slate-800/90 p-4 rounded-2xl border border-slate-700 flex flex-col justify-between shadow-md">
-          <span class="text-xs text-slate-400 font-medium">전체 정답률</span>
-          <div class="mt-3 flex items-baseline gap-1.5">
-            <span id="statAccuracy" class="text-3xl font-black text-emerald-400">0%</span>
-          </div>
-        </div>
-        <div class="bg-slate-800/90 p-4 rounded-2xl border border-slate-700 flex flex-col justify-between shadow-md">
-          <span class="text-xs text-slate-400 font-medium">저장된 북마크</span>
-          <div class="mt-3 flex items-baseline gap-1.5">
-            <span id="statBookmarks" class="text-3xl font-black text-amber-400">0</span>
-            <span class="text-xs text-slate-400">개</span>
-          </div>
-        </div>
-        <div class="bg-slate-800/90 p-4 rounded-2xl border border-slate-700 flex flex-col justify-between shadow-md">
-          <span class="text-xs text-slate-400 font-medium">오답 누적</span>
-          <div class="mt-3 flex items-baseline gap-1.5">
-            <span id="statMistakes" class="text-3xl font-black text-rose-400">0</span>
-            <span class="text-xs text-slate-400">개</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Desktop 2-Column: Progress breakdown on Left, Management on Right -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
-        
-        <!-- Subject Breakdown Table -->
-        <div class="bg-slate-800/80 rounded-2xl p-5 border border-slate-700 space-y-4 shadow-md">
-          <h3 class="text-sm font-bold text-slate-200 uppercase tracking-wider flex items-center gap-2">
-            <i data-lucide="layers" class="w-4 h-4 text-emerald-400"></i>
-            과목별 학습 진행률
-          </h3>
-          <div id="statSubjectBreakdown" class="space-y-3.5">
-            <!-- Injected dynamically -->
-          </div>
-        </div>
-
-        <!-- Data Backup & Reset Actions -->
-        <div class="bg-slate-800/80 rounded-2xl p-5 border border-slate-700 space-y-4 shadow-md">
-          <h3 class="text-sm font-bold text-slate-200 uppercase tracking-wider flex items-center gap-2">
-            <i data-lucide="database" class="w-4 h-4 text-indigo-400"></i>
-            데이터 백업 및 초기화
-          </h3>
-          <p class="text-xs text-slate-400 leading-relaxed">
-            학습 진행 데이터는 현재 브라우저의 로컬 스토리지에 안전하게 보관됩니다. 다른 기기나 PC로 데이터를 옮기려면 아래 버튼을 이용하세요.
-          </p>
-          <div class="flex gap-3">
-            <button id="btnExportData" class="flex-1 py-3 px-4 bg-slate-700 hover:bg-slate-600 rounded-xl text-xs sm:text-sm font-semibold text-slate-200 flex items-center justify-center gap-2 transition">
-              <i data-lucide="download" class="w-4 h-4"></i>
-              <span>학습기록 내보내기</span>
-            </button>
-            <button id="btnImportData" class="flex-1 py-3 px-4 bg-slate-700 hover:bg-slate-600 rounded-xl text-xs sm:text-sm font-semibold text-slate-200 flex items-center justify-center gap-2 transition">
-              <i data-lucide="upload" class="w-4 h-4"></i>
-              <span>기록 가져오기</span>
-            </button>
-          </div>
-          <input type="file" id="importFileInput" accept=".json" class="hidden">
-          <button id="btnResetAllData" class="w-full py-3 px-4 bg-red-950/40 hover:bg-red-900/60 border border-red-800/60 rounded-xl text-xs sm:text-sm font-semibold text-red-400 flex items-center justify-center gap-2 transition">
-            <i data-lucide="alert-triangle" class="w-4 h-4"></i>
-            <span>모든 학습 기록 초기화</span>
-          </button>
-        </div>
-
-      </div>
-
-      <!-- App Info Footer -->
-      <div class="text-center text-xs text-slate-400 space-y-1.5 pt-4">
-        <p class="font-medium text-slate-300">KNOU Academic & Study Lab v2</p>
-        <p>농학과 · 보건환경안전학과 복수전공 학사 플래너 & 아카이브</p>
-      </div>
       </div>
     </section>
 

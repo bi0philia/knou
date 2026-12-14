@@ -123,6 +123,9 @@
     // Saved View
     btnSavedBookmarksTab: document.getElementById('btnSavedBookmarksTab'),
     btnSavedMistakesTab: document.getElementById('btnSavedMistakesTab'),
+    btnSavedStatsTab: document.getElementById('btnSavedStatsTab'),
+    savedListWrapper: document.getElementById('savedListWrapper'),
+    acPanelStats: document.getElementById('acPanelStats'),
     savedBookmarksCountLabel: document.getElementById('savedBookmarksCountLabel'),
     savedMistakesCountLabel: document.getElementById('savedMistakesCountLabel'),
     btnPracticeSaved: document.getElementById('btnPracticeSaved'),
@@ -326,7 +329,11 @@
       els.viewSaved.classList.remove('hidden');
       if (els.navTabSaved) els.navTabSaved.className = 'flex flex-col items-center py-1 text-emerald-400 font-bold transition relative';
       if (els.deskTabSaved) els.deskTabSaved.className = deskActiveClasses + ' relative';
-      renderSavedList();
+      if (state.savedSubTab === 'stats') {
+        renderStats();
+      } else {
+        renderSavedList();
+      }
     } else if (tabId === 'stats') {
       els.viewStats.classList.remove('hidden');
       if (els.navTabStats) els.navTabStats.className = 'flex flex-col items-center py-1 text-emerald-400 font-bold transition';
@@ -1694,20 +1701,41 @@
       renderConcepts();
     };
 
-    // Saved Sub-Tabs
-    els.btnSavedBookmarksTab.onclick = () => {
-      state.savedSubTab = 'bookmarks';
-      els.btnSavedBookmarksTab.className = 'py-2 rounded-lg bg-amber-500 text-slate-900 shadow-sm flex items-center justify-center gap-1.5 transition';
-      els.btnSavedMistakesTab.className = 'py-2 rounded-lg text-slate-400 hover:text-white flex items-center justify-center gap-1.5 transition';
-      renderSavedList();
-    };
+    // Saved Sub-Tabs (Bookmarks / Mistakes / Stats & Backup)
+    function switchSavedSubTab(subTab) {
+      state.savedSubTab = subTab;
+      const inactiveCls = 'py-2 px-2.5 rounded-lg text-slate-400 hover:text-white flex items-center justify-center gap-1 transition whitespace-nowrap';
+      if (els.btnSavedBookmarksTab) {
+        els.btnSavedBookmarksTab.className = subTab === 'bookmarks'
+          ? 'py-2 px-2.5 rounded-lg bg-amber-500 text-slate-900 shadow-sm flex items-center justify-center gap-1 transition whitespace-nowrap'
+          : inactiveCls;
+      }
+      if (els.btnSavedMistakesTab) {
+        els.btnSavedMistakesTab.className = subTab === 'mistakes'
+          ? 'py-2 px-2.5 rounded-lg bg-rose-500 text-white shadow-sm flex items-center justify-center gap-1 transition whitespace-nowrap'
+          : inactiveCls;
+      }
+      if (els.btnSavedStatsTab) {
+        els.btnSavedStatsTab.className = subTab === 'stats'
+          ? 'py-2 px-2.5 rounded-lg bg-emerald-600 text-white shadow-sm flex items-center justify-center gap-1 transition whitespace-nowrap'
+          : inactiveCls;
+      }
 
-    els.btnSavedMistakesTab.onclick = () => {
-      state.savedSubTab = 'mistakes';
-      els.btnSavedMistakesTab.className = 'py-2 rounded-lg bg-rose-500 text-white shadow-sm flex items-center justify-center gap-1.5 transition';
-      els.btnSavedBookmarksTab.className = 'py-2 rounded-lg text-slate-400 hover:text-white flex items-center justify-center gap-1.5 transition';
-      renderSavedList();
-    };
+      if (subTab === 'stats') {
+        if (els.savedListWrapper) els.savedListWrapper.classList.add('hidden');
+        if (els.acPanelStats) els.acPanelStats.classList.remove('hidden');
+        renderStats();
+      } else {
+        if (els.acPanelStats) els.acPanelStats.classList.add('hidden');
+        if (els.savedListWrapper) els.savedListWrapper.classList.remove('hidden');
+        renderSavedList();
+      }
+      refreshIcons();
+    }
+
+    if (els.btnSavedBookmarksTab) els.btnSavedBookmarksTab.onclick = () => switchSavedSubTab('bookmarks');
+    if (els.btnSavedMistakesTab) els.btnSavedMistakesTab.onclick = () => switchSavedSubTab('mistakes');
+    if (els.btnSavedStatsTab) els.btnSavedStatsTab.onclick = () => switchSavedSubTab('stats');
 
     // Practice Saved
     els.btnPracticeSaved.onclick = () => {

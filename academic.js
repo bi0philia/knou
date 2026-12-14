@@ -490,21 +490,19 @@
     acState.subTab = tab;
     const panels = {
       plan: document.getElementById('acPanelPlan'),
-      grades: document.getElementById('acPanelGrades'),
-      stats: document.getElementById('acPanelStats')
+      grades: document.getElementById('acPanelGrades')
     };
     const btns = {
       plan: document.getElementById('btnAcTabPlan'),
-      grades: document.getElementById('btnAcTabGrades'),
-      stats: document.getElementById('btnAcTabStats')
+      grades: document.getElementById('btnAcTabGrades')
     };
 
     Object.keys(panels).forEach(k => {
       if (panels[k]) panels[k].classList.toggle('hidden', k !== tab);
       if (btns[k]) {
         btns[k].className = k === tab
-          ? 'flex-1 py-2.5 px-3 rounded-xl bg-emerald-600 text-white font-extrabold text-xs sm:text-sm shadow-sm flex items-center justify-center gap-1.5 transition'
-          : 'flex-1 py-2.5 px-3 rounded-xl text-slate-300 hover:text-white hover:bg-slate-700/60 font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition';
+          ? 'flex-1 sm:flex-initial py-2 px-4 rounded-lg bg-emerald-600 text-white font-extrabold text-xs sm:text-sm shadow-sm flex items-center justify-center gap-1.5 transition whitespace-nowrap'
+          : 'flex-1 sm:flex-initial py-2 px-4 rounded-lg text-slate-300 hover:text-white hover:bg-slate-700/60 font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition whitespace-nowrap';
       }
     });
 
@@ -522,13 +520,11 @@
 
     const bPlan = document.getElementById('btnAcTabPlan');
     const bGrades = document.getElementById('btnAcTabGrades');
-    const bStats = document.getElementById('btnAcTabStats');
     const bResetPlan = document.getElementById('btnResetCoursePlan');
     const semSelect = document.getElementById('semesterSelect');
 
     if (bPlan) bPlan.onclick = () => switchAcademicSubTab('plan');
     if (bGrades) bGrades.onclick = () => switchAcademicSubTab('grades');
-    if (bStats) bStats.onclick = () => switchAcademicSubTab('stats');
     if (bResetPlan) {
       bResetPlan.onclick = () => {
         if (!confirm('수강 계획을 기본 농학+보건환경 복수전공 추천안으로 초기화할까요?')) return;
