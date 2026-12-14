@@ -101,6 +101,8 @@ window.KNOU_CERTS = {
     {
       id: 'organic_agri',
       name: '유기농업기사',
+      shortName: '유기농업기사',
+      rounds2027: ['r1', 'r2', 'r3'],
       jmCd: '1563',
       qnetUrl: 'https://www.q-net.or.kr/crf005.do?id=crf00503&jmCd=1563',
       qnetLabel: 'Q-Net 상세',
@@ -122,6 +124,8 @@ window.KNOU_CERTS = {
     {
       id: 'eco_restoration',
       name: '자연생태복원기사',
+      shortName: '자연생태복원',
+      rounds2027: ['r1', 'r2', 'r3'],
       jmCd: '2255',
       qnetUrl: 'https://www.q-net.or.kr/crf005.do?id=crf00503&jmCd=2255',
       qnetLabel: 'Q-Net 상세',
@@ -143,6 +147,8 @@ window.KNOU_CERTS = {
     {
       id: 'soil_env',
       name: '토양환경기사',
+      shortName: '토양환경기사',
+      rounds2027: ['r1', 'r2', 'r3'],
       jmCd: '1669',
       qnetUrl: 'https://www.q-net.or.kr/crf005.do?id=crf00503&jmCd=1669',
       qnetLabel: 'Q-Net 상세',
@@ -164,6 +170,8 @@ window.KNOU_CERTS = {
     {
       id: 'plant_protection',
       name: '식물보호기사',
+      shortName: '식물보호기사',
+      rounds2027: ['r1', 'r2', 'r3'],
       jmCd: '1562',
       qnetUrl: 'https://www.q-net.or.kr/crf005.do?id=crf00503&jmCd=1562',
       qnetLabel: 'Q-Net 상세',
@@ -185,6 +193,8 @@ window.KNOU_CERTS = {
     {
       id: 'bio_taxonomy_plant',
       name: '생물분류기사(식물)',
+      shortName: '생물분류(식물)',
+      rounds2027: ['r2', 'r3'],
       jmCd: '2332',
       qnetUrl: 'https://www.q-net.or.kr/crf005.do?id=crf00503&jmCd=2332',
       qnetLabel: 'Q-Net 상세',
@@ -206,6 +216,8 @@ window.KNOU_CERTS = {
     {
       id: 'water_env',
       name: '수질환경기사',
+      shortName: '수질환경기사',
+      rounds2027: ['r1', 'r2', 'r3'],
       jmCd: '1662',
       qnetUrl: 'https://www.q-net.or.kr/crf005.do?id=crf00503&jmCd=1662',
       qnetLabel: 'Q-Net 상세',
@@ -227,6 +239,8 @@ window.KNOU_CERTS = {
     {
       id: 'urban_agri',
       name: '도시농업관리사',
+      shortName: '도시농업관리사',
+      rounds2027: ['always'],
       jmCd: null,
       qnetUrl: 'https://www.modunong.or.kr/',
       qnetLabel: '모두가도시농부',
@@ -248,6 +262,8 @@ window.KNOU_CERTS = {
     {
       id: 'agri_safety',
       name: '농작업안전보건기사',
+      shortName: '농작업안전보건',
+      rounds2027: ['r1', 'r3'],
       jmCd: '1592',
       qnetUrl: 'https://www.q-net.or.kr/crf005.do?id=crf00503&jmCd=1592',
       qnetLabel: 'Q-Net 상세',
@@ -269,6 +285,8 @@ window.KNOU_CERTS = {
     {
       id: 'env_risk',
       name: '환경위해관리기사',
+      shortName: '환경위해관리',
+      rounds2027: ['r2', 'r3'],
       jmCd: null,
       qnetUrl: 'https://www.q-net.or.kr/crf005.do?id=crf00501&gSite=Q&gId=',
       qnetLabel: 'Q-Net 종목검색',
@@ -290,6 +308,8 @@ window.KNOU_CERTS = {
     {
       id: 'sanitarian',
       name: '위생사',
+      shortName: '위생사 (국시원)',
+      rounds2027: ['nov'],
       jmCd: null,
       qnetUrl: 'https://www.kuksiwon.or.kr/',
       qnetLabel: '국시원 상세',

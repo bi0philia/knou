@@ -28,6 +28,8 @@
     trackFilter: 'all',
     bankCertFilter: 'all', // 'all' | certId
     timelineExpanded: true,
+    timelineScope: 'studying', // 'studying' | 'all'
+    timelineRoundFilter: 'all', // 'all' | 'r1' | 'r2' | 'r3'
     selectedRoundId: 'r1',
     statuses: loadJson(STORAGE_STATUS_KEY, {}),
     doneWeeks: loadJson(STORAGE_PLAN_KEY, {}),
@@ -56,7 +58,16 @@
     if (!container || !window.KNOU_CERTS || !window.KNOU_CERTS.timeline2027) return;
 
     const tl = window.KNOU_CERTS.timeline2027;
+    const allCerts = window.KNOU_CERTS.certifications || [];
     const months = ['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월'];
+
+    const roundMap = {};
+    tl.rounds.forEach(r => { roundMap[r.id] = r; });
+
+    const studyingCerts = allCerts.filter(c => getStatus(c) === 'studying');
+    const visibleCerts = (certState.timelineScope === 'studying' && studyingCerts.length > 0)
+      ? studyingCerts
+      : allCerts;
 
     const barColor = (type) => {
       if (type === 'apply') return 'bg-sky-500/85 text-slate-950 border-sky-300/60';
@@ -76,31 +87,136 @@
       <div class="absolute top-0 bottom-0 border-l border-slate-800/70 pointer-events-none" style="left:${(idx / 12) * 100}%"></div>
     `).join('');
 
-    const roundRows = tl.rounds.map(r => {
-      const isSelected = certState.selectedRoundId === r.id;
-      const barsHtml = r.bars.map(b => `
-        <div class="absolute top-1.5 bottom-1.5 rounded-md border text-[10px] font-black flex items-center justify-center whitespace-nowrap px-1 shadow-sm ${barColor(b.type)}"
-             style="left:${b.left}%; width:${Math.max(b.width, 3.6)}%;"
-             title="${r.fullName || r.name} · ${b.tip}">
-          ${b.label}
-        </div>
-      `).join('');
+    const renderCertRow = (c) => {
+      const rounds = c.rounds2027 || [];
+      const st = getStatus(c);
+      const isStudying = st === 'studying';
+      const statusDot = isStudying ? '🔥' : (st === 'acquired' ? '🏆' : (st === 'written_pass' ? '📝' : '👀'));
+
+      // Special non-regular certs
+      if (rounds.includes('always')) {
+        return `
+          <div class="grid grid-cols-[148px_1fr] items-center rounded-xl hover:bg-slate-800/40 transition">
+            <div class="px-2.5 py-2 pr-2 min-w-0">
+              <div class="text-xs font-extrabold text-slate-100 whitespace-nowrap">${statusDot} ${c.shortName || c.name}</div>
+              <div class="text-[10px] text-slate-400 whitespace-nowrap">상시 80h 수료</div>
+            </div>
+            <div class="relative h-10 border-l border-slate-800/90">
+              ${verticalLines}
+              <div class="absolute top-2 bottom-2 rounded-md border bg-teal-500/20 border-teal-400/50 text-teal-200 text-[10px] font-bold flex items-center justify-center whitespace-nowrap px-2"
+                   style="left:1%; width:98%;" title="${c.name} · 지정 양성기관 80시간 교육 수료 (연중 상시)">
+                연중 상시 · 지정 양성기관 80h 교육 수료 (유기농업기사 등 보유 시)
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (rounds.includes('nov')) {
+        return `
+          <div class="grid grid-cols-[148px_1fr] items-center rounded-xl hover:bg-slate-800/40 transition">
+            <div class="px-2.5 py-2 pr-2 min-w-0">
+              <div class="text-xs font-extrabold text-slate-100 whitespace-nowrap">${statusDot} ${c.shortName || c.name}</div>
+              <div class="text-[10px] text-slate-400 whitespace-nowrap">연 1회 (11월)</div>
+            </div>
+            <div class="relative h-10 border-l border-slate-800/90">
+              ${verticalLines}
+              <div class="absolute top-2 bottom-2 rounded-md border text-[10px] font-black flex items-center justify-center whitespace-nowrap px-1 ${barColor('apply')}" style="left:67%; width:4.5%;" title="위생사 원서접수 (9월 초)">접수</div>
+              <div class="absolute top-2 bottom-2 rounded-md border text-[10px] font-black flex items-center justify-center whitespace-nowrap px-1 ${barColor('written')}" style="left:85%; width:5.5%;" title="위생사 필기·실기 동시시험 (11월 중순)">시험</div>
+              <div class="absolute top-2 bottom-2 rounded-md border text-[10px] font-black flex items-center justify-center whitespace-nowrap px-1 ${barColor('final')}" style="left:94%; width:4.8%;" title="위생사 합격발표 (12월 중순)">발표</div>
+            </div>
+          </div>
+        `;
+      }
+
+      // Regular Q-Net 기사 certs
+      const activeRounds = certState.timelineRoundFilter === 'all'
+        ? rounds.filter(rid => roundMap[rid])
+        : rounds.filter(rid => rid === certState.timelineRoundFilter && roundMap[rid]);
+
+      const roundLabelText = rounds.map(r => r.replace('r', '')).join('·') + '회 시행';
+
+      // If single round selected -> single crisp 1-lane row with full labels
+      if (certState.timelineRoundFilter !== 'all') {
+        const barsHtml = activeRounds.length > 0
+          ? roundMap[activeRounds[0]].bars.map(b => `
+              <div class="absolute top-1.5 bottom-1.5 rounded-md border text-[10px] font-black flex items-center justify-center whitespace-nowrap px-1 shadow-sm ${barColor(b.type)}"
+                   style="left:${b.left}%; width:${Math.max(b.width, 3.6)}%;"
+                   title="${c.name} (${roundMap[activeRounds[0]].name}) · ${b.tip}">
+                ${b.label}
+              </div>
+            `).join('')
+          : `<div class="absolute inset-0 flex items-center justify-center text-[10px] text-slate-500">해당 회차 미시행 (공고 확인)</div>`;
+
+        return `
+          <div class="grid grid-cols-[148px_1fr] items-center rounded-xl ${isStudying ? 'bg-slate-800/55' : 'hover:bg-slate-800/35'} transition">
+            <div class="px-2.5 py-2 pr-2 min-w-0">
+              <div class="text-xs font-extrabold text-slate-100 whitespace-nowrap">${statusDot} ${c.shortName || c.name}</div>
+              <div class="text-[10px] text-slate-400 whitespace-nowrap">${roundLabelText}</div>
+            </div>
+            <div class="relative h-10 border-l border-slate-800/90">
+              ${verticalLines}
+              ${barsHtml}
+            </div>
+          </div>
+        `;
+      }
+
+      // 'all' rounds view -> 2 stacked sub-lanes (Top: 필기 1·2·3회, Bottom: 실기·발표 1·2·3회) so ZERO overlap!
+      const topBars = [];
+      const botBars = [];
+      activeRounds.forEach(rid => {
+        const r = roundMap[rid];
+        const rNum = rid.replace('r', '');
+        r.bars.forEach(b => {
+          if (b.type === 'apply' && b.label === '접수') {
+            topBars.push(`
+              <div class="btn-tl-pick-round absolute top-1 bottom-0.5 rounded border text-[9px] font-black flex items-center justify-center whitespace-nowrap cursor-pointer ${barColor('apply')}"
+                   data-round-id="${rid}" style="left:${b.left}%; width:${Math.max(b.width, 3.2)}%;" title="${c.name} ${rNum}회 · ${b.tip}">
+                ${rNum}접
+              </div>
+            `);
+          } else if (b.type === 'written') {
+            topBars.push(`
+              <div class="btn-tl-pick-round absolute top-1 bottom-0.5 rounded border text-[9px] font-black flex items-center justify-center whitespace-nowrap cursor-pointer ${barColor('written')}"
+                   data-round-id="${rid}" style="left:${b.left}%; width:${Math.max(b.width, 4.5)}%;" title="${c.name} ${rNum}회 · ${b.tip}">
+                ${rNum}회 필기
+              </div>
+            `);
+          } else if (b.type === 'practical') {
+            botBars.push(`
+              <div class="btn-tl-pick-round absolute top-0.5 bottom-1 rounded border text-[9px] font-black flex items-center justify-center whitespace-nowrap cursor-pointer ${barColor('practical')}"
+                   data-round-id="${rid}" style="left:${b.left}%; width:${Math.max(b.width, 4.5)}%;" title="${c.name} ${rNum}회 · ${b.tip}">
+                ${rNum}회 실기
+              </div>
+            `);
+          } else if (b.type === 'final') {
+            botBars.push(`
+              <div class="btn-tl-pick-round absolute top-0.5 bottom-1 rounded border text-[9px] font-black flex items-center justify-center whitespace-nowrap cursor-pointer ${barColor('final')}"
+                   data-round-id="${rid}" style="left:${b.left}%; width:${Math.max(b.width, 3.4)}%;" title="${c.name} ${rNum}회 · ${b.tip}">
+                ${rNum}발
+              </div>
+            `);
+          }
+        });
+      });
 
       return `
-        <div class="btn-tl-round grid grid-cols-[128px_1fr] items-center rounded-xl transition cursor-pointer ${
-          isSelected ? 'bg-slate-800/95 ring-1 ring-emerald-500/45' : 'hover:bg-slate-800/50'
-        }" data-round-id="${r.id}">
+        <div class="grid grid-cols-[148px_1fr] items-center rounded-xl ${isStudying ? 'bg-slate-800/55 border border-amber-500/20' : 'hover:bg-slate-800/35'} transition">
           <div class="px-2.5 py-2 pr-2 min-w-0">
-            <div class="text-xs font-extrabold text-slate-100 whitespace-nowrap">${r.name}</div>
-            <div class="text-[10px] text-slate-400 whitespace-nowrap">${r.tag}</div>
+            <div class="text-xs font-extrabold text-slate-100 whitespace-nowrap">${statusDot} ${c.shortName || c.name}</div>
+            <div class="text-[10px] text-slate-400 whitespace-nowrap">${roundLabelText}</div>
           </div>
-          <div class="relative h-10 border-l border-slate-800/90">
+          <div class="relative border-l border-slate-800/90">
             ${verticalLines}
-            ${barsHtml}
+            <div class="relative h-6">${topBars.join('')}</div>
+            <div class="relative h-6 border-t border-slate-800/50">${botBars.join('')}</div>
           </div>
         </div>
       `;
-    }).join('');
+    };
+
+    const certRowsHtml = visibleCerts.map(renderCertRow).join('');
 
     const academicBars = tl.academicLane.map(a => `
       <div class="absolute top-1.5 bottom-1.5 rounded-md border text-[9px] font-bold flex items-center justify-center overflow-hidden whitespace-nowrap px-1 ${a.cls}"
@@ -111,6 +227,22 @@
     `).join('');
 
     const selectedRound = tl.rounds.find(r => r.id === certState.selectedRoundId) || tl.rounds[0];
+
+    const roundPills = [
+      { id: 'all', label: '연간 전체' },
+      { id: 'r1', label: '1회차' },
+      { id: 'r2', label: '2회차' },
+      { id: 'r3', label: '3회차 ★' }
+    ].map(p => {
+      const active = certState.timelineRoundFilter === p.id;
+      return `
+        <button type="button" class="btn-tl-round-filter px-2.5 py-1 rounded-lg text-[10px] font-bold transition whitespace-nowrap border ${
+          active
+            ? 'bg-emerald-500 text-slate-950 border-emerald-400'
+            : 'bg-slate-800 text-slate-300 hover:bg-slate-700 border-slate-700'
+        }" data-round="${p.id}">${p.label}</button>
+      `;
+    }).join('');
 
     const detailHtml = `
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 pt-2 border-t border-slate-800/90 text-[11px]">
@@ -143,46 +275,59 @@
 
     container.innerHTML = `
       <div class="rounded-2xl bg-slate-900/90 border border-slate-700/80 p-4 space-y-3 shadow-md">
-        <!-- Header & Legend -->
+        <!-- Header & Controls -->
         <div class="flex items-center justify-between gap-2 flex-wrap">
           <div class="flex items-center gap-2 flex-wrap">
             <h3 class="text-sm font-black text-slate-100 flex items-center gap-1.5">
               <span>📅</span>
-              <span>2027년 자격증 연간 마일스톤 타임라인</span>
+              <span>2027년 자격증별 연간 타임라인</span>
             </h3>
-            <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-bold">회차 클릭 시 세부일정 표시</span>
+            <div class="flex items-center gap-1 bg-slate-950/80 p-0.5 rounded-lg border border-slate-800">
+              <button type="button" class="btn-tl-scope px-2 py-0.5 rounded-md text-[10px] font-bold transition ${
+                certState.timelineScope === 'studying' ? 'bg-amber-500 text-slate-950' : 'text-slate-400 hover:text-slate-200'
+              }" data-scope="studying">🔥 준비중만 (${studyingCerts.length})</button>
+              <button type="button" class="btn-tl-scope px-2 py-0.5 rounded-md text-[10px] font-bold transition ${
+                certState.timelineScope === 'all' ? 'bg-emerald-500 text-slate-950' : 'text-slate-400 hover:text-slate-200'
+              }" data-scope="all">전체 (${allCerts.length})</button>
+            </div>
           </div>
+
           <div class="flex items-center gap-2 flex-wrap text-[10px] font-bold">
-            <span class="flex items-center gap-1 text-sky-300"><span class="w-2.5 h-2.5 rounded-sm bg-sky-500 inline-block"></span>원서접수</span>
-            <span class="flex items-center gap-1 text-emerald-300"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></span>필기</span>
-            <span class="flex items-center gap-1 text-amber-300"><span class="w-2.5 h-2.5 rounded-sm bg-amber-500 inline-block"></span>실기</span>
-            <span class="flex items-center gap-1 text-purple-300"><span class="w-2.5 h-2.5 rounded-sm bg-purple-500 inline-block"></span>최종발표</span>
-            <button type="button" id="btnToggleTimeline" class="ml-1 px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
+            <div class="flex items-center gap-1">${roundPills}</div>
+            <button type="button" id="btnToggleTimeline" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
               ${certState.timelineExpanded ? '접기 ▲' : '펼치기 ▼'}
             </button>
           </div>
         </div>
 
         ${certState.timelineExpanded ? `
+          <!-- Legend -->
+          <div class="flex items-center gap-3 flex-wrap text-[10px] font-bold text-slate-300">
+            <span class="flex items-center gap-1 text-sky-300"><span class="w-2.5 h-2.5 rounded-sm bg-sky-500 inline-block"></span>원서접수</span>
+            <span class="flex items-center gap-1 text-emerald-300"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></span>필기시험 (상단)</span>
+            <span class="flex items-center gap-1 text-amber-300"><span class="w-2.5 h-2.5 rounded-sm bg-amber-500 inline-block"></span>실기시험 (하단)</span>
+            <span class="flex items-center gap-1 text-purple-300"><span class="w-2.5 h-2.5 rounded-sm bg-purple-500 inline-block"></span>최종발표</span>
+          </div>
+
           <!-- Scrollable 12-Month Gantt Track -->
           <div class="overflow-x-auto pb-1">
-            <div class="min-w-[820px] space-y-1.5">
+            <div class="min-w-[840px] space-y-1.5">
               <!-- Month Header -->
-              <div class="grid grid-cols-[128px_1fr] items-center border-b border-slate-800 pb-1">
-                <div class="px-2.5 text-[10px] font-bold text-slate-500 whitespace-nowrap">구분</div>
+              <div class="grid grid-cols-[148px_1fr] items-center border-b border-slate-800 pb-1">
+                <div class="px-2.5 text-[10px] font-bold text-slate-500 whitespace-nowrap">자격증</div>
                 <div class="grid grid-cols-12 border-l border-slate-800/90">
                   ${gridColsHtml}
                 </div>
               </div>
 
-              <!-- 3 Regular Engineer Rounds -->
-              ${roundRows}
+              <!-- Per-Certification Rows -->
+              ${certRowsHtml}
 
-              <!-- Academic & License Alignment Lane -->
-              <div class="grid grid-cols-[128px_1fr] items-center pt-1 border-t border-slate-800/80">
+              <!-- Academic Alignment Lane -->
+              <div class="grid grid-cols-[148px_1fr] items-center pt-1 border-t border-slate-800/80">
                 <div class="px-2.5 py-2 pr-2 min-w-0">
-                  <div class="text-xs font-extrabold text-teal-300 whitespace-nowrap">학사 · 위생사</div>
-                  <div class="text-[10px] text-slate-400 whitespace-nowrap">방통대 · 11월</div>
+                  <div class="text-xs font-extrabold text-teal-300 whitespace-nowrap">🎓 방통대 학사</div>
+                  <div class="text-[10px] text-slate-400 whitespace-nowrap">4학년(96학점)</div>
                 </div>
                 <div class="relative h-10 border-l border-slate-800/90">
                   ${verticalLines}
@@ -195,8 +340,16 @@
           <!-- Selected Round Detail Strip -->
           <div class="space-y-1.5">
             <div class="flex items-center justify-between gap-2 flex-wrap">
-              <span class="text-xs font-extrabold text-emerald-300">🎯 선택된 회차: ${selectedRound.fullName || selectedRound.name} <span class="text-slate-400 font-normal">(${selectedRound.tag})</span></span>
-              <span class="text-[10px] text-slate-400">유기농업·자연생태복원·토양·식물보호·수질환경 연 3회 기준</span>
+              <span class="text-xs font-extrabold text-emerald-300">🎯 세부 일정: ${selectedRound.fullName || selectedRound.name} <span class="text-slate-400 font-normal">(${selectedRound.tag})</span></span>
+              <div class="flex items-center gap-1">
+                ${tl.rounds.map(r => `
+                  <button type="button" class="btn-tl-pick-round px-2 py-0.5 rounded-md text-[10px] font-bold border transition ${
+                    certState.selectedRoundId === r.id
+                      ? 'bg-emerald-500/25 text-emerald-300 border-emerald-500/50'
+                      : 'bg-slate-800 text-slate-400 hover:text-slate-200 border-slate-700'
+                  }" data-round-id="${r.id}">${r.name}</button>
+                `).join('')}
+              </div>
             </div>
             ${detailHtml}
           </div>
@@ -214,9 +367,25 @@
       };
     }
 
-    container.querySelectorAll('.btn-tl-round').forEach(row => {
-      row.onclick = () => {
-        certState.selectedRoundId = row.dataset.roundId;
+    container.querySelectorAll('.btn-tl-scope').forEach(btn => {
+      btn.onclick = () => {
+        certState.timelineScope = btn.dataset.scope;
+        renderAnnualTimeline();
+      };
+    });
+
+    container.querySelectorAll('.btn-tl-round-filter').forEach(btn => {
+      btn.onclick = () => {
+        const val = btn.dataset.round;
+        certState.timelineRoundFilter = val;
+        if (val !== 'all') certState.selectedRoundId = val;
+        renderAnnualTimeline();
+      };
+    });
+
+    container.querySelectorAll('.btn-tl-pick-round').forEach(el => {
+      el.onclick = () => {
+        certState.selectedRoundId = el.dataset.roundId;
         renderAnnualTimeline();
       };
     });
@@ -440,6 +609,7 @@
       sel.onchange = () => {
         certState.statuses[sel.dataset.certId] = sel.value;
         saveJson(STORAGE_STATUS_KEY, certState.statuses);
+        renderAnnualTimeline();
         renderCatalog();
       };
     });
