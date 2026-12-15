@@ -69,7 +69,7 @@
         <div class="px-2 text-[10px] font-bold uppercase tracking-wider text-slate-500">학사 관리 (전체 학기)</div>
         <button id="deskTabStats" class="w-full px-3 py-2.5 rounded-xl bg-emerald-600 text-white shadow-sm flex items-center gap-2.5 text-xs font-bold transition">
           <i data-lucide="graduation-cap" class="w-4 h-4 shrink-0"></i>
-          <span>학사·성적</span>
+          <span>학사 관리</span>
         </button>
       </div>
 
@@ -78,7 +78,7 @@
         <div class="space-y-1.5">
           <label for="semesterSelect" class="block text-[10px] font-bold uppercase tracking-wider text-emerald-400">📅 학기별 학습</label>
           <select id="semesterSelect" class="w-full px-2.5 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 text-slate-100 border border-emerald-500/40 text-xs font-bold focus:outline-none focus:border-emerald-400 cursor-pointer" title="학습할 학기 선택">
-            <option value="2026-2" selected>2026-2 (이수완료 · 3.32)</option>
+            <option value="2026-2" selected>2026-2 (이수완료)</option>
             <option value="2027-1">2027-1 (수강예정)</option>
           </select>
         </div>
@@ -535,27 +535,19 @@
       </div>
     </section>
 
-    <!-- ----------------- VIEW 4: ACADEMIC HUB (PLAN, GRADES) ----------------- -->
+    <!-- ----------------- VIEW 4: ACADEMIC HUB (COURSE PLANNER & GRADUATION TRACKER) ----------------- -->
     <section id="viewStats" class="hidden space-y-5">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="space-y-1">
           <h2 class="text-xl sm:text-2xl font-bold flex items-center gap-2 text-slate-100">
             <i data-lucide="graduation-cap" class="w-6 h-6 text-emerald-400"></i>
-            <span>학사·성적 허브 (농학 + 보건환경 복수전공)</span>
+            <span>학사 관리 허브 (농학 + 보건환경 복수전공)</span>
           </h2>
-          <p class="text-xs sm:text-sm text-slate-400">졸업요건 잔여 학점 트래커 · 2027~2028 수강 플래너 · 학기별 성적표</p>
-        </div>
-        <div class="flex items-center gap-1 bg-slate-800/90 p-1 rounded-xl border border-slate-700/80 w-full sm:w-auto shrink-0">
-          <button id="btnAcTabPlan" type="button" class="flex-1 sm:flex-initial py-2 px-4 rounded-lg bg-emerald-600 text-white font-extrabold text-xs sm:text-sm shadow-sm flex items-center justify-center gap-1.5 transition whitespace-nowrap">
-            <span>🗺️ 계획</span>
-          </button>
-          <button id="btnAcTabGrades" type="button" class="flex-1 sm:flex-initial py-2 px-4 rounded-lg text-slate-300 hover:text-white hover:bg-slate-700/60 font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition whitespace-nowrap">
-            <span>🏆 성적</span>
-          </button>
+          <p class="text-xs sm:text-sm text-slate-400">졸업요건 잔여 학점 트래커 · 2027~2028 수강 플래너</p>
         </div>
       </div>
 
-      <!-- SUB-PANEL 1: COURSE PLANNER & GRADUATION TRACKER (DEFAULT) -->
+      <!-- COURSE PLANNER & GRADUATION TRACKER -->
       <div id="acPanelPlan" class="space-y-5">
         <div id="gradTrackerContainer" class="space-y-4"></div>
 
@@ -571,11 +563,6 @@
           </div>
           <div id="semesterPlannerGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
         </div>
-      </div>
-
-      <!-- SUB-PANEL 2: SEMESTER GRADEBOOK & RETAKE SIMULATOR -->
-      <div id="acPanelGrades" class="hidden space-y-5">
-        <div id="gradebookContainer" class="space-y-4"></div>
       </div>
     </section>
 
@@ -955,7 +942,7 @@
       <!-- Tab 4: Academic Hub -->
       <button id="navTabStats" class="flex flex-col items-center py-1 text-emerald-400 font-bold transition">
         <i data-lucide="graduation-cap" class="w-5 h-5 mb-0.5"></i>
-        <span class="text-[10px]">학사·성적</span>
+        <span class="text-[10px]">학사 관리</span>
       </button>
 
       <!-- Tab 5: Certifications Hub -->
@@ -1312,11 +1299,11 @@
   </div>
 
   <!-- Data & Application Scripts -->
-  <script src="data/bundle.js?v=20261214_05"></script>
-  <script src="data/academic.js?v=20261214_05"></script>
-  <script src="data/certs.js?v=20261214_05"></script>
-  <script src="app.js?v=20261214_05"></script>
-  <script src="academic.js?v=20261214_05"></script>
-  <script src="certs.js?v=20261214_05"></script>
+  <script src="data/bundle.js?v=20261215_01"></script>
+  <script src="data/academic.js?v=20261215_01"></script>
+  <script src="data/certs.js?v=20261215_01"></script>
+  <script src="app.js?v=20261215_01"></script>
+  <script src="academic.js?v=20261215_01"></script>
+  <script src="certs.js?v=20261215_01"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 /**
- * KNOU StudyLab v2 - Academic Planner, Graduation Tracker & Gradebook
- * 농학과 3학년 편입 + 보건환경안전학과 복수전공 기준 (2026-2 확정 성적 반영)
+ * KNOU StudyLab v2 - Academic Planner & Graduation Tracker
+ * 농학과 3학년 편입 + 보건환경안전학과 복수전공 기준
  */
 window.KNOU_ACADEMIC = {
   profile: {
@@ -17,24 +17,23 @@ window.KNOU_ACADEMIC = {
       major2: 51,   // 편입 인정 없음! 전부 새로 51학점 (17과목) — 주전공보다 4과목 더 필요!
       general: 24,  // 편입 33으로 이미 충족
       total: 130,
-      dualMajorApplyMinCredits: 75, // 원격대학교육의이해 제외
-      dualMajorApplyMinGpa: 3.50
+      dualMajorApplyMinCredits: 75 // 원격대학교육의이해 제외
     }
   },
 
-  // 2026-2 확정 성적표 (총 19학점)
+  // 2026-2 이수 완료 과목 (총 19학점)
   completedSemesters: [
     {
       id: '2026-2',
       label: '2026학년도 2학기 (이수 완료)',
       courses: [
-        { id: 'c_bio',    name: '생물과학',           credits: 3, track: 'major1', mid: 30, form: 20, final: 46, score: 96, grade: 'A+', gp: 4.5, note: '기말 23/25' },
-        { id: 'c_agri',   name: '환경친화형농업',      credits: 3, track: 'major1', mid: 30, form: 20, final: 44, score: 94, grade: 'A0', gp: 4.0, note: '기말 22/25 (1점 차 A+)' },
-        { id: 'c_stat',   name: '생물통계학',         credits: 3, track: 'major1', mid: 29, form: 20, final: 44, score: 93, grade: 'A0', gp: 4.0, note: '기말 22/25' },
-        { id: 'c_plant',  name: '식물분류학',         credits: 3, track: 'major1', mid: 29, form: 20, final: 32, score: 81, grade: 'B0', gp: 3.0, note: '기말 16/25' },
-        { id: 'c_micro',  name: '환경미생물학',       credits: 3, track: 'major2', mid: 25, form: 20, final: 36, score: 81, grade: 'B0', gp: 3.0, note: '기말 18/25 · 복수전공 소급' },
-        { id: 'c_chem',   name: '환경화학',           credits: 3, track: 'major2', mid: 20, form: 20, final: 22, score: 62, grade: 'D0', gp: 1.0, note: '기말 11/25 · 복수전공 소급 · 재수강 후보' },
-        { id: 'c_remote', name: '원격대학교육의이해',  credits: 1, track: 'general', mid: null, form: null, final: null, score: 100, grade: 'A+', gp: 4.5, note: '교양 1학점 (복수전공 신청학점 산정 제외)' }
+        { id: 'c_bio',    name: '생물과학',           credits: 3, track: 'major1' },
+        { id: 'c_agri',   name: '환경친화형농업',      credits: 3, track: 'major1' },
+        { id: 'c_stat',   name: '생물통계학',         credits: 3, track: 'major1' },
+        { id: 'c_plant',  name: '식물분류학',         credits: 3, track: 'major1' },
+        { id: 'c_micro',  name: '환경미생물학',       credits: 3, track: 'major2' },
+        { id: 'c_chem',   name: '환경화학',           credits: 3, track: 'major2' },
+        { id: 'c_remote', name: '원격대학교육의이해',  credits: 1, track: 'general' }
       ]
     }
   ],
@@ -43,8 +42,8 @@ window.KNOU_ACADEMIC = {
   defaultPlan: [
     {
       semester: '2027-1',
-      title: '2027년 1학기 (평점 3.5+ 돌파 & 복수전공 선이수)',
-      goal: '18학점 평균 3.7+ 달성 → 2027-1 직후 복수전공 신청 자격(3.50) 돌파!',
+      title: '2027년 1학기 (전공 기초 & 복수전공 선이수)',
+      goal: '농학 핵심 3과목 + 보건환경 선이수 3과목 (복수전공 승인 시 소급 인정)',
       courses: [
         { name: '토양학',           credits: 3, track: 'major1', tags: ['토양환경기사', '유기농업기사'] },
         { name: '식물병리학',       credits: 3, track: 'major1', tags: ['식물보호기사'] },
@@ -83,7 +82,7 @@ window.KNOU_ACADEMIC = {
     {
       semester: '2028-2',
       title: '2028년 2학기 (복수전공 51학점 완성 & 졸업)',
-      goal: '보건환경안전학과 잔여 18학점 완주 (필요 시 환경화학 재수강 병행)',
+      goal: '보건환경안전학과 잔여 18학점 완주',
       courses: [
         { name: '환경보건역학',     credits: 3, track: 'major2', tags: ['환경위해관리기사'] },
         { name: '수질시험법',       credits: 3, track: 'major2', tags: ['수질환경기사'] },
